@@ -10,7 +10,7 @@ export const ProductGrid = () => {
   useEffect(() => {
     const loadProducts = async () => {
       try {
-        const data = await fetchProducts();
+        const data = await fetchProducts(20);
         setProducts(data);
       } catch (error) {
         console.error("Error loading products:", error);
@@ -43,19 +43,52 @@ export const ProductGrid = () => {
     );
   }
 
+  // Filter products by tags
+  const limitedTimeKits = products.filter(p => 
+    p.node.tags?.join(',').toLowerCase().includes('limited time')
+  ).slice(0, 3);
+  
+  const bestSellers = products.filter(p => 
+    p.node.tags?.join(',').toLowerCase().includes('best seller')
+  ).slice(0, 5);
+
   return (
-    <section className="max-w-7xl mx-auto px-6 py-16">
-      <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold mb-2">
-          <span className="text-primary">Limited Time</span> Kits
-        </h2>
-      </div>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {products.map((product) => (
-          <ProductCard key={product.node.id} product={product} />
-        ))}
-      </div>
-    </section>
+    <>
+      {/* Limited Time Kits Section */}
+      {limitedTimeKits.length > 0 && (
+        <section className="max-w-7xl mx-auto px-6 py-16">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold mb-2">
+              <span className="text-primary">Limited Time</span> Kits
+            </h2>
+            <p className="text-muted-foreground">All kits at €20 each - Special offer!</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {limitedTimeKits.map((product) => (
+              <ProductCard key={product.node.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Best Sellers Section */}
+      {bestSellers.length > 0 && (
+        <section className="max-w-7xl mx-auto px-6 py-16 bg-muted/30">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-bold mb-2">
+              <span className="text-primary">Best</span> Sellers
+            </h2>
+            <p className="text-muted-foreground">Our most popular products for foot comfort</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            {bestSellers.map((product) => (
+              <ProductCard key={product.node.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
+    </>
   );
 };

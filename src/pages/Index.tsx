@@ -2,6 +2,9 @@ import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { ProductGrid } from "@/components/ProductGrid";
+import { SaleCTA } from "@/components/SaleCTA";
+import { FAQ } from "@/components/FAQ";
+import { Footer } from "@/components/Footer";
 
 const Index = () => {
   return (
@@ -10,6 +13,9 @@ const Index = () => {
       <Navigation />
       <Hero />
       <ProductGrid />
+      <SaleCTA />
+      <FAQ />
+      <Footer />
     </div>
   );
 };
