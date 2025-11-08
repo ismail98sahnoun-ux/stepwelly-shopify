@@ -107,9 +107,11 @@ export default function Product() {
   const [selectedVariant, setSelectedVariant] = useState<any>(null);
   const [selectedImage, setSelectedImage] = useState<any>(null);
   const [selectedSize, setSelectedSize] = useState("");
+  const [selectedHeight, setSelectedHeight] = useState("");
   const [showStickyBanner, setShowStickyBanner] = useState(false);
   const addItem = useCartStore(state => state.addItem);
   const sizes = ["35-36", "37-38", "39-40", "41-42", "43-44", "45-46"];
+  const heightOptions = ["1.5cm", "2.5cm", "3.5cm"];
   useEffect(() => {
     const loadProduct = async () => {
       try {
@@ -174,20 +176,46 @@ export default function Product() {
       });
       return;
     }
+    if (handle === "height-insoles" && !selectedHeight) {
+      toast.error("Please select a height", {
+        description: "Choose your desired height boost before adding to cart.",
+        position: "top-center"
+      });
+      return;
+    }
+    
+    const options = [{
+      name: "Size",
+      value: selectedSize
+    }];
+    
+    if (handle === "height-insoles" && selectedHeight) {
+      options.push({
+        name: "Height",
+        value: selectedHeight
+      });
+    }
+    
+    const variantTitle = handle === "height-insoles" 
+      ? `${selectedVariant.title} - Size ${selectedSize} - ${selectedHeight}` 
+      : `${selectedVariant.title} - Size ${selectedSize}`;
+    
     const cartItem = {
       product,
       variantId: selectedVariant.id,
-      variantTitle: `${selectedVariant.title} - Size ${selectedSize}`,
+      variantTitle,
       price: selectedVariant.price,
       quantity: 1,
-      selectedOptions: [...(selectedVariant.selectedOptions || []), {
-        name: "Size",
-        value: selectedSize
-      }]
+      selectedOptions: [...(selectedVariant.selectedOptions || []), ...options]
     };
     addItem(cartItem);
+    
+    const description = handle === "height-insoles"
+      ? `${product.node.title} (Size ${selectedSize}, Height ${selectedHeight}) has been added to your cart.`
+      : `${product.node.title} (Size ${selectedSize}) has been added to your cart.`;
+    
     toast.success("Added to cart", {
-      description: `${product.node.title} (Size ${selectedSize}) has been added to your cart.`,
+      description,
       position: "top-center"
     });
   };
@@ -200,20 +228,46 @@ export default function Product() {
       });
       return;
     }
+    if (handle === "height-insoles" && !selectedHeight) {
+      toast.error("Please select a height", {
+        description: "Choose your desired height boost before adding bundle to cart.",
+        position: "top-center"
+      });
+      return;
+    }
+    
+    const options = [{
+      name: "Size",
+      value: selectedSize
+    }];
+    
+    if (handle === "height-insoles" && selectedHeight) {
+      options.push({
+        name: "Height",
+        value: selectedHeight
+      });
+    }
+    
+    const variantTitle = handle === "height-insoles"
+      ? `${selectedVariant.title} - Size ${selectedSize} - ${selectedHeight} (Bundle x${quantity})`
+      : `${selectedVariant.title} - Size ${selectedSize} (Bundle x${quantity})`;
+    
     const cartItem = {
       product,
       variantId: selectedVariant.id,
-      variantTitle: `${selectedVariant.title} - Size ${selectedSize} (Bundle x${quantity})`,
+      variantTitle,
       price: selectedVariant.price,
       quantity,
-      selectedOptions: [...(selectedVariant.selectedOptions || []), {
-        name: "Size",
-        value: selectedSize
-      }]
+      selectedOptions: [...(selectedVariant.selectedOptions || []), ...options]
     };
     addItem(cartItem);
+    
+    const description = handle === "height-insoles"
+      ? `${quantity}x ${product.node.title} (Size ${selectedSize}, Height ${selectedHeight}) bundle has been added to your cart.`
+      : `${quantity}x ${product.node.title} (Size ${selectedSize}) bundle has been added to your cart.`;
+    
     toast.success("Bundle added to cart", {
-      description: `${quantity}x ${product.node.title} (Size ${selectedSize}) bundle has been added to your cart.`,
+      description,
       position: "top-center"
     });
   };
@@ -409,6 +463,27 @@ export default function Product() {
                 ✂️ Size adjustable - cut along dotted line if needed
               </p>
             </div>
+
+            {/* Height Selector - Only for Height Insoles */}
+            {handle === "height-insoles" && (
+              <div className="space-y-3 py-4">
+                <Label className="text-base font-semibold">Select Height Boost</Label>
+                <RadioGroup value={selectedHeight} onValueChange={setSelectedHeight}>
+                  <div className="grid grid-cols-3 gap-3">
+                    {heightOptions.map(height => <div key={height}>
+                        <RadioGroupItem value={height} id={`height-${height}`} className="peer sr-only" />
+                        <Label htmlFor={`height-${height}`} className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium">
+                          <span className="text-lg font-bold">{height}</span>
+                          <span className="text-xs mt-1">Level {height === "1.5cm" ? "1" : height === "2.5cm" ? "2" : "3"}</span>
+                        </Label>
+                      </div>)}
+                  </div>
+                </RadioGroup>
+                <p className="text-sm text-muted-foreground">
+                  Choose your preferred height boost for maximum comfort and confidence
+                </p>
+              </div>
+            )}
 
             {/* Key Features */}
             <div className="space-y-3 py-4 border-y">
