@@ -52,6 +52,11 @@ import heightInsolesMainImage from "@/assets/height-insoles-main.webp";
 import heightInsolesStack from "@/assets/height-insoles-stack.webp";
 import heightInsolesFlexible from "@/assets/height-insoles-flexible.webp";
 import heightInsolesSizes from "@/assets/height-insoles-sizes.webp";
+import reviewCompression1 from "@/assets/review-compression-1.png";
+import reviewCompression2 from "@/assets/review-compression-2.png";
+import reviewCompression3 from "@/assets/review-compression-3.png";
+import reviewCompression4 from "@/assets/review-compression-4.png";
+import reviewCompression5 from "@/assets/review-compression-5.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -114,6 +119,53 @@ export default function Product() {
   const sizes = (handle === "height-insoles" || handle === "compression-socks") ? ["S-M", "L-XL"] : ["35-36", "37-38", "39-40", "41-42", "43-44", "45-46"];
   const heightOptions = ["1.5cm", "2.5cm", "3.5cm"];
   const colorOptions = ["Beige", "Black"];
+  
+  // Compression socks reviews
+  const compressionSocksReviews = [
+    {
+      id: "1",
+      author: "Verified Customer",
+      rating: 5,
+      date: "Color: YS001-350-SK, Size: S-M",
+      content: "It arrived on time and is very helpful for the feet, it helps a lot in its function, thank you.",
+      verified: true,
+      images: [reviewCompression1]
+    },
+    {
+      id: "2",
+      author: "Verified Customer",
+      rating: 5,
+      date: "Size: L/XL, Color: Beige-1Pair",
+      content: "Second purchase because they are excellent and fulfill their function very well.",
+      verified: true,
+      images: [reviewCompression2, reviewCompression3]
+    },
+    {
+      id: "3",
+      author: "Verified Customer",
+      rating: 5,
+      date: "Size: 40",
+      content: "As described; tight, support, light. Fast delivery. Fits perfectly to my size 40, fits well to the foot, worn all day, comfortable foot. Thanks, I recommend this product. 👌",
+      verified: true,
+      images: [reviewCompression4, reviewCompression5]
+    },
+    {
+      id: "4",
+      author: "Verified Customer",
+      rating: 5,
+      date: "Verified Purchase",
+      content: "Item as described, arrived on time.",
+      verified: true
+    },
+    {
+      id: "5",
+      author: "Verified Customer",
+      rating: 5,
+      date: "Verified Purchase",
+      content: "Excellent product",
+      verified: true
+    }
+  ];
   useEffect(() => {
     const loadProduct = async () => {
       try {
@@ -762,7 +814,7 @@ export default function Product() {
 
       <div className="max-w-7xl mx-auto px-6 pb-16">
         {/* Reviews Section */}
-        <ProductReviews />
+        <ProductReviews reviews={handle === "compression-socks" ? compressionSocksReviews : undefined} />
       </div>
       
       <Footer />
