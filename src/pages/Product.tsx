@@ -34,6 +34,9 @@ import toeKitCushion from "@/assets/toe-kit-cushion.png";
 import toeKitInsole from "@/assets/toe-kit-insole.png";
 import toeKitSeparator from "@/assets/toe-kit-separator.png";
 import heelKitMainImage from "@/assets/heel-kit-main.png";
+import heelKitCushion from "@/assets/heel-kit-cushion.png";
+import heelKitInsole from "@/assets/heel-kit-insole.png";
+import heelKitMassage from "@/assets/heel-kit-massage.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -238,6 +241,12 @@ export default function Product() {
       { url: toeKitCushion, altText: "Toe Cushion Pads" },
       { url: toeKitInsole, altText: "Massage Insole with Arch Support" },
       { url: toeKitSeparator, altText: "Toe Separator for Relief" }
+    ];
+  } else if (handle === "heel-kit") {
+    additionalImages = [
+      { url: heelKitCushion, altText: "Heel Cushion Pad" },
+      { url: heelKitInsole, altText: "Heel Relief Insole with Massage Points" },
+      { url: heelKitMassage, altText: "Massage Cushion for Heel Relief" }
     ];
   } else {
     additionalImages = [
