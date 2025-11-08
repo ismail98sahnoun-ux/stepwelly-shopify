@@ -96,9 +96,7 @@ export default function Product() {
           setSelectedVariant(data.data.productByHandle.variants.edges[0]?.node);
           // Use appropriate main image based on product handle
           const mainImage = handle === "plantar-fasciitis-kit" ? kitMainImage : insoleMainImage;
-          const altText = handle === "plantar-fasciitis-kit" 
-            ? "Stepwelly Complete Relief Kit - Massage Insole & Roller" 
-            : "Stepwelly Massage Insole";
+          const altText = handle === "plantar-fasciitis-kit" ? "Stepwelly Complete Relief Kit - Massage Insole & Roller" : "Stepwelly Massage Insole";
           setSelectedImage({
             url: mainImage,
             altText
@@ -200,9 +198,7 @@ export default function Product() {
   } = product;
   // Prepend local main image to Shopify images
   const mainImageUrl = handle === "plantar-fasciitis-kit" ? kitMainImage : insoleMainImage;
-  const mainImageAlt = handle === "plantar-fasciitis-kit" 
-    ? "Stepwelly Complete Relief Kit - Massage Insole & Roller" 
-    : "Stepwelly Massage Insole - Main";
+  const mainImageAlt = handle === "plantar-fasciitis-kit" ? "Stepwelly Complete Relief Kit - Massage Insole & Roller" : "Stepwelly Massage Insole - Main";
   const localMainImage = {
     url: mainImageUrl,
     altText: mainImageAlt
@@ -240,15 +236,11 @@ export default function Product() {
               {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || node.title} className="w-full h-full object-contain" />}
             </div>
             {images.length > 1 && <div className="grid grid-cols-2 gap-4">
-                {images.slice(1, 5).map((img, idx) => (
-                  <div key={idx} className="rounded-lg overflow-hidden bg-muted" style={{ aspectRatio: '1/1' }}>
-                    <img 
-                      src={img.url} 
-                      alt={img.altText || `Product view ${idx + 1}`} 
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                ))}
+                {images.slice(1, 5).map((img, idx) => <div key={idx} className="rounded-lg overflow-hidden bg-muted" style={{
+              aspectRatio: '1/1'
+            }}>
+                    
+                  </div>)}
               </div>}
           </div>
           
