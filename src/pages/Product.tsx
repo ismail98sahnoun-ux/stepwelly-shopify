@@ -19,6 +19,10 @@ import { ComparisonTable } from "@/components/ComparisonTable";
 import { ExpertRecommendation } from "@/components/ExpertRecommendation";
 import { Footer } from "@/components/Footer";
 import insoleMainImage from "@/assets/insole-main.png";
+import insoleArchCushion from "@/assets/insole-arch-cushion.png";
+import insoleAdjustable from "@/assets/insole-adjustable.png";
+import insoleUniversalFit from "@/assets/insole-universal-fit.png";
+import insoleFeelLight from "@/assets/insole-feel-light.png";
 
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
@@ -202,8 +206,14 @@ export default function Product() {
   const { node } = product;
   // Prepend local main image to Shopify images
   const localMainImage = { url: insoleMainImage, altText: "Stepwelly Massage Insole - Main" };
+  const additionalImages = [
+    { url: insoleArchCushion, altText: "Arch Cushion Support" },
+    { url: insoleAdjustable, altText: "Adjustable Insole Colors" },
+    { url: insoleUniversalFit, altText: "Universal Fit for All Shoes" },
+    { url: insoleFeelLight, altText: "Feel Light and Comfortable" },
+  ];
   const shopifyImages = node.images.edges.map(edge => edge.node);
-  const images = [localMainImage, ...shopifyImages];
+  const images = [localMainImage, ...additionalImages, ...shopifyImages];
 
   return (
     <>
@@ -232,7 +242,7 @@ export default function Product() {
               )}
             </div>
             {images.length > 1 && (
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 {images.map((img, idx) => (
                   <button
                     key={idx}
@@ -244,7 +254,7 @@ export default function Product() {
                     <img
                       src={img.url}
                       alt={img.altText || `${node.title} ${idx + 1}`}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain"
                     />
                   </button>
                 ))}
