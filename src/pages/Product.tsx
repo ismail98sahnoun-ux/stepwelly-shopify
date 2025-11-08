@@ -198,6 +198,9 @@ export default function Product() {
           } else if (handle === "massage-roller") {
             mainImage = massageRollerMainImage;
             altText = "Stepwelly Massage Roller";
+          } else if (handle === "height-insoles") {
+            mainImage = heightInsolesHero;
+            altText = "Stepwelly Height Insoles - Stack of Layers";
           }
           
           setSelectedImage({
@@ -405,8 +408,8 @@ export default function Product() {
     mainImageUrl = compressionSocksMainImage;
     mainImageAlt = "Stepwelly Compression Socks";
   } else if (handle === "height-insoles") {
-    mainImageUrl = heightInsolesMainImage;
-    mainImageAlt = "Stepwelly Height Insoles";
+    mainImageUrl = heightInsolesHero;
+    mainImageAlt = "Stepwelly Height Insoles - Stack of Layers";
   }
   const localMainImage = {
     url: mainImageUrl,
@@ -481,11 +484,7 @@ export default function Product() {
             <div className="rounded-lg overflow-hidden bg-muted" style={{
             aspectRatio: '1/1'
           }}>
-              {handle === "height-insoles" ? (
-                <img src={heightInsolesHero} alt="Height Increase Insoles - Stack of Layers" className="w-full h-full object-contain" />
-              ) : (
-                selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-contain" />
-              )}
+              {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-contain" />}
             </div>
             {images.length > 1 && <div className="grid grid-cols-3 gap-4">
                 {images.slice(1, 4).map((img, idx) => <div key={idx} onClick={() => setSelectedImage(img)} className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" style={{
