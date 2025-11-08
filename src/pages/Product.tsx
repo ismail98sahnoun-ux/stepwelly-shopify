@@ -332,44 +332,46 @@ export default function Product() {
             </Button>
 
             {/* Bundle Offers */}
-            <div className="mt-6 space-y-4">
-              <h3 className="text-xl font-bold">Special Bundle Offers</h3>
+            <div className="mt-6">
+              <h3 className="text-xl font-bold mb-4">Special Bundle Offers</h3>
               
-              <BundleOffer
-                onAddBundle={() => handleAddBundle(2)}
-                originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.80}
-                currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                quantity={2}
-                discount={20}
-              />
-              
-              <BundleOffer
-                onAddBundle={() => handleAddBundle(3)}
-                originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 3 * 0.70}
-                currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                quantity={3}
-                discount={30}
-              />
-              
-              <BundleOffer
-                onAddBundle={() => handleAddBundle(4)}
-                originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 4 * 0.65}
-                currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                quantity={4}
-                discount={35}
-              />
-              
-              <BundleOffer
-                onAddBundle={() => handleAddBundle(5)}
-                originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 5 * 0.60}
-                currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                quantity={5}
-                discount={40}
-              />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <BundleOffer
+                  onAddBundle={() => handleAddBundle(2)}
+                  originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
+                  bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.80}
+                  currencyCode={node.priceRange.minVariantPrice.currencyCode}
+                  quantity={2}
+                  discount={20}
+                />
+                
+                <BundleOffer
+                  onAddBundle={() => handleAddBundle(3)}
+                  originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
+                  bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 3 * 0.70}
+                  currencyCode={node.priceRange.minVariantPrice.currencyCode}
+                  quantity={3}
+                  discount={30}
+                />
+                
+                <BundleOffer
+                  onAddBundle={() => handleAddBundle(4)}
+                  originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
+                  bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 4 * 0.65}
+                  currencyCode={node.priceRange.minVariantPrice.currencyCode}
+                  quantity={4}
+                  discount={35}
+                />
+                
+                <BundleOffer
+                  onAddBundle={() => handleAddBundle(5)}
+                  originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
+                  bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 5 * 0.60}
+                  currencyCode={node.priceRange.minVariantPrice.currencyCode}
+                  quantity={5}
+                  discount={40}
+                />
+              </div>
             </div>
           </div>
         </div>
