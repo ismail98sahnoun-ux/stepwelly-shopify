@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import saleCTAInsole from "@/assets/sale-cta-insole.png";
 
 export const SaleCTA = () => {
   const navigate = useNavigate();
@@ -20,12 +21,11 @@ export const SaleCTA = () => {
             </Button>
           </div>
 
-          <div className="relative h-64 md:h-96 rounded-xl flex items-center justify-center bg-black/20">
-            {/* Image de fond affichée entièrement */}
+          <div className="relative h-64 md:h-96 rounded-xl flex items-center justify-center overflow-hidden">
             <img
-              src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.ebay.co.uk%2Fitm%2F126829717390&psig=AOvVaw3YYjyQhelDczbV6IJiAUU6&ust=1762664803072000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCOiZ6KDk4ZADFQAAAAAdAAAAABAE"
-              alt="Product"
-              className="w-full h-full object-contain"
+              src={saleCTAInsole}
+              alt="Stepwelly Orange Massage Insole - No comfort? No cost"
+              className="w-full h-full object-cover"
             />
           </div>
         </div>
