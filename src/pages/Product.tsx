@@ -13,10 +13,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import insoleArchImage from "@/assets/insole-arch.png";
-import insoleMassageImage from "@/assets/insole-massage.png";
-import insoleFitsImage from "@/assets/insole-fits.png";
-import insoleTrimmableImage from "@/assets/insole-trimmable.png";
 
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
@@ -331,51 +327,44 @@ export default function Product() {
             </Button>
 
             {/* Bundle Offers */}
-            <div className="mt-6 space-y-3">
-              <h3 className="text-xl font-bold">Bundle & Save More</h3>
-              <p className="text-sm text-muted-foreground mb-4">Buy more, save more! Limited time offer.</p>
+            <div className="mt-6 space-y-4">
+              <h3 className="text-xl font-bold">Special Bundle Offers</h3>
               
-              <div className="grid grid-cols-2 gap-3">
-                <BundleOffer
-                  onAddBundle={() => handleAddBundle(2)}
-                  originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                  bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.80}
-                  currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                  quantity={2}
-                  discount={20}
-                  complementaryProducts={["Shoe Deodorizer", "Insole Cleaner"]}
-                />
-                
-                <BundleOffer
-                  onAddBundle={() => handleAddBundle(3)}
-                  originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                  bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 3 * 0.70}
-                  currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                  quantity={3}
-                  discount={30}
-                  complementaryProducts={["Premium Shoe Brush", "Storage Bag"]}
-                />
-                
-                <BundleOffer
-                  onAddBundle={() => handleAddBundle(4)}
-                  originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                  bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 4 * 0.65}
-                  currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                  quantity={4}
-                  discount={35}
-                  complementaryProducts={["Grip Socks", "Foot Care Kit"]}
-                />
-                
-                <BundleOffer
-                  onAddBundle={() => handleAddBundle(5)}
-                  originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                  bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 5 * 0.60}
-                  currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                  quantity={5}
-                  discount={40}
-                  complementaryProducts={["All Accessories Bundle", "Premium Care Set"]}
-                />
-              </div>
+              <BundleOffer
+                onAddBundle={() => handleAddBundle(2)}
+                originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
+                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.80}
+                currencyCode={node.priceRange.minVariantPrice.currencyCode}
+                quantity={2}
+                discount={20}
+              />
+              
+              <BundleOffer
+                onAddBundle={() => handleAddBundle(3)}
+                originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
+                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 3 * 0.70}
+                currencyCode={node.priceRange.minVariantPrice.currencyCode}
+                quantity={3}
+                discount={30}
+              />
+              
+              <BundleOffer
+                onAddBundle={() => handleAddBundle(4)}
+                originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
+                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 4 * 0.65}
+                currencyCode={node.priceRange.minVariantPrice.currencyCode}
+                quantity={4}
+                discount={35}
+              />
+              
+              <BundleOffer
+                onAddBundle={() => handleAddBundle(5)}
+                originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
+                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 5 * 0.60}
+                currencyCode={node.priceRange.minVariantPrice.currencyCode}
+                quantity={5}
+                discount={40}
+              />
             </div>
           </div>
         </div>
@@ -463,54 +452,37 @@ export default function Product() {
         {/* Product Features for Massage Insole */}
         {handle === "massage-insole" && (
           <div className="mb-16">
-            <h2 className="text-3xl font-bold text-center mb-8">Key Features</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Card className="p-6 bg-gradient-to-br from-orange-500/10 to-orange-600/20 border-orange-500/30 hover:shadow-xl transition-shadow">
-                <div className="aspect-square rounded-lg overflow-hidden mb-4 bg-white">
-                  <img 
-                    src={insoleArchImage} 
-                    alt="Arch Support Feature"
-                    className="w-full h-full object-cover"
-                  />
+              <Card className="p-6 bg-gradient-to-br from-orange-500/10 to-orange-600/20 border-orange-500/30">
+                <div className="aspect-square rounded-lg bg-orange-500/20 mb-4 flex items-center justify-center">
+                  <div className="text-4xl">🦶</div>
                 </div>
                 <h3 className="text-xl font-bold mb-2">arch support.</h3>
-                <p className="text-sm text-muted-foreground">Proper arch support promotes better spine alignment and posture.</p>
+                <p className="text-sm text-muted-foreground">Proper arch support promotes better spine alignment.</p>
               </Card>
               
-              <Card className="p-6 bg-gradient-to-br from-orange-600/10 to-orange-700/20 border-orange-600/30 hover:shadow-xl transition-shadow">
-                <div className="aspect-square rounded-lg overflow-hidden mb-4 bg-white">
-                  <img 
-                    src={insoleMassageImage} 
-                    alt="Massage Points Feature"
-                    className="w-full h-full object-cover"
-                  />
+              <Card className="p-6 bg-gradient-to-br from-orange-600/10 to-orange-700/20 border-orange-600/30">
+                <div className="aspect-square rounded-lg bg-orange-600/20 mb-4 flex items-center justify-center">
+                  <div className="text-4xl">💆</div>
                 </div>
                 <h3 className="text-xl font-bold mb-2">massage.</h3>
-                <p className="text-sm text-muted-foreground">Therapeutic massage points provide relief with every step you take.</p>
+                <p className="text-sm text-muted-foreground">Massage points provide therapeutic relief with every step.</p>
               </Card>
               
-              <Card className="p-6 bg-gradient-to-br from-orange-500/10 to-orange-600/20 border-orange-500/30 hover:shadow-xl transition-shadow">
-                <div className="aspect-square rounded-lg overflow-hidden mb-4 bg-white">
-                  <img 
-                    src={insoleFitsImage} 
-                    alt="Universal Fit Feature"
-                    className="w-full h-full object-cover"
-                  />
+              <Card className="p-6 bg-gradient-to-br from-orange-500/10 to-orange-600/20 border-orange-500/30">
+                <div className="aspect-square rounded-lg bg-orange-500/20 mb-4 flex items-center justify-center">
+                  <div className="text-4xl">👟</div>
                 </div>
                 <h3 className="text-xl font-bold mb-2">fits any shoe.</h3>
-                <p className="text-sm text-muted-foreground">Universal design fits all shoe types perfectly for maximum comfort.</p>
+                <p className="text-sm text-muted-foreground">Universal design fits all shoe types perfectly.</p>
               </Card>
               
-              <Card className="p-6 bg-gradient-to-br from-orange-600/10 to-orange-700/20 border-orange-600/30 hover:shadow-xl transition-shadow">
-                <div className="aspect-square rounded-lg overflow-hidden mb-4 bg-white">
-                  <img 
-                    src={insoleTrimmableImage} 
-                    alt="Trimmable Feature"
-                    className="w-full h-full object-cover"
-                  />
+              <Card className="p-6 bg-gradient-to-br from-orange-600/10 to-orange-700/20 border-orange-600/30">
+                <div className="aspect-square rounded-lg bg-orange-600/20 mb-4 flex items-center justify-center">
+                  <div className="text-4xl">✂️</div>
                 </div>
                 <h3 className="text-xl font-bold mb-2">trimmable.</h3>
-                <p className="text-sm text-muted-foreground">Simply cut along the dotted line with scissors for perfect fit.</p>
+                <p className="text-sm text-muted-foreground">Simply cut along the dotted line with scissors.</p>
               </Card>
             </div>
           </div>
