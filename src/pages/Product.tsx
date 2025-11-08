@@ -44,6 +44,7 @@ import massageRollerScenarios from "@/assets/massage-roller-scenarios.png";
 import heelCushionMainImage from "@/assets/heel-cushion-main.png";
 import heelCushionUsage from "@/assets/heel-cushion-usage.png";
 import heelCushionDetail from "@/assets/heel-cushion-detail.png";
+import compressionSocksMainImage from "@/assets/compression-socks-main.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -235,8 +236,16 @@ export default function Product() {
     node
   } = product;
   // Prepend local main image to Shopify images
-  const mainImageUrl = handle === "plantar-fasciitis-kit" ? kitMainImage : insoleMainImage;
-  const mainImageAlt = handle === "plantar-fasciitis-kit" ? "Stepwelly Complete Relief Kit - Massage Insole & Roller" : "Stepwelly Massage Insole - Main";
+  let mainImageUrl = insoleMainImage;
+  let mainImageAlt = "Stepwelly Massage Insole - Main";
+  
+  if (handle === "plantar-fasciitis-kit") {
+    mainImageUrl = kitMainImage;
+    mainImageAlt = "Stepwelly Complete Relief Kit - Massage Insole & Roller";
+  } else if (handle === "compression-socks") {
+    mainImageUrl = compressionSocksMainImage;
+    mainImageAlt = "Stepwelly Compression Socks";
+  }
   const localMainImage = {
     url: mainImageUrl,
     altText: mainImageAlt
