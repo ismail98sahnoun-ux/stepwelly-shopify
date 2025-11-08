@@ -29,7 +29,6 @@ import kitMainImage from "@/assets/kit-main.png";
 import kitRollerImage from "@/assets/kit-roller.png";
 import kitFootMassagerImage from "@/assets/kit-foot-massager.png";
 import kitInsolesImage from "@/assets/kit-insoles.png";
-import toeKitMainImage from "@/assets/toe-kit-main.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -203,16 +202,8 @@ export default function Product() {
     node
   } = product;
   // Prepend local main image to Shopify images
-  const mainImageUrl = handle === "plantar-fasciitis-kit" 
-    ? kitMainImage 
-    : handle === "toe-kit" 
-    ? toeKitMainImage 
-    : insoleMainImage;
-  const mainImageAlt = handle === "plantar-fasciitis-kit" 
-    ? "Stepwelly Complete Relief Kit - Massage Insole & Roller" 
-    : handle === "toe-kit"
-    ? "Stepwelly Toe Kit - Complete Toe Care Relief"
-    : "Stepwelly Massage Insole - Main";
+  const mainImageUrl = handle === "plantar-fasciitis-kit" ? kitMainImage : insoleMainImage;
+  const mainImageAlt = handle === "plantar-fasciitis-kit" ? "Stepwelly Complete Relief Kit - Massage Insole & Roller" : "Stepwelly Massage Insole - Main";
   const localMainImage = {
     url: mainImageUrl,
     altText: mainImageAlt
@@ -259,7 +250,7 @@ export default function Product() {
             
             {/* Arch Support Comparison */}
             <div className="rounded-lg overflow-hidden bg-background border">
-              <img src={handle === "toe-kit" ? toeKitMainImage : archSupportComparison} alt={handle === "toe-kit" ? "Toe Kit - Complete Toe Care Relief" : "Arch Support Before and After Comparison"} className="w-full h-auto object-contain" />
+              <img src={archSupportComparison} alt="Arch Support Before and After Comparison" className="w-full h-auto object-contain" />
             </div>
           </div>
           
