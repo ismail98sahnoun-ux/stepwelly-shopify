@@ -9,9 +9,7 @@ export const Navigation = () => {
           <Menu className="h-6 w-6" />
         </Button>
         
-        <Link to="/" className="text-2xl font-bold tracking-wider">
-          stepprs.
-        </Link>
+        <Link to="/" className="text-2xl font-bold tracking-wider">Stepwelly</Link>
         
         <div className="flex items-center gap-2">
           
