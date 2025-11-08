@@ -48,6 +48,7 @@ import compressionSocksMainImage from "@/assets/compression-socks-main.png";
 import compressionSocksDetail from "@/assets/compression-socks-detail.webp";
 import compressionSocksHiking from "@/assets/compression-socks-hiking.webp";
 import compressionSocksOutdoor from "@/assets/compression-socks-outdoor.webp";
+import heightInsolesMainImage from "@/assets/height-insoles-main.webp";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -248,6 +249,9 @@ export default function Product() {
   } else if (handle === "compression-socks") {
     mainImageUrl = compressionSocksMainImage;
     mainImageAlt = "Stepwelly Compression Socks";
+  } else if (handle === "height-insoles") {
+    mainImageUrl = heightInsolesMainImage;
+    mainImageAlt = "Stepwelly Height Insoles";
   }
   const localMainImage = {
     url: mainImageUrl,
