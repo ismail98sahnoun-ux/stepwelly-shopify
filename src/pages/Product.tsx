@@ -335,7 +335,7 @@ export default function Product() {
             <div className="mt-6">
               <h3 className="text-xl font-bold mb-4">Special Bundle Offers</h3>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-4">
                 <BundleOffer
                   onAddBundle={() => handleAddBundle(2)}
                   originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
