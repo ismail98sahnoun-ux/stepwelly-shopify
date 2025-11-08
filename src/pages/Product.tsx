@@ -49,6 +49,9 @@ import compressionSocksDetail from "@/assets/compression-socks-detail.webp";
 import compressionSocksHiking from "@/assets/compression-socks-hiking.webp";
 import compressionSocksOutdoor from "@/assets/compression-socks-outdoor.webp";
 import heightInsolesMainImage from "@/assets/height-insoles-main.webp";
+import heightInsolesStack from "@/assets/height-insoles-stack.webp";
+import heightInsolesFlexible from "@/assets/height-insoles-flexible.webp";
+import heightInsolesSizes from "@/assets/height-insoles-sizes.webp";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -293,6 +296,12 @@ export default function Product() {
       { url: compressionSocksDetail, altText: "Compression socks detail view with toe opening" },
       { url: compressionSocksHiking, altText: "Compression socks for hiking and outdoor activities" },
       { url: compressionSocksOutdoor, altText: "Compression socks ankle support outdoors" }
+    ];
+  } else if (handle === "height-insoles") {
+    additionalImages = [
+      { url: heightInsolesStack, altText: "Height insoles stacked showing multiple layers" },
+      { url: heightInsolesFlexible, altText: "Flexible height insoles with comfortable design" },
+      { url: heightInsolesSizes, altText: "Choose your height - Level 1, 2, and 3 boost options" }
     ];
   } else {
     additionalImages = [
