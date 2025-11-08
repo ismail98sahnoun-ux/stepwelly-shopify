@@ -23,7 +23,6 @@ import insoleArchCushion from "@/assets/insole-arch-cushion.png";
 import insoleAdjustable from "@/assets/insole-adjustable.png";
 import insoleUniversalFit from "@/assets/insole-universal-fit.png";
 import insoleFeelLight from "@/assets/insole-feel-light.png";
-import insoleBeforeAfter from "@/assets/insole-before-after.png";
 import kitMainImage from "@/assets/kit-main.png";
 import kitRollerImage from "@/assets/kit-roller.png";
 import kitFootMassagerImage from "@/assets/kit-foot-massager.png";
@@ -214,7 +213,6 @@ export default function Product() {
         { url: kitInsolesImage, altText: "Massage Insoles - Both Sides" }
       ]
     : [
-        { url: insoleBeforeAfter, altText: "Before and After - Arch Support Alignment" },
         { url: insoleArchCushion, altText: "Arch Cushion Support" },
         { url: insoleAdjustable, altText: "Adjustable Insole Colors" },
         { url: insoleUniversalFit, altText: "Universal Fit for All Shoes" },
@@ -321,7 +319,7 @@ export default function Product() {
             <div className="mt-6">
               <h3 className="text-xl font-bold mb-4">Special Bundle Offers</h3>
               
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <BundleOffer onAddBundle={() => handleAddBundle(2)} originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.80} currencyCode={node.priceRange.minVariantPrice.currencyCode} quantity={2} discount={20} />
                 
                 <BundleOffer onAddBundle={() => handleAddBundle(3)} originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 3 * 0.70} currencyCode={node.priceRange.minVariantPrice.currencyCode} quantity={3} discount={30} />
