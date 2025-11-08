@@ -24,6 +24,9 @@ import insoleAdjustable from "@/assets/insole-adjustable.png";
 import insoleUniversalFit from "@/assets/insole-universal-fit.png";
 import insoleFeelLight from "@/assets/insole-feel-light.png";
 import kitMainImage from "@/assets/kit-main.png";
+import kitRollerImage from "@/assets/kit-roller.png";
+import kitFootMassagerImage from "@/assets/kit-foot-massager.png";
+import kitInsolesImage from "@/assets/kit-insoles.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -203,19 +206,18 @@ export default function Product() {
     url: mainImageUrl,
     altText: mainImageAlt
   };
-  const additionalImages = [{
-    url: insoleArchCushion,
-    altText: "Arch Cushion Support"
-  }, {
-    url: insoleAdjustable,
-    altText: "Adjustable Insole Colors"
-  }, {
-    url: insoleUniversalFit,
-    altText: "Universal Fit for All Shoes"
-  }, {
-    url: insoleFeelLight,
-    altText: "Feel Light and Comfortable"
-  }];
+  const additionalImages = handle === "plantar-fasciitis-kit" 
+    ? [
+        { url: kitRollerImage, altText: "Massage Roller for Foot Relief" },
+        { url: kitFootMassagerImage, altText: "Foot Massager Device" },
+        { url: kitInsolesImage, altText: "Massage Insoles - Both Sides" }
+      ]
+    : [
+        { url: insoleArchCushion, altText: "Arch Cushion Support" },
+        { url: insoleAdjustable, altText: "Adjustable Insole Colors" },
+        { url: insoleUniversalFit, altText: "Universal Fit for All Shoes" },
+        { url: insoleFeelLight, altText: "Feel Light and Comfortable" }
+      ];
   const shopifyImages = node.images.edges.map(edge => edge.node);
   const images = [localMainImage, ...additionalImages, ...shopifyImages];
   return <>
@@ -235,11 +237,11 @@ export default function Product() {
           }}>
               {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || node.title} className="w-full h-full object-contain" />}
             </div>
-            {images.length > 1 && <div className="grid grid-cols-2 gap-4">
-                {images.slice(1, 5).map((img, idx) => <div key={idx} className="rounded-lg overflow-hidden bg-muted" style={{
+            {images.length > 1 && <div className="grid grid-cols-3 gap-4">
+                {images.slice(1, 4).map((img, idx) => <div key={idx} onClick={() => setSelectedImage(img)} className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" style={{
               aspectRatio: '1/1'
             }}>
-                    
+                    <img src={img.url} alt={img.altText || `Product image ${idx + 2}`} className="w-full h-full object-contain" />
                   </div>)}
               </div>}
           </div>
