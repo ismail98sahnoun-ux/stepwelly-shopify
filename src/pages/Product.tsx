@@ -23,6 +23,7 @@ import insoleArchCushion from "@/assets/insole-arch-cushion.png";
 import insoleAdjustable from "@/assets/insole-adjustable.png";
 import insoleUniversalFit from "@/assets/insole-universal-fit.png";
 import insoleFeelLight from "@/assets/insole-feel-light.png";
+import insoleBeforeAfter from "@/assets/insole-before-after.png";
 import kitMainImage from "@/assets/kit-main.png";
 import kitRollerImage from "@/assets/kit-roller.png";
 import kitFootMassagerImage from "@/assets/kit-foot-massager.png";
@@ -216,7 +217,8 @@ export default function Product() {
         { url: insoleArchCushion, altText: "Arch Cushion Support" },
         { url: insoleAdjustable, altText: "Adjustable Insole Colors" },
         { url: insoleUniversalFit, altText: "Universal Fit for All Shoes" },
-        { url: insoleFeelLight, altText: "Feel Light and Comfortable" }
+        { url: insoleFeelLight, altText: "Feel Light and Comfortable" },
+        { url: insoleBeforeAfter, altText: "Before and After - Arch Support Alignment" }
       ];
   const shopifyImages = node.images.edges.map(edge => edge.node);
   const images = [localMainImage, ...additionalImages, ...shopifyImages];
