@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import saleCTAInsole from "@/assets/sale-cta-insole.png";
+import saleCTAInsole from "@/assets/sale-cta-insole-new.png";
 
 export const SaleCTA = () => {
   const navigate = useNavigate();
@@ -21,10 +21,13 @@ export const SaleCTA = () => {
             </Button>
           </div>
 
-          <div className="relative h-64 md:h-96 rounded-xl flex items-center justify-center overflow-hidden">
+          <div 
+            className="relative h-64 md:h-96 rounded-xl flex items-center justify-center overflow-hidden cursor-pointer transition-transform hover:scale-105"
+            onClick={() => navigate('/product/massage-insole')}
+          >
             <img
               src={saleCTAInsole}
-              alt="Stepwelly Orange Massage Insole - No comfort? No cost"
+              alt="Stepwelly Orange Massage Insole - Click to shop"
               className="w-full h-full object-contain"
             />
           </div>
