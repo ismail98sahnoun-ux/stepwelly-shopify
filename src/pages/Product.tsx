@@ -45,6 +45,9 @@ import heelCushionMainImage from "@/assets/heel-cushion-main.png";
 import heelCushionUsage from "@/assets/heel-cushion-usage.png";
 import heelCushionDetail from "@/assets/heel-cushion-detail.png";
 import compressionSocksMainImage from "@/assets/compression-socks-main.png";
+import compressionSocksDetail from "@/assets/compression-socks-detail.webp";
+import compressionSocksHiking from "@/assets/compression-socks-hiking.webp";
+import compressionSocksOutdoor from "@/assets/compression-socks-outdoor.webp";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -280,6 +283,12 @@ export default function Product() {
     additionalImages = [
       { url: heelCushionUsage, altText: "How to use heel cushion pads - Step by step guide" },
       { url: heelCushionDetail, altText: "Heel cushion pad detail and material close-up" }
+    ];
+  } else if (handle === "compression-socks") {
+    additionalImages = [
+      { url: compressionSocksDetail, altText: "Compression socks detail view with toe opening" },
+      { url: compressionSocksHiking, altText: "Compression socks for hiking and outdoor activities" },
+      { url: compressionSocksOutdoor, altText: "Compression socks ankle support outdoors" }
     ];
   } else {
     additionalImages = [
