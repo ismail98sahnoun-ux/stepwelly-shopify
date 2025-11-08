@@ -24,6 +24,7 @@ import insoleAdjustable from "@/assets/insole-adjustable.png";
 import insoleUniversalFit from "@/assets/insole-universal-fit.png";
 import insoleFeelLight from "@/assets/insole-feel-light.png";
 import insoleBeforeAfter from "@/assets/insole-before-after.png";
+import archSupportComparison from "@/assets/arch-support-comparison.png";
 import kitMainImage from "@/assets/kit-main.png";
 import kitRollerImage from "@/assets/kit-roller.png";
 import kitFootMassagerImage from "@/assets/kit-foot-massager.png";
@@ -246,6 +247,11 @@ export default function Product() {
                     <img src={img.url} alt={img.altText || `Product image ${idx + 2}`} className="w-full h-full object-contain" />
                   </div>)}
               </div>}
+            
+            {/* Arch Support Comparison */}
+            <div className="rounded-lg overflow-hidden bg-background border">
+              <img src={archSupportComparison} alt="Arch Support Before and After Comparison" className="w-full h-auto object-contain" />
+            </div>
           </div>
           
           {/* Product Info */}
