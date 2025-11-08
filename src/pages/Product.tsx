@@ -179,7 +179,7 @@ export default function Product() {
       author: "Marc L.",
       rating: 5,
       date: "Color: 3.5cm Shoe Size: 43-44",
-      content: "Excellent produit, vraiment confortable, pas de problèmes avec la jambe, vous pouvez bien marcher, le vendeur était très bien.",
+      content: "Excellent product, really comfortable, no problems with the leg, you can walk well, the seller was very good.",
       verified: true,
       images: [reviewHeight1]
     },
@@ -188,7 +188,7 @@ export default function Product() {
       author: "Sophie D.",
       rating: 5,
       date: "Color: 1.5cm Shoe Size: 37-38",
-      content: "Produit de haute qualité, j'ai commandé la mauvaise taille donc j'ai acheté une taille plus grande",
+      content: "High quality product, I ordered the wrong size so I bought a larger size",
       verified: true,
       images: [reviewHeight2]
     },
@@ -197,7 +197,7 @@ export default function Product() {
       author: "Julie P.",
       rating: 5,
       date: "Color: 1.5cm Shoe Size: 35-36",
-      content: "Tout comme la photo, je ne sais pas comment les attacher, ils sont utiles pour les chaussures.",
+      content: "Just like the photo, I don't know how to attach them, they are useful for shoes.",
       verified: true,
       images: [reviewHeight3, reviewHeight4]
     },
@@ -206,7 +206,7 @@ export default function Product() {
       author: "Antoine B.",
       rating: 5,
       date: "Color: 3.5cm Shoe Size: 43-44",
-      content: "Ils sont arrivés aujourd'hui, je dois les essayer. Le colis était excellent, bien scellé, et ils sont juste de la bonne taille. Ils peuvent être raccourcis s'ils sont trop grands, mais pour moi, ce n'est pas nécessaire.",
+      content: "They arrived today, I need to try them. The package was excellent, well sealed, and they are just the right size. They can be shortened if they are too big, but for me, it's not necessary.",
       verified: true
     }
   ];
