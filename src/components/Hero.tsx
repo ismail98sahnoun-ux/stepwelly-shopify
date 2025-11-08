@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Star } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import heroInsole from "@/assets/hero-insole.png";
 
 export const Hero = () => {
   const navigate = useNavigate();
@@ -35,7 +36,7 @@ export const Hero = () => {
         <div className="relative">
           <div className="relative z-10">
             <img 
-              src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80"
+              src={heroInsole}
               alt="Massage Insole"
               className="w-full max-w-lg mx-auto drop-shadow-2xl transform hover:scale-105 transition-transform duration-300"
             />
