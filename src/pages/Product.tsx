@@ -231,7 +231,7 @@ export default function Product() {
         
         <div className="grid md:grid-cols-2 gap-12 mb-16">
           {/* Image Gallery */}
-          <div className="space-y-4">
+          <div className="space-y-4 self-start">
             <div className="rounded-lg overflow-hidden bg-muted" style={{
             aspectRatio: '1/1'
           }}>
