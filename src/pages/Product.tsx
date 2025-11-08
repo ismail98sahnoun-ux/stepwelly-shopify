@@ -108,10 +108,12 @@ export default function Product() {
   const [selectedImage, setSelectedImage] = useState<any>(null);
   const [selectedSize, setSelectedSize] = useState("");
   const [selectedHeight, setSelectedHeight] = useState("");
+  const [selectedColor, setSelectedColor] = useState("");
   const [showStickyBanner, setShowStickyBanner] = useState(false);
   const addItem = useCartStore(state => state.addItem);
   const sizes = (handle === "height-insoles" || handle === "compression-socks") ? ["S-M", "L-XL"] : ["35-36", "37-38", "39-40", "41-42", "43-44", "45-46"];
   const heightOptions = ["1.5cm", "2.5cm", "3.5cm"];
+  const colorOptions = ["Beige", "Black"];
   useEffect(() => {
     const loadProduct = async () => {
       try {
@@ -176,9 +178,16 @@ export default function Product() {
       });
       return;
     }
-    if ((handle === "height-insoles" || handle === "compression-socks") && !selectedHeight) {
+    if (handle === "height-insoles" && !selectedHeight) {
       toast.error("Please select a height", {
         description: "Choose your desired height boost before adding to cart.",
+        position: "top-center"
+      });
+      return;
+    }
+    if (handle === "compression-socks" && !selectedColor) {
+      toast.error("Please select a color", {
+        description: "Choose your preferred color before adding to cart.",
         position: "top-center"
       });
       return;
@@ -189,16 +198,26 @@ export default function Product() {
       value: selectedSize
     }];
     
-    if ((handle === "height-insoles" || handle === "compression-socks") && selectedHeight) {
+    if (handle === "height-insoles" && selectedHeight) {
       options.push({
         name: "Height",
         value: selectedHeight
       });
     }
     
-    const variantTitle = (handle === "height-insoles" || handle === "compression-socks")
-      ? `${selectedVariant.title} - Size ${selectedSize} - ${selectedHeight}` 
-      : `${selectedVariant.title} - Size ${selectedSize}`;
+    if (handle === "compression-socks" && selectedColor) {
+      options.push({
+        name: "Color",
+        value: selectedColor
+      });
+    }
+    
+    let variantTitle = `${selectedVariant.title} - Size ${selectedSize}`;
+    if (handle === "height-insoles") {
+      variantTitle += ` - ${selectedHeight}`;
+    } else if (handle === "compression-socks") {
+      variantTitle += ` - ${selectedColor}`;
+    }
     
     const cartItem = {
       product,
@@ -210,9 +229,13 @@ export default function Product() {
     };
     addItem(cartItem);
     
-    const description = (handle === "height-insoles" || handle === "compression-socks")
-      ? `${product.node.title} (Size ${selectedSize}, Height ${selectedHeight}) has been added to your cart.`
-      : `${product.node.title} (Size ${selectedSize}) has been added to your cart.`;
+    let description = `${product.node.title} (Size ${selectedSize}`;
+    if (handle === "height-insoles") {
+      description += `, Height ${selectedHeight}`;
+    } else if (handle === "compression-socks") {
+      description += `, Color ${selectedColor}`;
+    }
+    description += ") has been added to your cart.";
     
     toast.success("Added to cart", {
       description,
@@ -228,9 +251,16 @@ export default function Product() {
       });
       return;
     }
-    if ((handle === "height-insoles" || handle === "compression-socks") && !selectedHeight) {
+    if (handle === "height-insoles" && !selectedHeight) {
       toast.error("Please select a height", {
         description: "Choose your desired height boost before adding bundle to cart.",
+        position: "top-center"
+      });
+      return;
+    }
+    if (handle === "compression-socks" && !selectedColor) {
+      toast.error("Please select a color", {
+        description: "Choose your preferred color before adding bundle to cart.",
         position: "top-center"
       });
       return;
@@ -241,16 +271,27 @@ export default function Product() {
       value: selectedSize
     }];
     
-    if ((handle === "height-insoles" || handle === "compression-socks") && selectedHeight) {
+    if (handle === "height-insoles" && selectedHeight) {
       options.push({
         name: "Height",
         value: selectedHeight
       });
     }
     
-    const variantTitle = (handle === "height-insoles" || handle === "compression-socks")
-      ? `${selectedVariant.title} - Size ${selectedSize} - ${selectedHeight} (Bundle x${quantity})`
-      : `${selectedVariant.title} - Size ${selectedSize} (Bundle x${quantity})`;
+    if (handle === "compression-socks" && selectedColor) {
+      options.push({
+        name: "Color",
+        value: selectedColor
+      });
+    }
+    
+    let variantTitle = `${selectedVariant.title} - Size ${selectedSize}`;
+    if (handle === "height-insoles") {
+      variantTitle += ` - ${selectedHeight}`;
+    } else if (handle === "compression-socks") {
+      variantTitle += ` - ${selectedColor}`;
+    }
+    variantTitle += ` (Bundle x${quantity})`;
     
     const cartItem = {
       product,
@@ -262,9 +303,13 @@ export default function Product() {
     };
     addItem(cartItem);
     
-    const description = (handle === "height-insoles" || handle === "compression-socks")
-      ? `${quantity}x ${product.node.title} (Size ${selectedSize}, Height ${selectedHeight}) bundle has been added to your cart.`
-      : `${quantity}x ${product.node.title} (Size ${selectedSize}) bundle has been added to your cart.`;
+    let description = `${quantity}x ${product.node.title} (Size ${selectedSize}`;
+    if (handle === "height-insoles") {
+      description += `, Height ${selectedHeight}`;
+    } else if (handle === "compression-socks") {
+      description += `, Color ${selectedColor}`;
+    }
+    description += ") bundle has been added to your cart.";
     
     toast.success("Bundle added to cart", {
       description,
@@ -466,8 +511,25 @@ export default function Product() {
               )}
             </div>
 
-            {/* Height Selector - For Height Insoles and Compression Socks */}
-            {(handle === "height-insoles" || handle === "compression-socks") && (
+            {/* Color Selector - Only for Compression Socks */}
+            {handle === "compression-socks" && (
+              <div className="space-y-3 py-4">
+                <Label className="text-base font-semibold">Select Color</Label>
+                <RadioGroup value={selectedColor} onValueChange={setSelectedColor}>
+                  <div className="grid grid-cols-2 gap-3">
+                    {colorOptions.map(color => <div key={color}>
+                        <RadioGroupItem value={color} id={`color-${color}`} className="peer sr-only" />
+                        <Label htmlFor={`color-${color}`} className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium">
+                          <span className="text-lg font-semibold">{color}</span>
+                        </Label>
+                      </div>)}
+                  </div>
+                </RadioGroup>
+              </div>
+            )}
+
+            {/* Height Selector - Only for Height Insoles */}
+            {handle === "height-insoles" && (
               <div className="space-y-3 py-4">
                 <Label className="text-base font-semibold">Select Height Boost</Label>
                 <RadioGroup value={selectedHeight} onValueChange={setSelectedHeight}>
