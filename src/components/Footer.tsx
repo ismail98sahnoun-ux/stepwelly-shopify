@@ -43,7 +43,7 @@ export const Footer = () => {
             <h4 className="font-semibold text-lg">Support</h4>
             <ul className="space-y-2">
               <li>
-                <a href="/" className="text-muted-foreground hover:text-primary transition-colors">
+                <a href="/shipping" className="text-muted-foreground hover:text-primary transition-colors">
                   Shipping Info
                 </a>
               </li>
