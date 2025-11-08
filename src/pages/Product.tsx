@@ -43,6 +43,7 @@ import massageRollerUses from "@/assets/massage-roller-uses.png";
 import massageRollerScenarios from "@/assets/massage-roller-scenarios.png";
 import heelCushionMainImage from "@/assets/heel-cushion-main.png";
 import heelCushionUsage from "@/assets/heel-cushion-usage.png";
+import heelCushionDetail from "@/assets/heel-cushion-detail.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -268,7 +269,8 @@ export default function Product() {
     ];
   } else if (handle === "heel-cushion-pads") {
     additionalImages = [
-      { url: heelCushionUsage, altText: "How to use heel cushion pads - Step by step guide" }
+      { url: heelCushionUsage, altText: "How to use heel cushion pads - Step by step guide" },
+      { url: heelCushionDetail, altText: "Heel cushion pad detail and material close-up" }
     ];
   } else {
     additionalImages = [
