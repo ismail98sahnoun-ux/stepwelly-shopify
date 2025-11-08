@@ -26,7 +26,7 @@ export const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="/" className="text-muted-foreground hover:text-primary transition-colors">
+                <a href="/about" className="text-muted-foreground hover:text-primary transition-colors">
                   About Us
                 </a>
               </li>
