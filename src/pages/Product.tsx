@@ -265,7 +265,7 @@ export default function Product() {
             </div>
             
             <p className="text-muted-foreground leading-relaxed text-lg">
-              {node.description || "This complete relief kit includes 2 products: massage insole and massage roller. Everything you need to ease foot pain and get back on your feet comfortably."}
+              {node.description || (handle === 'toe-kit' ? "Complete toe care and relief kit. Includes one massage insole and two cushion pads. Perfect for toe pain, bunions, and overall toe comfort." : "This complete relief kit includes 2 products: massage insole and massage roller. Everything you need to ease foot pain and get back on your feet comfortably.")}
             </p>
 
             {/* Size Selector */}
