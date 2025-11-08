@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Star } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export const Hero = () => {
+  const navigate = useNavigate();
   return (
     <section className="relative min-h-[600px] flex items-center justify-center overflow-hidden"
       style={{ background: 'var(--gradient-hero)' }}>
@@ -24,6 +26,7 @@ export const Hero = () => {
             size="lg" 
             variant="secondary"
             className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 font-semibold text-lg px-8"
+            onClick={() => navigate('/product/massage-insole')}
           >
             SHOP OUR BIGGEST SALE!
           </Button>
