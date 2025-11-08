@@ -13,6 +13,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { WalkPainFree } from "@/components/WalkPainFree";
+import { StepwellyDifference } from "@/components/StepwellyDifference";
+import { ComparisonTable } from "@/components/ComparisonTable";
+import { ExpertRecommendation } from "@/components/ExpertRecommendation";
 
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
@@ -487,7 +491,19 @@ export default function Product() {
             </div>
           </div>
         )}
-        
+      </div>
+
+      {/* New Sections for Massage Insole */}
+      {handle === "massage-insole" && (
+        <>
+          <WalkPainFree />
+          <StepwellyDifference />
+          <ComparisonTable />
+          <ExpertRecommendation />
+        </>
+      )}
+
+      <div className="max-w-7xl mx-auto px-6 pb-16">
         {/* Reviews Section */}
         <ProductReviews />
       </div>
