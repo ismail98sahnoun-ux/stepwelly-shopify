@@ -259,7 +259,7 @@ export default function Product() {
             
             {/* Arch Support Comparison */}
             <div className="rounded-lg overflow-hidden bg-background border">
-              <img src={archSupportComparison} alt="Arch Support Before and After Comparison" className="w-full h-auto object-contain" />
+              <img src={handle === "toe-kit" ? toeKitMainImage : archSupportComparison} alt={handle === "toe-kit" ? "Toe Kit - Complete Toe Care Relief" : "Arch Support Before and After Comparison"} className="w-full h-auto object-contain" />
             </div>
           </div>
           
