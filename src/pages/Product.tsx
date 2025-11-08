@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Loader2, ArrowLeft } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { ProductReviews } from "@/components/ProductReviews";
 
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
@@ -180,6 +181,11 @@ export default function Product() {
               Add to Cart
             </Button>
           </div>
+        </div>
+        
+        {/* Product Details Section */}
+        <div className="max-w-7xl mx-auto px-6 py-12">
+          <ProductReviews />
         </div>
       </div>
     </>
