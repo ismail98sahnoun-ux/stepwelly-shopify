@@ -23,6 +23,7 @@ import insoleArchCushion from "@/assets/insole-arch-cushion.png";
 import insoleAdjustable from "@/assets/insole-adjustable.png";
 import insoleUniversalFit from "@/assets/insole-universal-fit.png";
 import insoleFeelLight from "@/assets/insole-feel-light.png";
+import kitMainImage from "@/assets/kit-main.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -93,10 +94,14 @@ export default function Product() {
           };
           setProduct(productData as ShopifyProduct);
           setSelectedVariant(data.data.productByHandle.variants.edges[0]?.node);
-          // Use local main image as the default selected image
+          // Use appropriate main image based on product handle
+          const mainImage = handle === "plantar-fasciitis-kit" ? kitMainImage : insoleMainImage;
+          const altText = handle === "plantar-fasciitis-kit" 
+            ? "Stepwelly Complete Relief Kit - Massage Insole & Roller" 
+            : "Stepwelly Massage Insole";
           setSelectedImage({
-            url: insoleMainImage,
-            altText: "Stepwelly Massage Insole"
+            url: mainImage,
+            altText
           });
         }
       } catch (error) {
@@ -194,9 +199,13 @@ export default function Product() {
     node
   } = product;
   // Prepend local main image to Shopify images
+  const mainImageUrl = handle === "plantar-fasciitis-kit" ? kitMainImage : insoleMainImage;
+  const mainImageAlt = handle === "plantar-fasciitis-kit" 
+    ? "Stepwelly Complete Relief Kit - Massage Insole & Roller" 
+    : "Stepwelly Massage Insole - Main";
   const localMainImage = {
-    url: insoleMainImage,
-    altText: "Stepwelly Massage Insole - Main"
+    url: mainImageUrl,
+    altText: mainImageAlt
   };
   const additionalImages = [{
     url: insoleArchCushion,
