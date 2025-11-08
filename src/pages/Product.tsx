@@ -254,7 +254,9 @@ export default function Product() {
             </div>
             
             {node.description && <p className="text-muted-foreground leading-relaxed text-lg">
-                {node.description}
+                {node.description.includes('plantar fasciitis kit') 
+                  ? "This complete relief kit includes 2 products: massage insole and massage roller. Everything you need to ease foot pain and get back on your feet comfortably."
+                  : node.description}
               </p>}
 
             {/* Size Selector */}
