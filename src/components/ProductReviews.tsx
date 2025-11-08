@@ -18,7 +18,7 @@ interface Review {
   date: string;
   content: string;
   verified?: boolean;
-  images?: (string | { url: string; altText?: string })[];
+  images?: string[];
 }
 
 interface ProductReviewsProps {
@@ -143,22 +143,18 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
               
               {review.images && review.images.length > 0 && (
                 <div className="flex gap-2 flex-wrap mt-4">
-                  {review.images.map((img, idx) => {
-                    const imageSrc = typeof img === 'string' ? img : img.url;
-                    const imageAlt = typeof img === 'string' ? `Review image ${idx + 1}` : img.altText || `Review image ${idx + 1}`;
-                    return (
-                      <Dialog key={idx}>
-                        <DialogTrigger asChild>
-                          <div className="w-24 h-24 rounded-lg overflow-hidden border cursor-pointer hover:opacity-80 transition-opacity">
-                            <img src={imageSrc} alt={imageAlt} className="w-full h-full object-cover" />
-                          </div>
-                        </DialogTrigger>
-                        <DialogContent className="max-w-3xl">
-                          <img src={imageSrc} alt={imageAlt} className="w-full h-auto" />
-                        </DialogContent>
-                      </Dialog>
-                    );
-                  })}
+                  {review.images.map((img, idx) => (
+                    <Dialog key={idx}>
+                      <DialogTrigger asChild>
+                        <div className="w-24 h-24 rounded-lg overflow-hidden border cursor-pointer hover:opacity-80 transition-opacity">
+                          <img src={img} alt={`Review image ${idx + 1}`} className="w-full h-full object-cover" />
+                        </div>
+                      </DialogTrigger>
+                      <DialogContent className="max-w-3xl">
+                        <img src={img} alt={`Review image ${idx + 1}`} className="w-full h-auto" />
+                      </DialogContent>
+                    </Dialog>
+                  ))}
                 </div>
               )}
             </div>

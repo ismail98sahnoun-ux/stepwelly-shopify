@@ -116,50 +116,56 @@ export default function Product() {
   const [selectedColor, setSelectedColor] = useState("");
   const [showStickyBanner, setShowStickyBanner] = useState(false);
   const addItem = useCartStore(state => state.addItem);
-  const sizes = handle === "height-insoles" || handle === "compression-socks" ? ["S-M", "L-XL"] : ["35-36", "37-38", "39-40", "41-42", "43-44", "45-46"];
+  const sizes = (handle === "height-insoles" || handle === "compression-socks") ? ["S-M", "L-XL"] : ["35-36", "37-38", "39-40", "41-42", "43-44", "45-46"];
   const heightOptions = ["1.5cm", "2.5cm", "3.5cm"];
   const colorOptions = ["Beige", "Black"];
-
+  
   // Compression socks reviews
-  const compressionSocksReviews = [{
-    id: "1",
-    author: "Sarah M.",
-    rating: 5,
-    date: "Color: YS001-350-SK, Size: S-M",
-    content: "It arrived on time and is very helpful for the feet, it helps a lot in its function, thank you.",
-    verified: true,
-    images: [reviewCompression1]
-  }, {
-    id: "2",
-    author: "Michael R.",
-    rating: 5,
-    date: "Size: L/XL, Color: Beige-1Pair",
-    content: "Second purchase because they are excellent and fulfill their function very well.",
-    verified: true,
-    images: [reviewCompression2, reviewCompression3]
-  }, {
-    id: "3",
-    author: "Jennifer L.",
-    rating: 5,
-    date: "Size: 40",
-    content: "As described; tight, support, light. Fast delivery. Fits perfectly to my size 40, fits well to the foot, worn all day, comfortable foot. Thanks, I recommend this product. 👌",
-    verified: true,
-    images: [reviewCompression4, reviewCompression5]
-  }, {
-    id: "4",
-    author: "David K.",
-    rating: 5,
-    date: "Verified Purchase",
-    content: "Item as described, arrived on time.",
-    verified: true
-  }, {
-    id: "5",
-    author: "Emma T.",
-    rating: 5,
-    date: "Verified Purchase",
-    content: "Excellent product",
-    verified: true
-  }];
+  const compressionSocksReviews = [
+    {
+      id: "1",
+      author: "Sarah M.",
+      rating: 5,
+      date: "Color: YS001-350-SK, Size: S-M",
+      content: "It arrived on time and is very helpful for the feet, it helps a lot in its function, thank you.",
+      verified: true,
+      images: [reviewCompression1]
+    },
+    {
+      id: "2",
+      author: "Michael R.",
+      rating: 5,
+      date: "Size: L/XL, Color: Beige-1Pair",
+      content: "Second purchase because they are excellent and fulfill their function very well.",
+      verified: true,
+      images: [reviewCompression2, reviewCompression3]
+    },
+    {
+      id: "3",
+      author: "Jennifer L.",
+      rating: 5,
+      date: "Size: 40",
+      content: "As described; tight, support, light. Fast delivery. Fits perfectly to my size 40, fits well to the foot, worn all day, comfortable foot. Thanks, I recommend this product. 👌",
+      verified: true,
+      images: [reviewCompression4, reviewCompression5]
+    },
+    {
+      id: "4",
+      author: "David K.",
+      rating: 5,
+      date: "Verified Purchase",
+      content: "Item as described, arrived on time.",
+      verified: true
+    },
+    {
+      id: "5",
+      author: "Emma T.",
+      rating: 5,
+      date: "Verified Purchase",
+      content: "Excellent product",
+      verified: true
+    }
+  ];
   useEffect(() => {
     const loadProduct = async () => {
       try {
@@ -175,6 +181,7 @@ export default function Product() {
           // Use appropriate main image based on product handle
           let mainImage = insoleMainImage;
           let altText = "Stepwelly Massage Insole";
+          
           if (handle === "plantar-fasciitis-kit") {
             mainImage = kitMainImage;
             altText = "Stepwelly Complete Relief Kit - Massage Insole & Roller";
@@ -191,6 +198,7 @@ export default function Product() {
             mainImage = massageRollerMainImage;
             altText = "Stepwelly Massage Roller";
           }
+          
           setSelectedImage({
             url: mainImage,
             altText
@@ -236,28 +244,33 @@ export default function Product() {
       });
       return;
     }
+    
     const options = [{
       name: "Size",
       value: selectedSize
     }];
+    
     if (handle === "height-insoles" && selectedHeight) {
       options.push({
         name: "Height",
         value: selectedHeight
       });
     }
+    
     if (handle === "compression-socks" && selectedColor) {
       options.push({
         name: "Color",
         value: selectedColor
       });
     }
+    
     let variantTitle = `${selectedVariant.title} - Size ${selectedSize}`;
     if (handle === "height-insoles") {
       variantTitle += ` - ${selectedHeight}`;
     } else if (handle === "compression-socks") {
       variantTitle += ` - ${selectedColor}`;
     }
+    
     const cartItem = {
       product,
       variantId: selectedVariant.id,
@@ -267,6 +280,7 @@ export default function Product() {
       selectedOptions: [...(selectedVariant.selectedOptions || []), ...options]
     };
     addItem(cartItem);
+    
     let description = `${product.node.title} (Size ${selectedSize}`;
     if (handle === "height-insoles") {
       description += `, Height ${selectedHeight}`;
@@ -274,6 +288,7 @@ export default function Product() {
       description += `, Color ${selectedColor}`;
     }
     description += ") has been added to your cart.";
+    
     toast.success("Added to cart", {
       description,
       position: "top-center"
@@ -302,22 +317,26 @@ export default function Product() {
       });
       return;
     }
+    
     const options = [{
       name: "Size",
       value: selectedSize
     }];
+    
     if (handle === "height-insoles" && selectedHeight) {
       options.push({
         name: "Height",
         value: selectedHeight
       });
     }
+    
     if (handle === "compression-socks" && selectedColor) {
       options.push({
         name: "Color",
         value: selectedColor
       });
     }
+    
     let variantTitle = `${selectedVariant.title} - Size ${selectedSize}`;
     if (handle === "height-insoles") {
       variantTitle += ` - ${selectedHeight}`;
@@ -325,6 +344,7 @@ export default function Product() {
       variantTitle += ` - ${selectedColor}`;
     }
     variantTitle += ` (Bundle x${quantity})`;
+    
     const cartItem = {
       product,
       variantId: selectedVariant.id,
@@ -334,6 +354,7 @@ export default function Product() {
       selectedOptions: [...(selectedVariant.selectedOptions || []), ...options]
     };
     addItem(cartItem);
+    
     let description = `${quantity}x ${product.node.title} (Size ${selectedSize}`;
     if (handle === "height-insoles") {
       description += `, Height ${selectedHeight}`;
@@ -341,6 +362,7 @@ export default function Product() {
       description += `, Color ${selectedColor}`;
     }
     description += ") bundle has been added to your cart.";
+    
     toast.success("Bundle added to cart", {
       description,
       position: "top-center"
@@ -374,12 +396,13 @@ export default function Product() {
   // Prepend local main image to Shopify images
   let mainImageUrl = insoleMainImage;
   let mainImageAlt = "Stepwelly Massage Insole - Main";
+  
   if (handle === "plantar-fasciitis-kit") {
     mainImageUrl = kitMainImage;
     mainImageAlt = "Stepwelly Complete Relief Kit - Massage Insole & Roller";
   } else if (handle === "compression-socks") {
-    mainImageUrl = compressionSocksDetail;
-    mainImageAlt = "Stepwelly Compression Socks - Detail View";
+    mainImageUrl = compressionSocksMainImage;
+    mainImageAlt = "Stepwelly Compression Socks";
   } else if (handle === "height-insoles") {
     mainImageUrl = heightInsolesMainImage;
     mainImageAlt = "Stepwelly Height Insoles";
@@ -389,97 +412,56 @@ export default function Product() {
     altText: mainImageAlt
   };
   let additionalImages;
+  
   if (handle === "plantar-fasciitis-kit") {
-    additionalImages = [{
-      url: kitRollerImage,
-      altText: "Massage Roller for Foot Relief"
-    }, {
-      url: kitFootMassagerImage,
-      altText: "Foot Massager Device"
-    }, {
-      url: kitInsolesImage,
-      altText: "Massage Insoles - Both Sides"
-    }];
+    additionalImages = [
+      { url: kitRollerImage, altText: "Massage Roller for Foot Relief" },
+      { url: kitFootMassagerImage, altText: "Foot Massager Device" },
+      { url: kitInsolesImage, altText: "Massage Insoles - Both Sides" }
+    ];
   } else if (handle === "toe-kit") {
-    additionalImages = [{
-      url: toeKitCushion,
-      altText: "Toe Cushion Pads"
-    }, {
-      url: toeKitInsole,
-      altText: "Massage Insole with Arch Support"
-    }, {
-      url: toeKitSeparator,
-      altText: "Toe Separator for Relief"
-    }];
+    additionalImages = [
+      { url: toeKitCushion, altText: "Toe Cushion Pads" },
+      { url: toeKitInsole, altText: "Massage Insole with Arch Support" },
+      { url: toeKitSeparator, altText: "Toe Separator for Relief" }
+    ];
   } else if (handle === "heel-kit") {
-    additionalImages = [{
-      url: heelKitCushion,
-      altText: "Heel Cushion Pad"
-    }, {
-      url: heelKitInsole,
-      altText: "Heel Relief Insole with Massage Points"
-    }, {
-      url: heelKitMassage,
-      altText: "Massage Cushion for Heel Relief"
-    }];
+    additionalImages = [
+      { url: heelKitCushion, altText: "Heel Cushion Pad" },
+      { url: heelKitInsole, altText: "Heel Relief Insole with Massage Points" },
+      { url: heelKitMassage, altText: "Massage Cushion for Heel Relief" }
+    ];
   } else if (handle === "massage-roller") {
-    additionalImages = [{
-      url: massageRollerDetail,
-      altText: "Massage roller detail view"
-    }, {
-      url: massageRollerUses,
-      altText: "Massage roller usage guide"
-    }, {
-      url: massageRollerScenarios,
-      altText: "Various massage scenarios"
-    }];
+    additionalImages = [
+      { url: massageRollerDetail, altText: "Massage roller detail view" },
+      { url: massageRollerUses, altText: "Massage roller usage guide" },
+      { url: massageRollerScenarios, altText: "Various massage scenarios" }
+    ];
   } else if (handle === "heel-cushion-pads") {
-    additionalImages = [{
-      url: heelCushionUsage,
-      altText: "How to use heel cushion pads - Step by step guide"
-    }, {
-      url: heelCushionDetail,
-      altText: "Heel cushion pad detail and material close-up"
-    }];
+    additionalImages = [
+      { url: heelCushionUsage, altText: "How to use heel cushion pads - Step by step guide" },
+      { url: heelCushionDetail, altText: "Heel cushion pad detail and material close-up" }
+    ];
   } else if (handle === "compression-socks") {
-    additionalImages = [{
-      url: compressionSocksMainImage,
-      altText: "Compression socks main view"
-    }, {
-      url: compressionSocksHiking,
-      altText: "Compression socks for hiking and outdoor activities"
-    }, {
-      url: compressionSocksOutdoor,
-      altText: "Compression socks ankle support outdoors"
-    }];
+    additionalImages = [
+      { url: compressionSocksDetail, altText: "Compression socks detail view with toe opening" },
+      { url: compressionSocksHiking, altText: "Compression socks for hiking and outdoor activities" },
+      { url: compressionSocksOutdoor, altText: "Compression socks ankle support outdoors" }
+    ];
   } else if (handle === "height-insoles") {
-    additionalImages = [{
-      url: heightInsolesStack,
-      altText: "Height insoles stacked showing multiple layers"
-    }, {
-      url: heightInsolesFlexible,
-      altText: "Flexible height insoles with comfortable design"
-    }, {
-      url: heightInsolesSizes,
-      altText: "Choose your height - Level 1, 2, and 3 boost options"
-    }];
+    additionalImages = [
+      { url: heightInsolesStack, altText: "Height insoles stacked showing multiple layers" },
+      { url: heightInsolesFlexible, altText: "Flexible height insoles with comfortable design" },
+      { url: heightInsolesSizes, altText: "Choose your height - Level 1, 2, and 3 boost options" }
+    ];
   } else {
-    additionalImages = [{
-      url: insoleArchCushion,
-      altText: "Arch Cushion Support"
-    }, {
-      url: insoleAdjustable,
-      altText: "Adjustable Insole Colors"
-    }, {
-      url: insoleUniversalFit,
-      altText: "Universal Fit for All Shoes"
-    }, {
-      url: insoleFeelLight,
-      altText: "Feel Light and Comfortable"
-    }, {
-      url: insoleBeforeAfter,
-      altText: "Before and After - Arch Support Alignment"
-    }];
+    additionalImages = [
+      { url: insoleArchCushion, altText: "Arch Cushion Support" },
+      { url: insoleAdjustable, altText: "Adjustable Insole Colors" },
+      { url: insoleUniversalFit, altText: "Universal Fit for All Shoes" },
+      { url: insoleFeelLight, altText: "Feel Light and Comfortable" },
+      { url: insoleBeforeAfter, altText: "Before and After - Arch Support Alignment" }
+    ];
   }
   const shopifyImages = node.images.edges.map(edge => edge.node);
   const images = [localMainImage, ...additionalImages, ...shopifyImages];
@@ -498,7 +480,7 @@ export default function Product() {
             <div className="rounded-lg overflow-hidden bg-muted" style={{
             aspectRatio: '1/1'
           }}>
-              {selectedImage}
+              {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-contain" />}
             </div>
             {images.length > 1 && <div className="grid grid-cols-3 gap-4">
                 {images.slice(1, 4).map((img, idx) => <div key={idx} onClick={() => setSelectedImage(img)} className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" style={{
@@ -509,7 +491,8 @@ export default function Product() {
               </div>}
             
             {/* Height Insoles Description */}
-            {handle === "height-insoles" ? <div className="rounded-lg bg-background border p-6 space-y-4">
+            {handle === "height-insoles" ? (
+              <div className="rounded-lg bg-background border p-6 space-y-4">
                 <h2 className="text-2xl font-bold text-foreground">Gain Height, Boost Confidence</h2>
                 <p className="text-muted-foreground">
                   Tired of feeling short? Want to add a few inches to your stature? Our Invisible Height Increase Insoles are the discreet solution you've been looking for.
@@ -538,7 +521,9 @@ export default function Product() {
                 <p className="text-foreground font-semibold pt-2">
                   Don't wait any longer! Order your Height Increase Insoles today and unlock your full potential.
                 </p>
-              </div> : handle === "compression-socks" ? <div className="rounded-lg bg-background border p-6 space-y-4">
+              </div>
+            ) : handle === "compression-socks" ? (
+              <div className="rounded-lg bg-background border p-6 space-y-4">
                 <h2 className="text-2xl font-bold text-foreground">Increase Your Height, Boost Your Confidence</h2>
                 <p className="text-muted-foreground">
                   Tired of feeling short? Want to add a few extra inches to your height? Our Invisible Height Increase Insoles are the discreet solution you've been looking for.
@@ -567,9 +552,12 @@ export default function Product() {
                 <p className="text-foreground font-semibold pt-2">
                   Don't wait any longer! Order your Height Increase Insoles today and unlock your full potential.
                 </p>
-              </div> : <div className="rounded-lg overflow-hidden bg-background border">
+              </div>
+            ) : (
+              <div className="rounded-lg overflow-hidden bg-background border">
                 <img src={archSupportComparison} alt="Arch Support Before and After Comparison" className="w-full h-auto object-contain" />
-              </div>}
+              </div>
+            )}
           </div>
           
           {/* Product Info */}
@@ -588,9 +576,9 @@ export default function Product() {
 
             {/* Size Selector */}
             <div className="space-y-3 py-4">
-              <Label className="text-base font-semibold">Select Size{handle !== "height-insoles" && handle !== "compression-socks" && " (EU)"}</Label>
+              <Label className="text-base font-semibold">Select Size{(handle !== "height-insoles" && handle !== "compression-socks") && " (EU)"}</Label>
               <RadioGroup value={selectedSize} onValueChange={setSelectedSize}>
-                <div className={`grid ${handle === "height-insoles" || handle === "compression-socks" ? "grid-cols-2" : "grid-cols-3"} gap-3`}>
+                <div className={`grid ${(handle === "height-insoles" || handle === "compression-socks") ? "grid-cols-2" : "grid-cols-3"} gap-3`}>
                   {sizes.map(size => <div key={size}>
                       <RadioGroupItem value={size} id={`size-${size}`} className="peer sr-only" />
                       <Label htmlFor={`size-${size}`} className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium">
@@ -599,13 +587,16 @@ export default function Product() {
                     </div>)}
                 </div>
               </RadioGroup>
-              {handle !== "height-insoles" && handle !== "compression-socks" && <p className="text-sm text-muted-foreground">
+              {(handle !== "height-insoles" && handle !== "compression-socks") && (
+                <p className="text-sm text-muted-foreground">
                   ✂️ Size adjustable - cut along dotted line if needed
-                </p>}
+                </p>
+              )}
             </div>
 
             {/* Color Selector - Only for Compression Socks */}
-            {handle === "compression-socks" && <div className="space-y-3 py-4">
+            {handle === "compression-socks" && (
+              <div className="space-y-3 py-4">
                 <Label className="text-base font-semibold">Select Color</Label>
                 <RadioGroup value={selectedColor} onValueChange={setSelectedColor}>
                   <div className="grid grid-cols-2 gap-3">
@@ -617,10 +608,12 @@ export default function Product() {
                       </div>)}
                   </div>
                 </RadioGroup>
-              </div>}
+              </div>
+            )}
 
             {/* Height Selector - Only for Height Insoles */}
-            {handle === "height-insoles" && <div className="space-y-3 py-4">
+            {handle === "height-insoles" && (
+              <div className="space-y-3 py-4">
                 <Label className="text-base font-semibold">Select Height Boost</Label>
                 <RadioGroup value={selectedHeight} onValueChange={setSelectedHeight}>
                   <div className="grid grid-cols-3 gap-3">
@@ -636,7 +629,8 @@ export default function Product() {
                 <p className="text-sm text-muted-foreground">
                   Choose your preferred height boost for maximum comfort and confidence
                 </p>
-              </div>}
+              </div>
+            )}
 
             {/* Key Features */}
             <div className="space-y-3 py-4 border-y">
