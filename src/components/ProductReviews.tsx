@@ -19,26 +19,42 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
   const defaultReviews: Review[] = [
     {
       id: "1",
-      author: "Sarah M.",
+      author: "Client vérifié",
       rating: 5,
-      date: "2 weeks ago",
-      content: "Absolutely love this product! The quality is exceptional and it's exactly what I needed. Highly recommend!",
+      date: "EU35-36",
+      content: "Le coussin est vraiment sympa. Maintenant, c'est l'heure de Daiso. Il semble que ce ne soit pas nécessaire.",
       verified: true
     },
     {
       id: "2",
-      author: "Michael R.",
+      author: "Client vérifié",
       rating: 5,
-      date: "1 month ago",
-      content: "Great purchase! Fast shipping and the product exceeded my expectations. Will definitely buy again.",
+      date: "EU39-40",
+      content: "je suis très satisfaite de mes semelles , bonne épaisseur pour ne pas sentir le sol merci beaucoup",
       verified: true
     },
     {
       id: "3",
-      author: "Emma L.",
-      rating: 4,
-      date: "1 month ago",
-      content: "Very satisfied with this purchase. Good quality and great value for money.",
+      author: "L***r",
+      rating: 5,
+      date: "27 mai 2025",
+      content: "semelles en latex réel. Ce n'est pas la première fois que je les commande, je les recommande vivement.",
+      verified: true
+    },
+    {
+      id: "4",
+      author: "U***r",
+      rating: 5,
+      date: "23 août 2025",
+      content: "vraiment confortable, je ne peux pas dire grand chose d'autre.....",
+      verified: true
+    },
+    {
+      id: "5",
+      author: "E***v",
+      rating: 5,
+      date: "EU43-44",
+      content: "Il n'y a pas d'odeur. La couleur est magnifique. Le matériau est doux et différent de la caoutchouque ou de la mousse habituelles. Je vais en prendre plus. Je recommande d'acheter.",
       verified: true
     }
   ];
