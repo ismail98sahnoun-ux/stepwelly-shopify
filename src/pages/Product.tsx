@@ -18,6 +18,7 @@ import { StepwellyDifference } from "@/components/StepwellyDifference";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { ExpertRecommendation } from "@/components/ExpertRecommendation";
 import { Footer } from "@/components/Footer";
+import insoleMainImage from "@/assets/insole-main.png";
 
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
@@ -86,7 +87,8 @@ export default function Product() {
           const productData = { node: data.data.productByHandle };
           setProduct(productData as ShopifyProduct);
           setSelectedVariant(data.data.productByHandle.variants.edges[0]?.node);
-          setSelectedImage(data.data.productByHandle.images.edges[0]?.node);
+          // Use local main image as the default selected image
+          setSelectedImage({ url: insoleMainImage, altText: "Stepwelly Massage Insole" });
         }
       } catch (error) {
         console.error("Error loading product:", error);
@@ -198,7 +200,10 @@ export default function Product() {
   }
 
   const { node } = product;
-  const images = node.images.edges.map(edge => edge.node);
+  // Prepend local main image to Shopify images
+  const localMainImage = { url: insoleMainImage, altText: "Stepwelly Massage Insole - Main" };
+  const shopifyImages = node.images.edges.map(edge => edge.node);
+  const images = [localMainImage, ...shopifyImages];
 
   return (
     <>
