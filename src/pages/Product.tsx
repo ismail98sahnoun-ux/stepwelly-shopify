@@ -222,12 +222,12 @@ export default function Product() {
         <div className="grid md:grid-cols-2 gap-12 mb-16">
           {/* Image Gallery */}
           <div className="space-y-4">
-            <div className="rounded-lg overflow-hidden bg-muted" style={{ aspectRatio: '1/0.75' }}>
+            <div className="rounded-lg overflow-hidden bg-muted" style={{ aspectRatio: '1/1' }}>
               {selectedImage && (
                 <img
                   src={selectedImage.url}
                   alt={selectedImage.altText || node.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               )}
             </div>
