@@ -401,8 +401,8 @@ export default function Product() {
     mainImageUrl = kitMainImage;
     mainImageAlt = "Stepwelly Complete Relief Kit - Massage Insole & Roller";
   } else if (handle === "compression-socks") {
-    mainImageUrl = compressionSocksMainImage;
-    mainImageAlt = "Stepwelly Compression Socks";
+    mainImageUrl = compressionSocksDetail;
+    mainImageAlt = "Stepwelly Compression Socks - Detail View";
   } else if (handle === "height-insoles") {
     mainImageUrl = heightInsolesMainImage;
     mainImageAlt = "Stepwelly Height Insoles";
@@ -444,7 +444,7 @@ export default function Product() {
     ];
   } else if (handle === "compression-socks") {
     additionalImages = [
-      { url: compressionSocksDetail, altText: "Compression socks detail view with toe opening" },
+      { url: compressionSocksMainImage, altText: "Compression socks main view" },
       { url: compressionSocksHiking, altText: "Compression socks for hiking and outdoor activities" },
       { url: compressionSocksOutdoor, altText: "Compression socks ankle support outdoors" }
     ];
