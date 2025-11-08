@@ -49,6 +49,7 @@ import compressionSocksDetail from "@/assets/compression-socks-detail.webp";
 import compressionSocksHiking from "@/assets/compression-socks-hiking.webp";
 import compressionSocksOutdoor from "@/assets/compression-socks-outdoor.webp";
 import heightInsolesMainImage from "@/assets/height-insoles-main.webp";
+import heightInsolesHero from "@/assets/height-insoles-hero.png";
 import heightInsolesStack from "@/assets/height-insoles-stack.webp";
 import heightInsolesFlexible from "@/assets/height-insoles-flexible.webp";
 import heightInsolesSizes from "@/assets/height-insoles-sizes.webp";
@@ -477,13 +478,15 @@ export default function Product() {
         <div className="grid md:grid-cols-2 gap-12 mb-16">
           {/* Image Gallery */}
           <div className="space-y-4 self-start">
-            {handle !== "height-insoles" && (
-              <div className="rounded-lg overflow-hidden bg-muted" style={{
-              aspectRatio: '1/1'
-            }}>
-                {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-contain" />}
-              </div>
-            )}
+            <div className="rounded-lg overflow-hidden bg-muted" style={{
+            aspectRatio: '1/1'
+          }}>
+              {handle === "height-insoles" ? (
+                <img src={heightInsolesHero} alt="Height Increase Insoles - Stack of Layers" className="w-full h-full object-contain" />
+              ) : (
+                selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-contain" />
+              )}
+            </div>
             {images.length > 1 && <div className="grid grid-cols-3 gap-4">
                 {images.slice(1, 4).map((img, idx) => <div key={idx} onClick={() => setSelectedImage(img)} className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" style={{
               aspectRatio: '1/1'
