@@ -58,6 +58,10 @@ import reviewCompression2 from "@/assets/review-compression-2.png";
 import reviewCompression3 from "@/assets/review-compression-3.png";
 import reviewCompression4 from "@/assets/review-compression-4.png";
 import reviewCompression5 from "@/assets/review-compression-5.png";
+import reviewHeight1 from "@/assets/review-height-1.png";
+import reviewHeight2 from "@/assets/review-height-2.png";
+import reviewHeight3 from "@/assets/review-height-3.png";
+import reviewHeight4 from "@/assets/review-height-4.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -164,6 +168,45 @@ export default function Product() {
       rating: 5,
       date: "Verified Purchase",
       content: "Excellent product",
+      verified: true
+    }
+  ];
+
+  // Height insoles reviews
+  const heightInsolesReviews = [
+    {
+      id: "1",
+      author: "Marc L.",
+      rating: 5,
+      date: "Color: 3.5cm Shoe Size: 43-44",
+      content: "Excellent produit, vraiment confortable, pas de problèmes avec la jambe, vous pouvez bien marcher, le vendeur était très bien.",
+      verified: true,
+      images: [reviewHeight1]
+    },
+    {
+      id: "2",
+      author: "Sophie D.",
+      rating: 5,
+      date: "Color: 1.5cm Shoe Size: 37-38",
+      content: "Produit de haute qualité, j'ai commandé la mauvaise taille donc j'ai acheté une taille plus grande",
+      verified: true,
+      images: [reviewHeight2]
+    },
+    {
+      id: "3",
+      author: "Julie P.",
+      rating: 5,
+      date: "Color: 1.5cm Shoe Size: 35-36",
+      content: "Tout comme la photo, je ne sais pas comment les attacher, ils sont utiles pour les chaussures.",
+      verified: true,
+      images: [reviewHeight3, reviewHeight4]
+    },
+    {
+      id: "4",
+      author: "Antoine B.",
+      rating: 5,
+      date: "Color: 3.5cm Shoe Size: 43-44",
+      content: "Ils sont arrivés aujourd'hui, je dois les essayer. Le colis était excellent, bien scellé, et ils sont juste de la bonne taille. Ils peuvent être raccourcis s'ils sont trop grands, mais pour moi, ce n'est pas nécessaire.",
       verified: true
     }
   ];
@@ -862,7 +905,7 @@ export default function Product() {
 
       <div className="max-w-7xl mx-auto px-6 pb-16">
         {/* Reviews Section */}
-        <ProductReviews reviews={handle === "compression-socks" ? compressionSocksReviews : undefined} />
+        <ProductReviews reviews={handle === "compression-socks" ? compressionSocksReviews : handle === "height-insoles" ? heightInsolesReviews : undefined} />
       </div>
       
       <Footer />
