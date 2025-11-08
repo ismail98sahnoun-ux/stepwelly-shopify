@@ -17,6 +17,7 @@ import { WalkPainFree } from "@/components/WalkPainFree";
 import { StepwellyDifference } from "@/components/StepwellyDifference";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { ExpertRecommendation } from "@/components/ExpertRecommendation";
+import { Footer } from "@/components/Footer";
 
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
@@ -507,6 +508,8 @@ export default function Product() {
         {/* Reviews Section */}
         <ProductReviews />
       </div>
+      
+      <Footer />
       
       {/* Sticky Size Selection Banner */}
       {showStickyBanner && !selectedSize && (
