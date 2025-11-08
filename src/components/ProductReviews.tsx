@@ -1,6 +1,14 @@
 import { Star } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import review1 from "@/assets/review-1.png";
+import review2 from "@/assets/review-2.png";
+import review3 from "@/assets/review-3.png";
+import review4 from "@/assets/review-4.png";
+import review5 from "@/assets/review-5.png";
+import review6 from "@/assets/review-6.png";
+import review7 from "@/assets/review-7.png";
+import review8 from "@/assets/review-8.png";
 
 interface Review {
   id: string;
@@ -9,6 +17,7 @@ interface Review {
   date: string;
   content: string;
   verified?: boolean;
+  images?: string[];
 }
 
 interface ProductReviewsProps {
@@ -19,43 +28,48 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
   const defaultReviews: Review[] = [
     {
       id: "1",
-      author: "Client vérifié",
+      author: "Verified Customer",
       rating: 5,
       date: "EU35-36",
-      content: "Le coussin est vraiment sympa. Maintenant, c'est l'heure de Daiso. Il semble que ce ne soit pas nécessaire.",
-      verified: true
+      content: "The cushion is really nice. Now, it's time for Daiso. It seems that it's not necessary.",
+      verified: true,
+      images: [review1, review2]
     },
     {
       id: "2",
-      author: "Client vérifié",
+      author: "Verified Customer",
       rating: 5,
       date: "EU39-40",
-      content: "je suis très satisfaite de mes semelles , bonne épaisseur pour ne pas sentir le sol merci beaucoup",
-      verified: true
+      content: "I am very satisfied with my insoles, good thickness to not feel the ground thank you very much",
+      verified: true,
+      images: [review3, review4]
     },
     {
       id: "3",
       author: "L***r",
       rating: 5,
-      date: "27 mai 2025",
-      content: "semelles en latex réel. Ce n'est pas la première fois que je les commande, je les recommande vivement.",
-      verified: true
+      date: "May 27, 2025",
+      content: "Real latex insoles. This is not the first time I order them, I highly recommend them.",
+      verified: true,
+      images: [review5]
     },
     {
       id: "4",
       author: "U***r",
       rating: 5,
-      date: "23 août 2025",
-      content: "vraiment confortable, je ne peux pas dire grand chose d'autre.....",
-      verified: true
+      date: "August 23, 2025",
+      content: "Really comfortable, I can't say much else.....",
+      verified: true,
+      images: [review6]
     },
     {
       id: "5",
       author: "E***v",
       rating: 5,
       date: "EU43-44",
-      content: "Il n'y a pas d'odeur. La couleur est magnifique. Le matériau est doux et différent de la caoutchouque ou de la mousse habituelles. Je vais en prendre plus. Je recommande d'acheter.",
-      verified: true
+      content: "There is no smell. The color is beautiful. The material is soft and different from the usual rubber or foam. I will take more. I recommend buying.",
+      verified: true,
+      images: [review7, review8]
     }
   ];
 
@@ -125,6 +139,16 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
                 </div>
               </div>
               <p className="text-foreground leading-relaxed">{review.content}</p>
+              
+              {review.images && review.images.length > 0 && (
+                <div className="flex gap-2 flex-wrap mt-4">
+                  {review.images.map((img, idx) => (
+                    <div key={idx} className="w-24 h-24 rounded-lg overflow-hidden border">
+                      <img src={img} alt={`Review image ${idx + 1}`} className="w-full h-full object-cover" />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </Card>
         ))}
