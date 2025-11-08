@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 export const SaleCTA = () => {
+  const navigate = useNavigate();
   return (
     <section className="max-w-7xl mx-auto px-6 py-16">
       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-secondary p-8 md:p-12">
@@ -12,7 +14,7 @@ export const SaleCTA = () => {
               Experience ultimate foot comfort with up to 75% off our premium products. Limited time offer - treat your
               feet to the comfort they deserve.
             </p>
-            <Button size="lg" variant="secondary" className="group">
+            <Button size="lg" variant="secondary" className="group" onClick={() => navigate('/product/massage-insole')}>
               Shop Our Biggest Sale!
               <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Button>
