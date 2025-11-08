@@ -178,7 +178,7 @@ export default function Product() {
       id: "1",
       author: "Marc L.",
       rating: 5,
-      date: "Color: 3.5cm Shoe Size: 43-44",
+      date: "Height Boost: 3.5cm Shoe Size: 43-44",
       content: "Excellent product, really comfortable, no problems with the leg, you can walk well, the seller was very good.",
       verified: true,
       images: [reviewHeight1]
@@ -187,7 +187,7 @@ export default function Product() {
       id: "2",
       author: "Sophie D.",
       rating: 5,
-      date: "Color: 1.5cm Shoe Size: 37-38",
+      date: "Height Boost: 1.5cm Shoe Size: 37-38",
       content: "High quality product, I ordered the wrong size so I bought a larger size",
       verified: true,
       images: [reviewHeight2]
@@ -196,7 +196,7 @@ export default function Product() {
       id: "3",
       author: "Julie P.",
       rating: 5,
-      date: "Color: 1.5cm Shoe Size: 35-36",
+      date: "Height Boost: 1.5cm Shoe Size: 35-36",
       content: "Just like the photo, I don't know how to attach them, they are useful for shoes.",
       verified: true,
       images: [reviewHeight3, reviewHeight4]
@@ -205,7 +205,7 @@ export default function Product() {
       id: "4",
       author: "Antoine B.",
       rating: 5,
-      date: "Color: 3.5cm Shoe Size: 43-44",
+      date: "Height Boost: 3.5cm Shoe Size: 43-44",
       content: "They arrived today, I need to try them. The package was excellent, well sealed, and they are just the right size. They can be shortened if they are too big, but for me, it's not necessary.",
       verified: true
     }
