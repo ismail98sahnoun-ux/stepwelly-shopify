@@ -30,6 +30,9 @@ import kitRollerImage from "@/assets/kit-roller.png";
 import kitFootMassagerImage from "@/assets/kit-foot-massager.png";
 import kitInsolesImage from "@/assets/kit-insoles.png";
 import toeKitMainImage from "@/assets/toe-kit-main.png";
+import toeKitCushion from "@/assets/toe-kit-cushion.png";
+import toeKitInsole from "@/assets/toe-kit-insole.png";
+import toeKitSeparator from "@/assets/toe-kit-separator.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -218,19 +221,29 @@ export default function Product() {
     url: mainImageUrl,
     altText: mainImageAlt
   };
-  const additionalImages = handle === "plantar-fasciitis-kit" 
-    ? [
-        { url: kitRollerImage, altText: "Massage Roller for Foot Relief" },
-        { url: kitFootMassagerImage, altText: "Foot Massager Device" },
-        { url: kitInsolesImage, altText: "Massage Insoles - Both Sides" }
-      ]
-    : [
-        { url: insoleArchCushion, altText: "Arch Cushion Support" },
-        { url: insoleAdjustable, altText: "Adjustable Insole Colors" },
-        { url: insoleUniversalFit, altText: "Universal Fit for All Shoes" },
-        { url: insoleFeelLight, altText: "Feel Light and Comfortable" },
-        { url: insoleBeforeAfter, altText: "Before and After - Arch Support Alignment" }
-      ];
+  let additionalImages;
+  
+  if (handle === "plantar-fasciitis-kit") {
+    additionalImages = [
+      { url: kitRollerImage, altText: "Massage Roller for Foot Relief" },
+      { url: kitFootMassagerImage, altText: "Foot Massager Device" },
+      { url: kitInsolesImage, altText: "Massage Insoles - Both Sides" }
+    ];
+  } else if (handle === "toe-kit") {
+    additionalImages = [
+      { url: toeKitCushion, altText: "Toe Cushion Pads" },
+      { url: toeKitInsole, altText: "Massage Insole with Arch Support" },
+      { url: toeKitSeparator, altText: "Toe Separator for Relief" }
+    ];
+  } else {
+    additionalImages = [
+      { url: insoleArchCushion, altText: "Arch Cushion Support" },
+      { url: insoleAdjustable, altText: "Adjustable Insole Colors" },
+      { url: insoleUniversalFit, altText: "Universal Fit for All Shoes" },
+      { url: insoleFeelLight, altText: "Feel Light and Comfortable" },
+      { url: insoleBeforeAfter, altText: "Before and After - Arch Support Alignment" }
+    ];
+  }
   const shopifyImages = node.images.edges.map(edge => edge.node);
   const images = [localMainImage, ...additionalImages, ...shopifyImages];
   return <>
