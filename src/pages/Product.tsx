@@ -564,10 +564,25 @@ export default function Product() {
           <div className="space-y-6">
             <div>
               <h1 className="text-4xl font-bold mb-2">{node.title}</h1>
-              <div className="text-3xl font-bold text-primary">
-                {node.priceRange.minVariantPrice.currencyCode}{" "}
-                {parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
-              </div>
+              {handle === "height-insoles" ? (
+                <div className="flex items-center gap-3 flex-wrap">
+                  <div className="text-3xl font-bold text-primary">
+                    €10,99
+                  </div>
+                  <div className="text-2xl text-muted-foreground line-through">
+                    €18,99
+                  </div>
+                  <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
+                    <span>🔥</span>
+                    <span>SAVE UP TO 75%</span>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-3xl font-bold text-primary">
+                  {node.priceRange.minVariantPrice.currencyCode}{" "}
+                  {parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+                </div>
+              )}
             </div>
             
             <p className="text-muted-foreground leading-relaxed text-lg">
@@ -665,8 +680,7 @@ export default function Product() {
             </div>
             
             <Button onClick={handleAddToCart} size="lg" className="w-full px-12">
-              Add to Cart - {node.priceRange.minVariantPrice.currencyCode}{" "}
-              {parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+              Add to Cart - {handle === "height-insoles" ? "€10,99" : `${node.priceRange.minVariantPrice.currencyCode} ${parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}`}
             </Button>
 
             {/* Bundle Offers */}
@@ -674,13 +688,41 @@ export default function Product() {
               <h3 className="text-xl font-bold mb-4">Special Bundle Offers</h3>
               
               <div className="grid grid-cols-2 gap-4">
-                <BundleOffer onAddBundle={() => handleAddBundle(2)} originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.80} currencyCode={node.priceRange.minVariantPrice.currencyCode} quantity={2} discount={20} />
+                <BundleOffer 
+                  onAddBundle={() => handleAddBundle(2)} 
+                  originalPrice={handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount)} 
+                  bundlePrice={handle === "height-insoles" ? 10.99 * 2 * 0.80 : parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.80} 
+                  currencyCode={handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode} 
+                  quantity={2} 
+                  discount={20} 
+                />
                 
-                <BundleOffer onAddBundle={() => handleAddBundle(3)} originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 3 * 0.70} currencyCode={node.priceRange.minVariantPrice.currencyCode} quantity={3} discount={30} />
+                <BundleOffer 
+                  onAddBundle={() => handleAddBundle(3)} 
+                  originalPrice={handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount)} 
+                  bundlePrice={handle === "height-insoles" ? 10.99 * 3 * 0.70 : parseFloat(node.priceRange.minVariantPrice.amount) * 3 * 0.70} 
+                  currencyCode={handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode} 
+                  quantity={3} 
+                  discount={30} 
+                />
                 
-                <BundleOffer onAddBundle={() => handleAddBundle(4)} originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 4 * 0.65} currencyCode={node.priceRange.minVariantPrice.currencyCode} quantity={4} discount={35} />
+                <BundleOffer 
+                  onAddBundle={() => handleAddBundle(4)} 
+                  originalPrice={handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount)} 
+                  bundlePrice={handle === "height-insoles" ? 10.99 * 4 * 0.65 : parseFloat(node.priceRange.minVariantPrice.amount) * 4 * 0.65} 
+                  currencyCode={handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode} 
+                  quantity={4} 
+                  discount={35} 
+                />
                 
-                <BundleOffer onAddBundle={() => handleAddBundle(5)} originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 5 * 0.60} currencyCode={node.priceRange.minVariantPrice.currencyCode} quantity={5} discount={40} />
+                <BundleOffer 
+                  onAddBundle={() => handleAddBundle(5)} 
+                  originalPrice={handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount)} 
+                  bundlePrice={handle === "height-insoles" ? 10.99 * 5 * 0.60 : parseFloat(node.priceRange.minVariantPrice.amount) * 5 * 0.60} 
+                  currencyCode={handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode} 
+                  quantity={5} 
+                  discount={40} 
+                />
               </div>
             </div>
           </div>
