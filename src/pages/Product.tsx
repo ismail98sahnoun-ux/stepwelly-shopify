@@ -23,7 +23,6 @@ import insoleArchCushion from "@/assets/insole-arch-cushion.png";
 import insoleAdjustable from "@/assets/insole-adjustable.png";
 import insoleUniversalFit from "@/assets/insole-universal-fit.png";
 import insoleFeelLight from "@/assets/insole-feel-light.png";
-
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -69,9 +68,10 @@ const PRODUCT_QUERY = `
     }
   }
 `;
-
 export default function Product() {
-  const { handle } = useParams();
+  const {
+    handle
+  } = useParams();
   const navigate = useNavigate();
   const [product, setProduct] = useState<ShopifyProduct | null>(null);
   const [loading, setLoading] = useState(true);
@@ -80,19 +80,24 @@ export default function Product() {
   const [selectedSize, setSelectedSize] = useState("");
   const [showStickyBanner, setShowStickyBanner] = useState(false);
   const addItem = useCartStore(state => state.addItem);
-
   const sizes = ["35-36", "37-38", "39-40", "41-42", "43-44", "45-46"];
-
   useEffect(() => {
     const loadProduct = async () => {
       try {
-        const data = await storefrontApiRequest(PRODUCT_QUERY, { handle });
+        const data = await storefrontApiRequest(PRODUCT_QUERY, {
+          handle
+        });
         if (data?.data?.productByHandle) {
-          const productData = { node: data.data.productByHandle };
+          const productData = {
+            node: data.data.productByHandle
+          };
           setProduct(productData as ShopifyProduct);
           setSelectedVariant(data.data.productByHandle.variants.edges[0]?.node);
           // Use local main image as the default selected image
-          setSelectedImage({ url: insoleMainImage, altText: "Stepwelly Massage Insole" });
+          setSelectedImage({
+            url: insoleMainImage,
+            altText: "Stepwelly Massage Insole"
+          });
         }
       } catch (error) {
         console.error("Error loading product:", error);
@@ -100,96 +105,80 @@ export default function Product() {
         setLoading(false);
       }
     };
-
     if (handle) {
       loadProduct();
     }
   }, [handle]);
-
   useEffect(() => {
     const handleScroll = () => {
       setShowStickyBanner(window.scrollY > 600);
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
   const handleAddToCart = () => {
     if (!product || !selectedVariant) return;
-    
     if (!selectedSize) {
       toast.error("Please select a size", {
         description: "Choose your shoe size before adding to cart.",
-        position: "top-center",
+        position: "top-center"
       });
       return;
     }
-
     const cartItem = {
       product,
       variantId: selectedVariant.id,
       variantTitle: `${selectedVariant.title} - Size ${selectedSize}`,
       price: selectedVariant.price,
       quantity: 1,
-      selectedOptions: [
-        ...selectedVariant.selectedOptions || [],
-        { name: "Size", value: selectedSize }
-      ]
+      selectedOptions: [...(selectedVariant.selectedOptions || []), {
+        name: "Size",
+        value: selectedSize
+      }]
     };
-    
     addItem(cartItem);
     toast.success("Added to cart", {
       description: `${product.node.title} (Size ${selectedSize}) has been added to your cart.`,
-      position: "top-center",
+      position: "top-center"
     });
   };
-
   const handleAddBundle = (quantity: number) => {
     if (!product || !selectedVariant) return;
-    
     if (!selectedSize) {
       toast.error("Please select a size", {
         description: "Choose your shoe size before adding bundle to cart.",
-        position: "top-center",
+        position: "top-center"
       });
       return;
     }
-
     const cartItem = {
       product,
       variantId: selectedVariant.id,
       variantTitle: `${selectedVariant.title} - Size ${selectedSize} (Bundle x${quantity})`,
       price: selectedVariant.price,
       quantity,
-      selectedOptions: [
-        ...selectedVariant.selectedOptions || [],
-        { name: "Size", value: selectedSize }
-      ]
+      selectedOptions: [...(selectedVariant.selectedOptions || []), {
+        name: "Size",
+        value: selectedSize
+      }]
     };
-    
     addItem(cartItem);
     toast.success("Bundle added to cart", {
       description: `${quantity}x ${product.node.title} (Size ${selectedSize}) bundle has been added to your cart.`,
-      position: "top-center",
+      position: "top-center"
     });
   };
-
   if (loading) {
-    return (
-      <>
+    return <>
         <AnnouncementBar />
         <Navigation />
         <div className="flex items-center justify-center min-h-[60vh]">
           <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
-      </>
-    );
+      </>;
   }
-
   if (!product) {
-    return (
-      <>
+    return <>
         <AnnouncementBar />
         <Navigation />
         <div className="max-w-7xl mx-auto px-6 py-16 text-center">
@@ -199,32 +188,36 @@ export default function Product() {
             Back to Home
           </Button>
         </div>
-      </>
-    );
+      </>;
   }
-
-  const { node } = product;
+  const {
+    node
+  } = product;
   // Prepend local main image to Shopify images
-  const localMainImage = { url: insoleMainImage, altText: "Stepwelly Massage Insole - Main" };
-  const additionalImages = [
-    { url: insoleArchCushion, altText: "Arch Cushion Support" },
-    { url: insoleAdjustable, altText: "Adjustable Insole Colors" },
-    { url: insoleUniversalFit, altText: "Universal Fit for All Shoes" },
-    { url: insoleFeelLight, altText: "Feel Light and Comfortable" },
-  ];
+  const localMainImage = {
+    url: insoleMainImage,
+    altText: "Stepwelly Massage Insole - Main"
+  };
+  const additionalImages = [{
+    url: insoleArchCushion,
+    altText: "Arch Cushion Support"
+  }, {
+    url: insoleAdjustable,
+    altText: "Adjustable Insole Colors"
+  }, {
+    url: insoleUniversalFit,
+    altText: "Universal Fit for All Shoes"
+  }, {
+    url: insoleFeelLight,
+    altText: "Feel Light and Comfortable"
+  }];
   const shopifyImages = node.images.edges.map(edge => edge.node);
   const images = [localMainImage, ...additionalImages, ...shopifyImages];
-
-  return (
-    <>
+  return <>
       <AnnouncementBar />
       <Navigation />
       <div className="max-w-7xl mx-auto px-6 py-16">
-        <Button 
-          variant="ghost" 
-          onClick={() => navigate("/")}
-          className="mb-6"
-        >
+        <Button variant="ghost" onClick={() => navigate("/")} className="mb-6">
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Products
         </Button>
@@ -232,34 +225,14 @@ export default function Product() {
         <div className="grid md:grid-cols-2 gap-12 mb-16">
           {/* Image Gallery */}
           <div className="space-y-4">
-            <div className="rounded-lg overflow-hidden bg-muted" style={{ aspectRatio: '1/1' }}>
-              {selectedImage && (
-                <img
-                  src={selectedImage.url}
-                  alt={selectedImage.altText || node.title}
-                  className="w-full h-full object-contain"
-                />
-              )}
+            <div className="rounded-lg overflow-hidden bg-muted" style={{
+            aspectRatio: '1/1'
+          }}>
+              {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || node.title} className="w-full h-full object-contain" />}
             </div>
-            {images.length > 1 && (
-              <div className="grid grid-cols-2 gap-4">
-                {images.map((img, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setSelectedImage(img)}
-                    className={`rounded-lg overflow-hidden bg-muted aspect-square border-2 transition-all ${
-                      selectedImage?.url === img.url ? 'border-primary' : 'border-transparent'
-                    }`}
-                  >
-                    <img
-                      src={img.url}
-                      alt={img.altText || `${node.title} ${idx + 1}`}
-                      className="w-full h-full object-contain"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
+            {images.length > 1 && <div className="grid grid-cols-2 gap-4">
+                {images.map((img, idx) => {})}
+              </div>}
           </div>
           
           {/* Product Info */}
@@ -272,32 +245,21 @@ export default function Product() {
               </div>
             </div>
             
-            {node.description && (
-              <p className="text-muted-foreground leading-relaxed text-lg">
+            {node.description && <p className="text-muted-foreground leading-relaxed text-lg">
                 {node.description}
-              </p>
-            )}
+              </p>}
 
             {/* Size Selector */}
             <div className="space-y-3 py-4">
               <Label className="text-base font-semibold">Select Size (EU)</Label>
               <RadioGroup value={selectedSize} onValueChange={setSelectedSize}>
                 <div className="grid grid-cols-3 gap-3">
-                  {sizes.map((size) => (
-                    <div key={size}>
-                      <RadioGroupItem
-                        value={size}
-                        id={`size-${size}`}
-                        className="peer sr-only"
-                      />
-                      <Label
-                        htmlFor={`size-${size}`}
-                        className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium"
-                      >
+                  {sizes.map(size => <div key={size}>
+                      <RadioGroupItem value={size} id={`size-${size}`} className="peer sr-only" />
+                      <Label htmlFor={`size-${size}`} className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium">
                         {size}
                       </Label>
-                    </div>
-                  ))}
+                    </div>)}
                 </div>
               </RadioGroup>
               <p className="text-sm text-muted-foreground">
@@ -337,11 +299,7 @@ export default function Product() {
               </div>
             </div>
             
-            <Button 
-              onClick={handleAddToCart}
-              size="lg"
-              className="w-full px-12"
-            >
+            <Button onClick={handleAddToCart} size="lg" className="w-full px-12">
               Add to Cart - {node.priceRange.minVariantPrice.currencyCode}{" "}
               {parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
             </Button>
@@ -351,41 +309,13 @@ export default function Product() {
               <h3 className="text-xl font-bold mb-4">Special Bundle Offers</h3>
               
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <BundleOffer
-                  onAddBundle={() => handleAddBundle(2)}
-                  originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                  bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.80}
-                  currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                  quantity={2}
-                  discount={20}
-                />
+                <BundleOffer onAddBundle={() => handleAddBundle(2)} originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.80} currencyCode={node.priceRange.minVariantPrice.currencyCode} quantity={2} discount={20} />
                 
-                <BundleOffer
-                  onAddBundle={() => handleAddBundle(3)}
-                  originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                  bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 3 * 0.70}
-                  currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                  quantity={3}
-                  discount={30}
-                />
+                <BundleOffer onAddBundle={() => handleAddBundle(3)} originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 3 * 0.70} currencyCode={node.priceRange.minVariantPrice.currencyCode} quantity={3} discount={30} />
                 
-                <BundleOffer
-                  onAddBundle={() => handleAddBundle(4)}
-                  originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                  bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 4 * 0.65}
-                  currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                  quantity={4}
-                  discount={35}
-                />
+                <BundleOffer onAddBundle={() => handleAddBundle(4)} originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 4 * 0.65} currencyCode={node.priceRange.minVariantPrice.currencyCode} quantity={4} discount={35} />
                 
-                <BundleOffer
-                  onAddBundle={() => handleAddBundle(5)}
-                  originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                  bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 5 * 0.60}
-                  currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                  quantity={5}
-                  discount={40}
-                />
+                <BundleOffer onAddBundle={() => handleAddBundle(5)} originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 5 * 0.60} currencyCode={node.priceRange.minVariantPrice.currencyCode} quantity={5} discount={40} />
               </div>
             </div>
           </div>
@@ -472,8 +402,7 @@ export default function Product() {
         </div>
         
         {/* Product Features for Massage Insole */}
-        {handle === "massage-insole" && (
-          <div className="mb-16">
+        {handle === "massage-insole" && <div className="mb-16">
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               <Card className="p-6 bg-gradient-to-br from-orange-500/10 to-orange-600/20 border-orange-500/30">
                 <div className="aspect-square rounded-lg bg-orange-500/20 mb-4 flex items-center justify-center">
@@ -507,19 +436,16 @@ export default function Product() {
                 <p className="text-sm text-muted-foreground">Simply cut along the dotted line with scissors.</p>
               </Card>
             </div>
-          </div>
-        )}
+          </div>}
       </div>
 
       {/* New Sections for Massage Insole */}
-      {handle === "massage-insole" && (
-        <>
+      {handle === "massage-insole" && <>
           <WalkPainFree />
           <StepwellyDifference />
           <ComparisonTable />
           <ExpertRecommendation />
-        </>
-      )}
+        </>}
 
       <div className="max-w-7xl mx-auto px-6 pb-16">
         {/* Reviews Section */}
@@ -529,23 +455,19 @@ export default function Product() {
       <Footer />
       
       {/* Sticky Size Selection Banner */}
-      {showStickyBanner && !selectedSize && (
-        <div className="fixed bottom-0 left-0 right-0 bg-primary text-primary-foreground p-4 shadow-lg z-50 animate-in slide-in-from-bottom">
+      {showStickyBanner && !selectedSize && <div className="fixed bottom-0 left-0 right-0 bg-primary text-primary-foreground p-4 shadow-lg z-50 animate-in slide-in-from-bottom">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-center sm:text-left">
               <p className="font-bold text-lg">Select your size to continue</p>
               <p className="text-sm opacity-90">Choose a size above to add to cart</p>
             </div>
-            <Button 
-              variant="secondary" 
-              size="lg"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            >
+            <Button variant="secondary" size="lg" onClick={() => window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        })}>
               Select Size
             </Button>
           </div>
-        </div>
-      )}
-    </>
-  );
+        </div>}
+    </>;
 }
