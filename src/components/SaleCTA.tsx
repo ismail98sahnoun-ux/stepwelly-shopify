@@ -25,7 +25,7 @@ export const SaleCTA = () => {
             <img
               src={saleCTAInsole}
               alt="Stepwelly Orange Massage Insole - No comfort? No cost"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
             />
           </div>
         </div>
