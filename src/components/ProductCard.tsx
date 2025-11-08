@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
+import productKit from "@/assets/product-kit.png";
 
 interface ProductCardProps {
   product: ShopifyProduct;
@@ -48,13 +49,11 @@ export const ProductCard = ({ product }: ProductCardProps) => {
       onClick={handleCardClick}
     >
       <div className="relative bg-primary aspect-square overflow-hidden">
-        {image && (
-          <img
-            src={image.url}
-            alt={image.altText || node.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-        )}
+        <img
+          src={productKit}
+          alt={node.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+        />
       </div>
       
       <div className="p-4 space-y-3">
