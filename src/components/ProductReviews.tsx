@@ -1,6 +1,7 @@
 import { Star } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import review1 from "@/assets/review-1.png";
 import review2 from "@/assets/review-2.png";
 import review3 from "@/assets/review-3.png";
@@ -143,9 +144,16 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
               {review.images && review.images.length > 0 && (
                 <div className="flex gap-2 flex-wrap mt-4">
                   {review.images.map((img, idx) => (
-                    <div key={idx} className="w-24 h-24 rounded-lg overflow-hidden border">
-                      <img src={img} alt={`Review image ${idx + 1}`} className="w-full h-full object-cover" />
-                    </div>
+                    <Dialog key={idx}>
+                      <DialogTrigger asChild>
+                        <div className="w-24 h-24 rounded-lg overflow-hidden border cursor-pointer hover:opacity-80 transition-opacity">
+                          <img src={img} alt={`Review image ${idx + 1}`} className="w-full h-full object-cover" />
+                        </div>
+                      </DialogTrigger>
+                      <DialogContent className="max-w-3xl">
+                        <img src={img} alt={`Review image ${idx + 1}`} className="w-full h-auto" />
+                      </DialogContent>
+                    </Dialog>
                   ))}
                 </div>
               )}
