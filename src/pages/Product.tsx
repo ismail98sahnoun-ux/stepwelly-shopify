@@ -231,7 +231,15 @@ export default function Product() {
               {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || node.title} className="w-full h-full object-contain" />}
             </div>
             {images.length > 1 && <div className="grid grid-cols-2 gap-4">
-                {images.map((img, idx) => {})}
+                {images.slice(1, 5).map((img, idx) => (
+                  <div key={idx} className="rounded-lg overflow-hidden bg-muted" style={{ aspectRatio: '1/1' }}>
+                    <img 
+                      src={img.url} 
+                      alt={img.altText || `Product view ${idx + 1}`} 
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                ))}
               </div>}
           </div>
           
