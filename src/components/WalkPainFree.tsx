@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import heroInsole from "@/assets/hero-insole.png";
 
 export const WalkPainFree = () => {
   return (
@@ -31,7 +32,7 @@ export const WalkPainFree = () => {
           <div className="relative">
             <Card className="overflow-hidden bg-gradient-to-br from-orange-100 to-orange-200 dark:from-orange-900/30 dark:to-orange-800/30 border-none">
               <img
-                src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800&h=600&fit=crop"
+                src={heroInsole}
                 alt="Comfortable feet with insoles"
                 className="w-full h-[400px] object-cover"
               />
