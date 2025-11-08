@@ -38,6 +38,9 @@ import heelKitCushion from "@/assets/heel-kit-cushion.png";
 import heelKitInsole from "@/assets/heel-kit-insole.png";
 import heelKitMassage from "@/assets/heel-kit-massage.png";
 import massageRollerMainImage from "@/assets/massage-roller-main.png";
+import massageRollerDetail from "@/assets/massage-roller-detail.png";
+import massageRollerUses from "@/assets/massage-roller-uses.png";
+import massageRollerScenarios from "@/assets/massage-roller-scenarios.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -251,6 +254,12 @@ export default function Product() {
       { url: heelKitCushion, altText: "Heel Cushion Pad" },
       { url: heelKitInsole, altText: "Heel Relief Insole with Massage Points" },
       { url: heelKitMassage, altText: "Massage Cushion for Heel Relief" }
+    ];
+  } else if (handle === "massage-roller") {
+    additionalImages = [
+      { url: massageRollerDetail, altText: "Massage roller detail view" },
+      { url: massageRollerUses, altText: "Massage roller usage guide" },
+      { url: massageRollerScenarios, altText: "Various massage scenarios" }
     ];
   } else {
     additionalImages = [
