@@ -18,14 +18,14 @@ export const SaleCTA = () => {
             </Button>
           </div>
 
-<div className="relative h-64 md:h-96 rounded-xl flex items-center justify-center bg-black/20">
-  {/* Image de fond affichée entièrement */}
-  <img
-    src="https://ae-pic-a1.aliexpress-media.com/kf/Sd62237f5a19c407a8fa38324af8bc047m.jpg_220x220q75.jpg_.avif"
-    alt="Product"
-    className="w-full h-full object-contain"
-  />
-
+          <div className="relative h-64 md:h-96 rounded-xl flex items-center justify-center bg-black/20">
+            {/* Image de fond affichée entièrement */}
+            <img
+              src="https://ae-pic-a1.aliexpress-media.com/kf/Sd62237f5a19c407a8fa38324af8bc047m.jpg_220x220q75.jpg_.avif"
+              alt="Product"
+              className="w-full h-full object-contain"
+            />
+          </div>
         </div>
       </div>
     </section>
