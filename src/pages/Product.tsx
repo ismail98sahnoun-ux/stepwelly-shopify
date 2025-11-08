@@ -63,6 +63,7 @@ export default function Product() {
   const [product, setProduct] = useState<ShopifyProduct | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedVariant, setSelectedVariant] = useState<any>(null);
+  const [selectedImage, setSelectedImage] = useState<any>(null);
   const addItem = useCartStore(state => state.addItem);
 
   useEffect(() => {
@@ -73,6 +74,7 @@ export default function Product() {
           const productData = { node: data.data.productByHandle };
           setProduct(productData as ShopifyProduct);
           setSelectedVariant(data.data.productByHandle.variants.edges[0]?.node);
+          setSelectedImage(data.data.productByHandle.images.edges[0]?.node);
         }
       } catch (error) {
         console.error("Error loading product:", error);
@@ -135,7 +137,6 @@ export default function Product() {
 
   const { node } = product;
   const images = node.images.edges.map(edge => edge.node);
-  const [selectedImage, setSelectedImage] = useState(images[0]);
 
   return (
     <>
