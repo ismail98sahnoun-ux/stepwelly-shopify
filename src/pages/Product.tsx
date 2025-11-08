@@ -110,7 +110,7 @@ export default function Product() {
   const [selectedHeight, setSelectedHeight] = useState("");
   const [showStickyBanner, setShowStickyBanner] = useState(false);
   const addItem = useCartStore(state => state.addItem);
-  const sizes = ["35-36", "37-38", "39-40", "41-42", "43-44", "45-46"];
+  const sizes = handle === "height-insoles" ? ["S-M", "L-XL"] : ["35-36", "37-38", "39-40", "41-42", "43-44", "45-46"];
   const heightOptions = ["1.5cm", "2.5cm", "3.5cm"];
   useEffect(() => {
     const loadProduct = async () => {
@@ -448,9 +448,9 @@ export default function Product() {
 
             {/* Size Selector */}
             <div className="space-y-3 py-4">
-              <Label className="text-base font-semibold">Select Size (EU)</Label>
+              <Label className="text-base font-semibold">Select Size{handle !== "height-insoles" && " (EU)"}</Label>
               <RadioGroup value={selectedSize} onValueChange={setSelectedSize}>
-                <div className="grid grid-cols-3 gap-3">
+                <div className={`grid ${handle === "height-insoles" ? "grid-cols-2" : "grid-cols-3"} gap-3`}>
                   {sizes.map(size => <div key={size}>
                       <RadioGroupItem value={size} id={`size-${size}`} className="peer sr-only" />
                       <Label htmlFor={`size-${size}`} className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium">
@@ -459,9 +459,11 @@ export default function Product() {
                     </div>)}
                 </div>
               </RadioGroup>
-              <p className="text-sm text-muted-foreground">
-                ✂️ Size adjustable - cut along dotted line if needed
-              </p>
+              {handle !== "height-insoles" && (
+                <p className="text-sm text-muted-foreground">
+                  ✂️ Size adjustable - cut along dotted line if needed
+                </p>
+              )}
             </div>
 
             {/* Height Selector - Only for Height Insoles */}
