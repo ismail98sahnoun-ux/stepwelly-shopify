@@ -64,7 +64,7 @@ export const Footer = () => {
         </div>
 
         <div className="border-t mt-8 pt-8 text-center text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Stepprs. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Stepwelly. All rights reserved.</p>
         </div>
       </div>
     </footer>;

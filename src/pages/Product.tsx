@@ -8,8 +8,11 @@ import { Loader2, ArrowLeft, Check, Package, Truck, Shield } from "lucide-react"
 import { Navigation } from "@/components/Navigation";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { ProductReviews } from "@/components/ProductReviews";
+import { BundleOffer } from "@/components/BundleOffer";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
@@ -64,7 +67,10 @@ export default function Product() {
   const [loading, setLoading] = useState(true);
   const [selectedVariant, setSelectedVariant] = useState<any>(null);
   const [selectedImage, setSelectedImage] = useState<any>(null);
+  const [selectedSize, setSelectedSize] = useState("M");
   const addItem = useCartStore(state => state.addItem);
+
+  const sizes = ["S", "M", "L", "XL"];
 
   useEffect(() => {
     const loadProduct = async () => {
@@ -94,15 +100,40 @@ export default function Product() {
     const cartItem = {
       product,
       variantId: selectedVariant.id,
-      variantTitle: selectedVariant.title,
+      variantTitle: `${selectedVariant.title} - Size ${selectedSize}`,
       price: selectedVariant.price,
       quantity: 1,
-      selectedOptions: selectedVariant.selectedOptions || []
+      selectedOptions: [
+        ...selectedVariant.selectedOptions || [],
+        { name: "Size", value: selectedSize }
+      ]
     };
     
     addItem(cartItem);
     toast.success("Added to cart", {
-      description: `${product.node.title} has been added to your cart.`,
+      description: `${product.node.title} (Size ${selectedSize}) has been added to your cart.`,
+      position: "top-center",
+    });
+  };
+
+  const handleAddBundle = () => {
+    if (!product || !selectedVariant) return;
+
+    const cartItem = {
+      product,
+      variantId: selectedVariant.id,
+      variantTitle: `${selectedVariant.title} - Size ${selectedSize} (Bundle x2)`,
+      price: selectedVariant.price,
+      quantity: 2,
+      selectedOptions: [
+        ...selectedVariant.selectedOptions || [],
+        { name: "Size", value: selectedSize }
+      ]
+    };
+    
+    addItem(cartItem);
+    toast.success("Bundle added to cart", {
+      description: `2x ${product.node.title} (Size ${selectedSize}) bundle has been added to your cart.`,
       position: "top-center",
     });
   };
@@ -201,6 +232,33 @@ export default function Product() {
               </p>
             )}
 
+            {/* Size Selector */}
+            <div className="space-y-3 py-4">
+              <Label className="text-base font-semibold">Select Size</Label>
+              <RadioGroup value={selectedSize} onValueChange={setSelectedSize}>
+                <div className="grid grid-cols-4 gap-3">
+                  {sizes.map((size) => (
+                    <div key={size}>
+                      <RadioGroupItem
+                        value={size}
+                        id={`size-${size}`}
+                        className="peer sr-only"
+                      />
+                      <Label
+                        htmlFor={`size-${size}`}
+                        className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all"
+                      >
+                        {size}
+                      </Label>
+                    </div>
+                  ))}
+                </div>
+              </RadioGroup>
+              <p className="text-sm text-muted-foreground">
+                ✂️ Size adjustable - cut along dotted line if needed
+              </p>
+            </div>
+
             {/* Key Features */}
             <div className="space-y-3 py-4 border-y">
               <div className="flex items-center gap-3">
@@ -238,8 +296,19 @@ export default function Product() {
               size="lg"
               className="w-full px-12"
             >
-              Add to Cart
+              Add to Cart - {node.priceRange.minVariantPrice.currencyCode}{" "}
+              {parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
             </Button>
+
+            {/* Bundle Offer */}
+            <div className="mt-6">
+              <BundleOffer
+                onAddBundle={handleAddBundle}
+                originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
+                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.75}
+                currencyCode={node.priceRange.minVariantPrice.currencyCode}
+              />
+            </div>
           </div>
         </div>
 
