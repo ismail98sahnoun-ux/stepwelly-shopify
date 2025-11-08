@@ -41,6 +41,7 @@ import massageRollerMainImage from "@/assets/massage-roller-main.png";
 import massageRollerDetail from "@/assets/massage-roller-detail.png";
 import massageRollerUses from "@/assets/massage-roller-uses.png";
 import massageRollerScenarios from "@/assets/massage-roller-scenarios.png";
+import heelCushionMainImage from "@/assets/heel-cushion-main.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -124,6 +125,9 @@ export default function Product() {
           } else if (handle === "heel-kit") {
             mainImage = heelKitMainImage;
             altText = "Stepwelly Heel Relief Kit";
+          } else if (handle === "heel-cushion-pads") {
+            mainImage = heelCushionMainImage;
+            altText = "Stepwelly Heel Cushion Pads";
           } else if (handle === "massage-roller") {
             mainImage = massageRollerMainImage;
             altText = "Stepwelly Massage Roller";
