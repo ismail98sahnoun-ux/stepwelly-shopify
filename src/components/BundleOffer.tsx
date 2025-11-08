@@ -11,9 +11,10 @@ interface BundleOfferProps {
   currencyCode: string;
   quantity: number;
   discount: number;
+  complementaryProducts?: string[];
 }
 
-export const BundleOffer = ({ onAddBundle, originalPrice, bundlePrice, currencyCode, quantity, discount }: BundleOfferProps) => {
+export const BundleOffer = ({ onAddBundle, originalPrice, bundlePrice, currencyCode, quantity, discount, complementaryProducts }: BundleOfferProps) => {
   const [timeLeft, setTimeLeft] = useState({
     hours: 12,
     minutes: 34,
@@ -85,8 +86,19 @@ export const BundleOffer = ({ onAddBundle, originalPrice, bundlePrice, currencyC
         className="w-full" 
         size="default"
       >
-        Add {quantity} Pairs to Cart
+        Add {quantity} Pairs
       </Button>
+
+      {complementaryProducts && complementaryProducts.length > 0 && (
+        <div className="mt-2 pt-2 border-t">
+          <p className="text-xs font-semibold mb-1">🎁 Includes FREE:</p>
+          <ul className="text-xs text-muted-foreground space-y-0.5">
+            {complementaryProducts.map((product, idx) => (
+              <li key={idx}>• {product}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <p className="text-xs text-center text-muted-foreground mt-2">
         ✓ Free shipping • ✓ 30-day guarantee
