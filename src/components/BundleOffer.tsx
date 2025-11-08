@@ -9,11 +9,9 @@ interface BundleOfferProps {
   originalPrice: number;
   bundlePrice: number;
   currencyCode: string;
-  quantity: number;
-  discount: number;
 }
 
-export const BundleOffer = ({ onAddBundle, originalPrice, bundlePrice, currencyCode, quantity, discount }: BundleOfferProps) => {
+export const BundleOffer = ({ onAddBundle, originalPrice, bundlePrice, currencyCode }: BundleOfferProps) => {
   const [timeLeft, setTimeLeft] = useState({
     hours: 12,
     minutes: 34,
@@ -43,37 +41,38 @@ export const BundleOffer = ({ onAddBundle, originalPrice, bundlePrice, currencyC
     return () => clearInterval(timer);
   }, []);
 
-  const savings = ((originalPrice * quantity) - bundlePrice).toFixed(2);
+  const savings = ((originalPrice * 2) - bundlePrice).toFixed(2);
+  const discount = Math.round(((originalPrice * 2 - bundlePrice) / (originalPrice * 2)) * 100);
 
   return (
-    <Card className="p-4 bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20 relative overflow-hidden hover:shadow-lg transition-shadow">
-      <Badge className="absolute top-3 right-3 bg-destructive text-destructive-foreground">
+    <Card className="p-6 bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20 relative overflow-hidden">
+      <Badge className="absolute top-4 right-4 bg-destructive text-destructive-foreground">
         Save {discount}%
       </Badge>
       
-      <div className="flex items-start gap-3 mb-3">
-        <div className="bg-primary/20 p-2 rounded-lg">
-          <Package className="w-5 h-5 text-primary" />
+      <div className="flex items-start gap-4 mb-4">
+        <div className="bg-primary/20 p-3 rounded-lg">
+          <Package className="w-6 h-6 text-primary" />
         </div>
         <div>
-          <h3 className="text-lg font-bold mb-1">Buy {quantity} Pairs</h3>
-          <p className="text-xs text-muted-foreground">Save {currencyCode} {savings}</p>
+          <h3 className="text-xl font-bold mb-1">Bundle & Save</h3>
+          <p className="text-sm text-muted-foreground">Buy 2 pairs and save {currencyCode} {savings}</p>
         </div>
       </div>
 
-      <div className="flex items-baseline gap-2 mb-3">
-        <span className="text-2xl font-bold text-primary">
+      <div className="flex items-baseline gap-3 mb-4">
+        <span className="text-3xl font-bold text-primary">
           {currencyCode} {bundlePrice.toFixed(2)}
         </span>
-        <span className="text-sm text-muted-foreground line-through">
-          {currencyCode} {(originalPrice * quantity).toFixed(2)}
+        <span className="text-lg text-muted-foreground line-through">
+          {currencyCode} {(originalPrice * 2).toFixed(2)}
         </span>
       </div>
 
-      <div className="flex items-center gap-2 mb-3 text-xs">
-        <Clock className="w-3 h-3 text-destructive" />
-        <span className="font-semibold">Offer ends:</span>
-        <span className="font-mono bg-background px-1.5 py-0.5 rounded text-xs">
+      <div className="flex items-center gap-2 mb-4 text-sm">
+        <Clock className="w-4 h-4 text-destructive" />
+        <span className="font-semibold">Offer ends in:</span>
+        <span className="font-mono bg-background px-2 py-1 rounded">
           {String(timeLeft.hours).padStart(2, '0')}:
           {String(timeLeft.minutes).padStart(2, '0')}:
           {String(timeLeft.seconds).padStart(2, '0')}
@@ -83,13 +82,13 @@ export const BundleOffer = ({ onAddBundle, originalPrice, bundlePrice, currencyC
       <Button 
         onClick={onAddBundle} 
         className="w-full" 
-        size="default"
+        size="lg"
       >
-        Add {quantity} Pairs to Cart
+        Add Bundle to Cart
       </Button>
 
-      <p className="text-xs text-center text-muted-foreground mt-2">
-        ✓ Free shipping • ✓ 30-day guarantee
+      <p className="text-xs text-center text-muted-foreground mt-3">
+        ✓ Free shipping included • ✓ 30-day guarantee
       </p>
     </Card>
   );

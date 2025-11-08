@@ -67,11 +67,10 @@ export default function Product() {
   const [loading, setLoading] = useState(true);
   const [selectedVariant, setSelectedVariant] = useState<any>(null);
   const [selectedImage, setSelectedImage] = useState<any>(null);
-  const [selectedSize, setSelectedSize] = useState("");
-  const [showStickyBanner, setShowStickyBanner] = useState(false);
+  const [selectedSize, setSelectedSize] = useState("M");
   const addItem = useCartStore(state => state.addItem);
 
-  const sizes = ["35-36", "37-38", "39-40", "41-42", "43-44", "45-46"];
+  const sizes = ["S", "M", "L", "XL"];
 
   useEffect(() => {
     const loadProduct = async () => {
@@ -95,25 +94,8 @@ export default function Product() {
     }
   }, [handle]);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setShowStickyBanner(window.scrollY > 600);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const handleAddToCart = () => {
     if (!product || !selectedVariant) return;
-    
-    if (!selectedSize) {
-      toast.error("Please select a size", {
-        description: "Choose your shoe size before adding to cart.",
-        position: "top-center",
-      });
-      return;
-    }
 
     const cartItem = {
       product,
@@ -134,23 +116,15 @@ export default function Product() {
     });
   };
 
-  const handleAddBundle = (quantity: number) => {
+  const handleAddBundle = () => {
     if (!product || !selectedVariant) return;
-    
-    if (!selectedSize) {
-      toast.error("Please select a size", {
-        description: "Choose your shoe size before adding bundle to cart.",
-        position: "top-center",
-      });
-      return;
-    }
 
     const cartItem = {
       product,
       variantId: selectedVariant.id,
-      variantTitle: `${selectedVariant.title} - Size ${selectedSize} (Bundle x${quantity})`,
+      variantTitle: `${selectedVariant.title} - Size ${selectedSize} (Bundle x2)`,
       price: selectedVariant.price,
-      quantity,
+      quantity: 2,
       selectedOptions: [
         ...selectedVariant.selectedOptions || [],
         { name: "Size", value: selectedSize }
@@ -159,7 +133,7 @@ export default function Product() {
     
     addItem(cartItem);
     toast.success("Bundle added to cart", {
-      description: `${quantity}x ${product.node.title} (Size ${selectedSize}) bundle has been added to your cart.`,
+      description: `2x ${product.node.title} (Size ${selectedSize}) bundle has been added to your cart.`,
       position: "top-center",
     });
   };
@@ -260,9 +234,9 @@ export default function Product() {
 
             {/* Size Selector */}
             <div className="space-y-3 py-4">
-              <Label className="text-base font-semibold">Select Size (EU)</Label>
+              <Label className="text-base font-semibold">Select Size</Label>
               <RadioGroup value={selectedSize} onValueChange={setSelectedSize}>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-4 gap-3">
                   {sizes.map((size) => (
                     <div key={size}>
                       <RadioGroupItem
@@ -272,7 +246,7 @@ export default function Product() {
                       />
                       <Label
                         htmlFor={`size-${size}`}
-                        className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium"
+                        className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all"
                       >
                         {size}
                       </Label>
@@ -326,44 +300,13 @@ export default function Product() {
               {parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
             </Button>
 
-            {/* Bundle Offers */}
-            <div className="mt-6 space-y-4">
-              <h3 className="text-xl font-bold">Special Bundle Offers</h3>
-              
+            {/* Bundle Offer */}
+            <div className="mt-6">
               <BundleOffer
-                onAddBundle={() => handleAddBundle(2)}
+                onAddBundle={handleAddBundle}
                 originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.80}
+                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.75}
                 currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                quantity={2}
-                discount={20}
-              />
-              
-              <BundleOffer
-                onAddBundle={() => handleAddBundle(3)}
-                originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 3 * 0.70}
-                currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                quantity={3}
-                discount={30}
-              />
-              
-              <BundleOffer
-                onAddBundle={() => handleAddBundle(4)}
-                originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 4 * 0.65}
-                currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                quantity={4}
-                discount={35}
-              />
-              
-              <BundleOffer
-                onAddBundle={() => handleAddBundle(5)}
-                originalPrice={parseFloat(node.priceRange.minVariantPrice.amount)}
-                bundlePrice={parseFloat(node.priceRange.minVariantPrice.amount) * 5 * 0.60}
-                currencyCode={node.priceRange.minVariantPrice.currencyCode}
-                quantity={5}
-                discount={40}
               />
             </div>
           </div>
@@ -449,67 +392,9 @@ export default function Product() {
           </Tabs>
         </div>
         
-        {/* Product Features for Massage Insole */}
-        {handle === "massage-insole" && (
-          <div className="mb-16">
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <Card className="p-6 bg-gradient-to-br from-orange-500/10 to-orange-600/20 border-orange-500/30">
-                <div className="aspect-square rounded-lg bg-orange-500/20 mb-4 flex items-center justify-center">
-                  <div className="text-4xl">🦶</div>
-                </div>
-                <h3 className="text-xl font-bold mb-2">arch support.</h3>
-                <p className="text-sm text-muted-foreground">Proper arch support promotes better spine alignment.</p>
-              </Card>
-              
-              <Card className="p-6 bg-gradient-to-br from-orange-600/10 to-orange-700/20 border-orange-600/30">
-                <div className="aspect-square rounded-lg bg-orange-600/20 mb-4 flex items-center justify-center">
-                  <div className="text-4xl">💆</div>
-                </div>
-                <h3 className="text-xl font-bold mb-2">massage.</h3>
-                <p className="text-sm text-muted-foreground">Massage points provide therapeutic relief with every step.</p>
-              </Card>
-              
-              <Card className="p-6 bg-gradient-to-br from-orange-500/10 to-orange-600/20 border-orange-500/30">
-                <div className="aspect-square rounded-lg bg-orange-500/20 mb-4 flex items-center justify-center">
-                  <div className="text-4xl">👟</div>
-                </div>
-                <h3 className="text-xl font-bold mb-2">fits any shoe.</h3>
-                <p className="text-sm text-muted-foreground">Universal design fits all shoe types perfectly.</p>
-              </Card>
-              
-              <Card className="p-6 bg-gradient-to-br from-orange-600/10 to-orange-700/20 border-orange-600/30">
-                <div className="aspect-square rounded-lg bg-orange-600/20 mb-4 flex items-center justify-center">
-                  <div className="text-4xl">✂️</div>
-                </div>
-                <h3 className="text-xl font-bold mb-2">trimmable.</h3>
-                <p className="text-sm text-muted-foreground">Simply cut along the dotted line with scissors.</p>
-              </Card>
-            </div>
-          </div>
-        )}
-        
         {/* Reviews Section */}
         <ProductReviews />
       </div>
-      
-      {/* Sticky Size Selection Banner */}
-      {showStickyBanner && !selectedSize && (
-        <div className="fixed bottom-0 left-0 right-0 bg-primary text-primary-foreground p-4 shadow-lg z-50 animate-in slide-in-from-bottom">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="text-center sm:text-left">
-              <p className="font-bold text-lg">Select your size to continue</p>
-              <p className="text-sm opacity-90">Choose a size above to add to cart</p>
-            </div>
-            <Button 
-              variant="secondary" 
-              size="lg"
-              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            >
-              Select Size
-            </Button>
-          </div>
-        </div>
-      )}
     </>
   );
 }
