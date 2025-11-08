@@ -29,6 +29,7 @@ import kitMainImage from "@/assets/kit-main.png";
 import kitRollerImage from "@/assets/kit-roller.png";
 import kitFootMassagerImage from "@/assets/kit-foot-massager.png";
 import kitInsolesImage from "@/assets/kit-insoles.png";
+import toeKitMainImage from "@/assets/toe-kit-main.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -100,8 +101,17 @@ export default function Product() {
           setProduct(productData as ShopifyProduct);
           setSelectedVariant(data.data.productByHandle.variants.edges[0]?.node);
           // Use appropriate main image based on product handle
-          const mainImage = handle === "plantar-fasciitis-kit" ? kitMainImage : insoleMainImage;
-          const altText = handle === "plantar-fasciitis-kit" ? "Stepwelly Complete Relief Kit - Massage Insole & Roller" : "Stepwelly Massage Insole";
+          let mainImage = insoleMainImage;
+          let altText = "Stepwelly Massage Insole";
+          
+          if (handle === "plantar-fasciitis-kit") {
+            mainImage = kitMainImage;
+            altText = "Stepwelly Complete Relief Kit - Massage Insole & Roller";
+          } else if (handle === "toe-kit") {
+            mainImage = toeKitMainImage;
+            altText = "Stepwelly Toe Relief Kit";
+          }
+          
           setSelectedImage({
             url: mainImage,
             altText
