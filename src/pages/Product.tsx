@@ -214,9 +214,9 @@ export default function Product() {
           Back to Products
         </Button>
         
-        <div className="grid md:grid-cols-2 gap-12 mb-16">
+        <div className="grid md:grid-cols-3 gap-12 mb-16">
           {/* Image Gallery */}
-          <div className="space-y-4">
+          <div className="space-y-4 md:col-span-1">
             <div className="rounded-lg overflow-hidden bg-muted aspect-square">
               {selectedImage && (
                 <img
@@ -248,7 +248,7 @@ export default function Product() {
           </div>
           
           {/* Product Info */}
-          <div className="space-y-6">
+          <div className="space-y-6 md:col-span-2">
             <div>
               <h1 className="text-4xl font-bold mb-2">{node.title}</h1>
               <div className="text-3xl font-bold text-primary">
