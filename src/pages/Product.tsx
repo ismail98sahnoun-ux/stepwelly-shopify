@@ -33,6 +33,7 @@ import toeKitMainImage from "@/assets/toe-kit-main.png";
 import toeKitCushion from "@/assets/toe-kit-cushion.png";
 import toeKitInsole from "@/assets/toe-kit-insole.png";
 import toeKitSeparator from "@/assets/toe-kit-separator.png";
+import heelKitMainImage from "@/assets/heel-kit-main.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -113,6 +114,9 @@ export default function Product() {
           } else if (handle === "toe-kit") {
             mainImage = toeKitMainImage;
             altText = "Stepwelly Toe Relief Kit";
+          } else if (handle === "heel-kit") {
+            mainImage = heelKitMainImage;
+            altText = "Stepwelly Heel Relief Kit";
           }
           
           setSelectedImage({
