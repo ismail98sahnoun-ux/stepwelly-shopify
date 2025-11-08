@@ -4,10 +4,12 @@ import { storefrontApiRequest, ShopifyProduct } from "@/lib/shopify";
 import { Button } from "@/components/ui/button";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
-import { Loader2, ArrowLeft } from "lucide-react";
+import { Loader2, ArrowLeft, Check, Package, Truck, Shield } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { ProductReviews } from "@/components/ProductReviews";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card } from "@/components/ui/card";
 
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
@@ -132,7 +134,8 @@ export default function Product() {
   }
 
   const { node } = product;
-  const image = node.images.edges[0]?.node;
+  const images = node.images.edges.map(edge => edge.node);
+  const [selectedImage, setSelectedImage] = useState(images[0]);
 
   return (
     <>
@@ -148,45 +151,179 @@ export default function Product() {
           Back to Products
         </Button>
         
-        <div className="grid md:grid-cols-2 gap-12">
-          <div className="rounded-lg overflow-hidden bg-muted">
-            {image && (
-              <img
-                src={image.url}
-                alt={image.altText || node.title}
-                className="w-full h-full object-cover"
-              />
+        <div className="grid md:grid-cols-2 gap-12 mb-16">
+          {/* Image Gallery */}
+          <div className="space-y-4">
+            <div className="rounded-lg overflow-hidden bg-muted aspect-square">
+              {selectedImage && (
+                <img
+                  src={selectedImage.url}
+                  alt={selectedImage.altText || node.title}
+                  className="w-full h-full object-cover"
+                />
+              )}
+            </div>
+            {images.length > 1 && (
+              <div className="grid grid-cols-4 gap-4">
+                {images.map((img, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setSelectedImage(img)}
+                    className={`rounded-lg overflow-hidden bg-muted aspect-square border-2 transition-all ${
+                      selectedImage?.url === img.url ? 'border-primary' : 'border-transparent'
+                    }`}
+                  >
+                    <img
+                      src={img.url}
+                      alt={img.altText || `${node.title} ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
             )}
           </div>
           
+          {/* Product Info */}
           <div className="space-y-6">
-            <h1 className="text-4xl font-bold">{node.title}</h1>
-            
-            <div className="text-3xl font-bold text-primary">
-              {node.priceRange.minVariantPrice.currencyCode}{" "}
-              {parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+            <div>
+              <h1 className="text-4xl font-bold mb-2">{node.title}</h1>
+              <div className="text-3xl font-bold text-primary">
+                {node.priceRange.minVariantPrice.currencyCode}{" "}
+                {parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+              </div>
             </div>
             
             {node.description && (
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed text-lg">
                 {node.description}
               </p>
             )}
+
+            {/* Key Features */}
+            <div className="space-y-3 py-4 border-y">
+              <div className="flex items-center gap-3">
+                <Check className="w-5 h-5 text-green-600" />
+                <span>Premium Quality Materials</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Check className="w-5 h-5 text-green-600" />
+                <span>Ergonomic Design</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Check className="w-5 h-5 text-green-600" />
+                <span>Easy to Use & Clean</span>
+              </div>
+            </div>
+
+            {/* Trust Badges */}
+            <div className="grid grid-cols-3 gap-4 py-4">
+              <div className="text-center">
+                <Package className="w-8 h-8 mx-auto mb-2 text-primary" />
+                <p className="text-sm font-medium">Free Shipping</p>
+              </div>
+              <div className="text-center">
+                <Truck className="w-8 h-8 mx-auto mb-2 text-primary" />
+                <p className="text-sm font-medium">Fast Delivery</p>
+              </div>
+              <div className="text-center">
+                <Shield className="w-8 h-8 mx-auto mb-2 text-primary" />
+                <p className="text-sm font-medium">30-Day Guarantee</p>
+              </div>
+            </div>
             
             <Button 
               onClick={handleAddToCart}
               size="lg"
-              className="w-full md:w-auto px-12"
+              className="w-full px-12"
             >
               Add to Cart
             </Button>
           </div>
         </div>
-        
-        {/* Product Details Section */}
-        <div className="max-w-7xl mx-auto px-6 py-12">
-          <ProductReviews />
+
+        {/* Product Details Tabs */}
+        <div className="mb-16">
+          <Tabs defaultValue="details" className="w-full">
+            <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto mb-8">
+              <TabsTrigger value="details">Details</TabsTrigger>
+              <TabsTrigger value="specifications">Specifications</TabsTrigger>
+              <TabsTrigger value="shipping">Shipping & Returns</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="details" className="space-y-4">
+              <Card className="p-6">
+                <h3 className="text-2xl font-bold mb-4">Product Details</h3>
+                <div className="space-y-3 text-muted-foreground">
+                  <p>
+                    Experience ultimate comfort and wellness with our premium product. 
+                    Carefully crafted with attention to every detail, this product combines 
+                    innovative design with superior functionality.
+                  </p>
+                  <p>
+                    Perfect for daily use, it provides exceptional support and relief. 
+                    Made with high-quality materials that ensure durability and long-lasting performance.
+                  </p>
+                </div>
+              </Card>
+            </TabsContent>
+            
+            <TabsContent value="specifications" className="space-y-4">
+              <Card className="p-6">
+                <h3 className="text-2xl font-bold mb-6">Technical Specifications</h3>
+                <div className="grid gap-4">
+                  <div className="flex border-b pb-3">
+                    <span className="font-semibold w-48">Material:</span>
+                    <span className="text-muted-foreground">Premium Grade Silicone</span>
+                  </div>
+                  <div className="flex border-b pb-3">
+                    <span className="font-semibold w-48">Dimensions:</span>
+                    <span className="text-muted-foreground">10" x 6" x 2"</span>
+                  </div>
+                  <div className="flex border-b pb-3">
+                    <span className="font-semibold w-48">Weight:</span>
+                    <span className="text-muted-foreground">1.2 lbs</span>
+                  </div>
+                  <div className="flex border-b pb-3">
+                    <span className="font-semibold w-48">Color Options:</span>
+                    <span className="text-muted-foreground">Black, Blue, Gray</span>
+                  </div>
+                  <div className="flex border-b pb-3">
+                    <span className="font-semibold w-48">Care Instructions:</span>
+                    <span className="text-muted-foreground">Wipe clean with damp cloth</span>
+                  </div>
+                  <div className="flex pb-3">
+                    <span className="font-semibold w-48">Warranty:</span>
+                    <span className="text-muted-foreground">1 Year Limited Warranty</span>
+                  </div>
+                </div>
+              </Card>
+            </TabsContent>
+            
+            <TabsContent value="shipping" className="space-y-4">
+              <Card className="p-6">
+                <h3 className="text-2xl font-bold mb-4">Shipping Information</h3>
+                <div className="space-y-3 text-muted-foreground mb-6">
+                  <p>• Free standard shipping on all orders</p>
+                  <p>• Expedited shipping available at checkout</p>
+                  <p>• Orders typically ship within 1-2 business days</p>
+                  <p>• Delivery time: 3-7 business days</p>
+                </div>
+                
+                <h3 className="text-2xl font-bold mb-4 mt-8">Returns & Exchanges</h3>
+                <div className="space-y-3 text-muted-foreground">
+                  <p>• 30-day money-back guarantee</p>
+                  <p>• Free returns on all orders</p>
+                  <p>• Items must be unused and in original packaging</p>
+                  <p>• Refunds processed within 5-7 business days</p>
+                </div>
+              </Card>
+            </TabsContent>
+          </Tabs>
         </div>
+        
+        {/* Reviews Section */}
+        <ProductReviews />
       </div>
     </>
   );
