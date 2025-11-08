@@ -21,7 +21,7 @@ export const SaleCTA = () => {
           <div className="relative h-64 md:h-96 rounded-xl flex items-center justify-center bg-black/20">
             {/* Image de fond affichée entièrement */}
             <img
-              src="https://ae-pic-a1.aliexpress-media.com/kf/Sd62237f5a19c407a8fa38324af8bc047m.jpg_220x220q75.jpg_.avif"
+              src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.ebay.co.uk%2Fitm%2F126829717390&psig=AOvVaw3YYjyQhelDczbV6IJiAUU6&ust=1762664803072000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCOiZ6KDk4ZADFQAAAAAdAAAAABAE"
               alt="Product"
               className="w-full h-full object-contain"
             />
