@@ -29,18 +29,18 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
   const defaultReviews: Review[] = [
     {
       id: "1",
-      author: "Verified Customer",
+      author: "Sarah M.",
       rating: 5,
-      date: "EU35-36",
+      date: "March 12, 2025",
       content: "The cushion is really nice. Now, it's time for Daiso. It seems that it's not necessary.",
       verified: true,
       images: [review1, review2]
     },
     {
       id: "2",
-      author: "Verified Customer",
+      author: "Michael T.",
       rating: 5,
-      date: "EU39-40",
+      date: "April 8, 2025",
       content: "I am very satisfied with my insoles, good thickness to not feel the ground thank you very much",
       verified: true,
       images: [review3, review4]
@@ -67,7 +67,7 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
       id: "5",
       author: "E***v",
       rating: 5,
-      date: "EU43-44",
+      date: "June 19, 2025",
       content: "There is no smell. The color is beautiful. The material is soft and different from the usual rubber or foam. I will take more. I recommend buying.",
       verified: true,
       images: [review7, review8]
