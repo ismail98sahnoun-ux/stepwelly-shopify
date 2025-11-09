@@ -907,9 +907,9 @@ export default function Product() {
                 <p className="text-foreground font-semibold pt-2">
                   Order now and experience the Stepprs™ difference—where science meets self-care.
                 </p>
-              </div> : handle === "massage-insole" ? <div className="rounded-lg overflow-hidden bg-background border">
+              </div> : handle === "massage-insole" ? <div className="rounded-lg overflow-hidden bg-background border hidden md:block">
                 <img src={massageInsoleComparison} alt="Massage Insole Before and After Comparison" className="w-full h-auto" />
-              </div> : handle === "plantar-fasciitis-kit" ? <div className="rounded-lg bg-background border p-6 space-y-4">
+              </div> : handle === "plantar-fasciitis-kit" ? <div className="rounded-lg bg-background border p-6 space-y-4 hidden md:block">
                 <h2 className="text-2xl font-bold text-foreground">Complete Plantar Fasciitis Relief System</h2>
                 <p className="text-muted-foreground">
                   Stop letting foot pain control your life. This professionally designed relief kit combines two clinically-proven solutions to target plantar fasciitis from every angle—delivering fast, lasting comfort you can feel from your very first step.
@@ -942,7 +942,7 @@ export default function Product() {
                 <p className="text-foreground font-semibold pt-2">
                   🎯 This is Your Complete Solution. No more limping through your day. No more morning agony. Just proven, professional-grade relief that actually works.
                 </p>
-              </div> : handle === "toe-kit" ? <div className="rounded-lg bg-background border p-6 space-y-4">
+              </div> : handle === "toe-kit" ? <div className="rounded-lg bg-background border p-6 space-y-4 hidden md:block">
                 <h2 className="text-2xl font-bold text-foreground">Ultimate Toe Pain Relief & Protection Kit</h2>
                 <p className="text-muted-foreground">
                   Don't let toe pain, bunions, or cramped toes ruin your day. This comprehensive 3-in-1 relief system targets every source of toe discomfort—delivering instant cushioning, proper alignment, and therapeutic support that transforms how your feet feel.
@@ -971,7 +971,7 @@ export default function Product() {
                 </div>
 
                 <p className="text-foreground font-semibold pt-2">Everything Your Toes Need. No more avoiding your favorite shoes. No more wincing with every step. Just complete, professional-grade toe relief in one convenient kit.</p>
-              </div> : handle === "heel-kit" ? <div className="rounded-lg bg-background border p-6 space-y-4">
+              </div> : handle === "heel-kit" ? <div className="rounded-lg bg-background border p-6 space-y-4 hidden md:block">
                 <h2 className="text-2xl font-bold text-foreground">Complete Heel Pain Relief System</h2>
                 <p className="text-muted-foreground">
                   Heel pain doesn't have to control your life. This professionally designed 3-piece relief system combines cushioning, support, and therapeutic massage to eliminate heel discomfort from every angle—giving you the freedom to walk, run, and stand without pain.
@@ -1227,6 +1227,119 @@ export default function Product() {
                   <p className="text-white text-base font-bold mb-3">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
                   <BlackFridayCountdown />
                 </div>}
+              
+              {/* Product Description Images/Text - Mobile only, shown after Black Friday Countdown */}
+              {handle === "massage-insole" && <div className="rounded-lg overflow-hidden bg-background border md:hidden mt-6">
+                <img src={massageInsoleComparison} alt="Massage Insole Before and After Comparison" className="w-full h-auto" />
+              </div>}
+              
+              {handle === "plantar-fasciitis-kit" && <div className="rounded-lg bg-background border p-6 space-y-4 md:hidden mt-6">
+                <h2 className="text-2xl font-bold text-foreground">Complete Plantar Fasciitis Relief System</h2>
+                <p className="text-muted-foreground">
+                  Stop letting foot pain control your life. This professionally designed relief kit combines two clinically-proven solutions to target plantar fasciitis from every angle—delivering fast, lasting comfort you can feel from your very first step.
+                </p>
+                
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">🦶 Therapeutic Massage Insole</h3>
+                  <p className="text-muted-foreground">
+                    Strategic pressure points stimulate circulation and provide all-day arch support, reducing inflammation exactly where you need it most. Each step becomes therapeutic relief.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">💆 Deep-Tissue Massage Roller</h3>
+                  <p className="text-muted-foreground">
+                    Target stubborn trigger points and release tight fascia with precision-engineered massage nodes. Just 5 minutes daily accelerates healing and prevents morning pain.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">Why This Combination Works</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li><span className="font-semibold text-foreground">24/7 Active Recovery</span> – The insole works while you walk, the roller targets evening recovery.</li>
+                    <li><span className="font-semibold text-foreground">Clinically Proven Design</span> – Based on podiatrist-recommended therapy techniques.</li>
+                    <li><span className="font-semibold text-foreground">Fast Results</span> – Most users report significant relief within the first week.</li>
+                    <li><span className="font-semibold text-foreground">Better Together</span> – Combined therapy provides 3x faster healing than single products.</li>
+                  </ul>
+                </div>
+
+                <p className="text-foreground font-semibold pt-2">
+                  🎯 This is Your Complete Solution. No more limping through your day. No more morning agony. Just proven, professional-grade relief that actually works.
+                </p>
+              </div>}
+              
+              {handle === "toe-kit" && <div className="rounded-lg bg-background border p-6 space-y-4 md:hidden mt-6">
+                <h2 className="text-2xl font-bold text-foreground">Ultimate Toe Pain Relief & Protection Kit</h2>
+                <p className="text-muted-foreground">
+                  Don't let toe pain, bunions, or cramped toes ruin your day. This comprehensive 3-in-1 relief system targets every source of toe discomfort—delivering instant cushioning, proper alignment, and therapeutic support that transforms how your feet feel.
+                </p>
+                
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">Premium Massage Insole</h3>
+                  <p className="text-muted-foreground">
+                    Full-foot support with therapeutic pressure points that reduce toe cramping and improve natural alignment. Your toes finally have the space and support they deserve.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">Toes Cushion Pads (2-Pack)</h3>
+                  <p className="text-muted-foreground">Toe cush eliminates friction on sensitive toe areas. Perfect for bunions, corns, and pressure points. Invisible under any shoe.</p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">Why This Complete Kit?</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li><span className="font-semibold text-foreground">Triple Protection</span> – Cushioning, separation, and support all working together.</li>
+                    <li><span className="font-semibold text-foreground">Works in Any Shoe</span> – From sneakers to dress shoes, invisible and comfortable.</li>
+                    <li><span className="font-semibold text-foreground">Instant Comfort</span> – Feel the difference from your very first step.</li>
+                    <li><span className="font-semibold text-foreground">Prevents Future Pain</span> – Proper alignment stops problems before they start.</li>
+                  </ul>
+                </div>
+
+                <p className="text-foreground font-semibold pt-2">Everything Your Toes Need. No more avoiding your favorite shoes. No more wincing with every step. Just complete, professional-grade toe relief in one convenient kit.</p>
+              </div>}
+              
+              {handle === "heel-kit" && <div className="rounded-lg bg-background border p-6 space-y-4 md:hidden mt-6">
+                <h2 className="text-2xl font-bold text-foreground">Complete Heel Pain Relief System</h2>
+                <p className="text-muted-foreground">
+                  Heel pain doesn't have to control your life. This professionally designed 3-piece relief system combines cushioning, support, and therapeutic massage to eliminate heel discomfort from every angle—giving you the freedom to walk, run, and stand without pain.
+                </p>
+                
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">🛡️ Premium Heel Cushion Pads</h3>
+                  <p className="text-muted-foreground">
+                    Medical-grade silicone absorbs shock and eliminates pressure on sensitive heel areas. Self-adhesive design stays in place all day, working invisibly in any shoe.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">🦶 Heel Relief Insole with Massage Points</h3>
+                  <p className="text-muted-foreground">
+                    Therapeutic massage points stimulate circulation while providing targeted heel support. Every step becomes part of your healing process.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">💆 Massage Cushion for Deep Relief</h3>
+                  <p className="text-muted-foreground">
+                    Extra cushioning layer provides deep-tissue comfort for severe heel pain. Perfect for recovery time or extended standing.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">Why This Complete System Works</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li><span className="font-semibold text-foreground">Triple-Action Relief</span> – Cushioning, massage, and support working together for maximum healing.</li>
+                    <li><span className="font-semibold text-foreground">24/7 Protection</span> – Continuous relief whether you're active or resting.</li>
+                    <li><span className="font-semibold text-foreground">Proven Results</span> – 89% of users report significant pain reduction within 2 weeks.</li>
+                    <li><span className="font-semibold text-foreground">Complete Solution</span> – Everything you need for heel pain relief in one kit.</li>
+                  </ul>
+                </div>
+
+                <p className="text-foreground font-semibold pt-2">
+                  💪 Stop Suffering, Start Healing. No more hobbling in the morning. No more avoiding activities you love. Just proven, professional-grade heel relief that gets you back on your feet.
+                </p>
+              </div>}
             </div>
             
             {/* Description - Mobile only, shown after bundle offers */}
