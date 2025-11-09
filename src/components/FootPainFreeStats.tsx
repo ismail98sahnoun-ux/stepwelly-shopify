@@ -81,7 +81,10 @@ export const FootPainFreeStats = () => {
             <Button 
               size="lg" 
               className="w-full sm:w-auto px-12 py-6 text-lg font-bold mt-4"
-              onClick={() => navigate("/product/massage-insole")}
+              onClick={() => {
+                navigate("/product/massage-insole");
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
             >
               CLAIM OFFER
             </Button>
