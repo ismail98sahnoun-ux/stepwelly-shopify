@@ -306,13 +306,13 @@ export default function Product() {
           };
           setProduct(productData as ShopifyProduct);
           setSelectedVariant(data.data.productByHandle.variants.edges[0]?.node);
-           // Use appropriate main image based on product handle
-           let mainImage = insoleMainImage;
-           let altText = "Stepwelly Massage Insole";
-           if (handle === "massage-insole") {
-             mainImage = massageInsoleMainOrange;
-             altText = "Stepwelly Orange Massage Insole - Premium Quality";
-           } else if (handle === "plantar-fasciitis-kit") {
+          // Use appropriate main image based on product handle
+          let mainImage = insoleMainImage;
+          let altText = "Stepwelly Massage Insole";
+          if (handle === "massage-insole") {
+            mainImage = massageInsoleMainOrange;
+            altText = "Stepwelly Orange Massage Insole - Premium Quality";
+          } else if (handle === "plantar-fasciitis-kit") {
             mainImage = kitMainImage;
             altText = "Stepwelly Complete Relief Kit - Massage Insole & Roller";
           } else if (handle === "toe-kit") {
@@ -872,11 +872,7 @@ export default function Product() {
                   Order now and experience the Stepprs™ difference—where science meets self-care.
                 </p>
               </div> : handle === "massage-insole" ? <div className="rounded-lg overflow-hidden bg-background border">
-                <img 
-                  src={massageInsoleComparison} 
-                  alt="Massage Insole Before and After Comparison" 
-                  className="w-full h-auto"
-                />
+                <img src={massageInsoleComparison} alt="Massage Insole Before and After Comparison" className="w-full h-auto" />
               </div> : handle === "plantar-fasciitis-kit" ? <div className="rounded-lg bg-background border p-6 space-y-4">
                 <h2 className="text-2xl font-bold text-foreground">Complete Plantar Fasciitis Relief System</h2>
                 <p className="text-muted-foreground">
@@ -917,17 +913,15 @@ export default function Product() {
                 </p>
                 
                 <div className="space-y-3">
-                  <h3 className="text-xl font-semibold text-foreground">🦶 Premium Massage Insole</h3>
+                  <h3 className="text-xl font-semibold text-foreground">Premium Massage Insole</h3>
                   <p className="text-muted-foreground">
                     Full-foot support with therapeutic pressure points that reduce toe cramping and improve natural alignment. Your toes finally have the space and support they deserve.
                   </p>
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="text-xl font-semibold text-foreground">🛡️ Soft Gel Cushion Pads (2-Pack)</h3>
-                  <p className="text-muted-foreground">
-                    Medical-grade gel absorbs impact and eliminates friction on sensitive toe areas. Perfect for bunions, corns, and pressure points. Invisible under any shoe.
-                  </p>
+                  <h3 className="text-xl font-semibold text-foreground">Toes Cushion Pads (2-Pack)</h3>
+                  <p className="text-muted-foreground">Toe cush eliminates friction on sensitive toe areas. Perfect for bunions, corns, and pressure points. Invisible under any shoe.</p>
                 </div>
 
                 <div className="space-y-3">
@@ -940,9 +934,7 @@ export default function Product() {
                   </ul>
                 </div>
 
-                <p className="text-foreground font-semibold pt-2">
-                  ✨ Everything Your Toes Need. No more avoiding your favorite shoes. No more wincing with every step. Just complete, professional-grade toe relief in one convenient kit.
-                </p>
+                <p className="text-foreground font-semibold pt-2">Everything Your Toes Need. No more avoiding your favorite shoes. No more wincing with every step. Just complete, professional-grade toe relief in one convenient kit.</p>
               </div> : handle === "heel-kit" ? <div className="rounded-lg bg-background border p-6 space-y-4">
                 <h2 className="text-2xl font-bold text-foreground">Complete Heel Pain Relief System</h2>
                 <p className="text-muted-foreground">
