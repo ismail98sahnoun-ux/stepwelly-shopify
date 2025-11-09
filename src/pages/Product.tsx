@@ -868,8 +868,8 @@ export default function Product() {
                 <img src={archSupportComparison} alt="Arch Support Before and After Comparison" className="w-full h-auto object-contain" />
                 
                 {/* Black Friday Countdown */}
-                <div className="bg-gradient-to-r from-red-600 to-orange-600 p-3 text-center">
-                  <p className="text-white text-xs font-semibold mb-1">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
+                <div className="bg-gradient-to-r from-red-600 to-orange-600 p-4 text-center">
+                  <p className="text-white text-sm font-bold mb-2">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
                   <BlackFridayCountdown />
                 </div>
               </div>
