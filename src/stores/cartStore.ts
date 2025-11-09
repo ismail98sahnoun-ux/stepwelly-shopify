@@ -101,9 +101,9 @@ export async function createStorefrontCheckout(items: CartItem[]): Promise<strin
       throw new Error('No checkout URL returned from Shopify');
     }
 
-    // Ensure we use the myshopify.com domain for checkout
+    // Use custom Shopify domain for checkout
     const url = new URL(cart.checkoutUrl);
-    url.hostname = 'stepprs-clone-shop-ivs4w.myshopify.com';
+    url.hostname = 'shop.stepwelly.com';
     url.searchParams.set('channel', 'online_store');
     const checkoutUrl = url.toString();
     return checkoutUrl;
