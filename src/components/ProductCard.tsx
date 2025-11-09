@@ -51,7 +51,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
     >
       <div className="relative bg-primary aspect-square overflow-hidden">
         <img
-          src={node.handle === 'massage-insole' ? massageInsole : (image?.url || productKit)}
+          src={image?.url || productKit}
           alt={node.title}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
