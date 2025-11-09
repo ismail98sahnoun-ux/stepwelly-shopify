@@ -35,11 +35,11 @@ export const BlackFridayCountdown = () => {
   }, []);
 
   return (
-    <div className="flex items-center justify-center gap-3">
+    <div className="flex items-center justify-center gap-4">
       <TimeUnit value={timeLeft.hours} label="Hours" />
-      <span className="text-white font-bold text-2xl">:</span>
+      <span className="text-white font-bold text-3xl">:</span>
       <TimeUnit value={timeLeft.minutes} label="Min" />
-      <span className="text-white font-bold text-2xl">:</span>
+      <span className="text-white font-bold text-3xl">:</span>
       <TimeUnit value={timeLeft.seconds} label="Sec" />
     </div>
   );
@@ -47,12 +47,12 @@ export const BlackFridayCountdown = () => {
 
 const TimeUnit = ({ value, label }: { value: number; label: string }) => (
   <div className="flex flex-col items-center">
-    <div className="bg-white/20 backdrop-blur-sm rounded px-3 py-2 min-w-[50px]">
-      <span className="text-white font-bold text-2xl">
+    <div className="bg-white/20 backdrop-blur-sm rounded-lg px-4 py-3 min-w-[65px]">
+      <span className="text-white font-bold text-3xl">
         {value.toString().padStart(2, '0')}
       </span>
     </div>
-    <span className="text-white/90 text-xs mt-1 font-semibold">{label}</span>
+    <span className="text-white/90 text-sm mt-1.5 font-semibold uppercase">{label}</span>
   </div>
 );
 
