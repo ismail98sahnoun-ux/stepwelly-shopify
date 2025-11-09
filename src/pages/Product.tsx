@@ -158,7 +158,7 @@ export default function Product() {
     id: "1",
     author: "Sarah M.",
     rating: 5,
-    date: "Color: YS001-350-SK, Size: S-M",
+    date: "February 18, 2025",
     content: "It arrived on time and is very helpful for the feet, it helps a lot in its function, thank you.",
     verified: true,
     images: [reviewCompression1]
@@ -166,7 +166,7 @@ export default function Product() {
     id: "2",
     author: "Michael R.",
     rating: 5,
-    date: "Size: L/XL, Color: Beige-1Pair",
+    date: "March 24, 2025",
     content: "Second purchase because they are excellent and fulfill their function very well.",
     verified: true,
     images: [reviewCompression2, reviewCompression3]
@@ -174,7 +174,7 @@ export default function Product() {
     id: "3",
     author: "Jennifer L.",
     rating: 5,
-    date: "Size: 40",
+    date: "April 15, 2025",
     content: "As described; tight, support, light. Fast delivery. Fits perfectly to my size 40, fits well to the foot, worn all day, comfortable foot. Thanks, I recommend this product. 👌",
     verified: true,
     images: [reviewCompression4, reviewCompression5]
@@ -182,14 +182,14 @@ export default function Product() {
     id: "4",
     author: "David K.",
     rating: 5,
-    date: "Verified Purchase",
+    date: "May 3, 2025",
     content: "Item as described, arrived on time.",
     verified: true
   }, {
     id: "5",
     author: "Emma T.",
     rating: 5,
-    date: "Verified Purchase",
+    date: "June 7, 2025",
     content: "Excellent product",
     verified: true
   }];
