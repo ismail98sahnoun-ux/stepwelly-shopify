@@ -13,6 +13,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { WalkPainFree } from "@/components/WalkPainFree";
 import { StepwellyDifference } from "@/components/StepwellyDifference";
 import { ComparisonTable } from "@/components/ComparisonTable";
@@ -132,6 +134,7 @@ export default function Product() {
     handle
   } = useParams();
   const navigate = useNavigate();
+  const isMobile = useIsMobile();
   const [product, setProduct] = useState<ShopifyProduct | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedVariant, setSelectedVariant] = useState<any>(null);
@@ -728,18 +731,51 @@ export default function Product() {
         <div className="grid md:grid-cols-2 gap-12 mb-16">
           {/* Image Gallery */}
           <div className="space-y-4 self-start">
-            <div className="rounded-lg overflow-hidden bg-muted" style={{
-            aspectRatio: '1/1'
-          }}>
-              {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-cover" />}
-            </div>
-            {images.length > 1 && <div className="grid grid-cols-3 gap-4">
-                {images.slice(1, handle === "heel-cushion-pads" ? 3 : 4).map((img, idx) => <div key={idx} onClick={() => setSelectedImage(img)} className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" style={{
-              aspectRatio: '1/1'
-            }}>
-                    <img src={img.url} alt={img.altText || `Product image ${idx + 2}`} className="w-full h-full object-contain" />
-                  </div>)}
-              </div>}
+            {/* Desktop: Main image + thumbnails */}
+            {!isMobile && (
+              <>
+                <div className="rounded-lg overflow-hidden bg-muted" style={{
+                  aspectRatio: '1/1'
+                }}>
+                  {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-cover" />}
+                </div>
+                {images.length > 1 && (
+                  <div className="grid grid-cols-3 gap-4">
+                    {images.slice(1, handle === "heel-cushion-pads" ? 3 : 4).map((img, idx) => (
+                      <div 
+                        key={idx} 
+                        onClick={() => setSelectedImage(img)} 
+                        className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" 
+                        style={{ aspectRatio: '1/1' }}
+                      >
+                        <img src={img.url} alt={img.altText || `Product image ${idx + 2}`} className="w-full h-full object-contain" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* Mobile: Swipeable carousel */}
+            {isMobile && (
+              <Carousel className="w-full">
+                <CarouselContent>
+                  {images.map((img, idx) => (
+                    <CarouselItem key={idx}>
+                      <div className="rounded-lg overflow-hidden bg-muted" style={{ aspectRatio: '4/3' }}>
+                        <img 
+                          src={img.url} 
+                          alt={img.altText || `Product image ${idx + 1}`} 
+                          className="w-full h-full object-cover" 
+                        />
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious className="left-2" />
+                <CarouselNext className="right-2" />
+              </Carousel>
+            )}
             
             {/* Height Insoles Description */}
             {handle === "height-insoles" ? <>
