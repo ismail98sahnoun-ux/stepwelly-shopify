@@ -50,7 +50,6 @@ import heelCushionMainImage from "@/assets/heel-cushion-main.png";
 import heelCushionHero from "@/assets/heel-cushion-hero.png";
 import heelCushionUsage from "@/assets/heel-cushion-usage.png";
 import heelCushionDetail from "@/assets/heel-cushion-detail.png";
-import heelArchSupportComparison from "@/assets/heel-arch-support-comparison.png";
 import compressionSocksMainNew from "@/assets/compression-socks-main-new.png";
 import compressionSocksThumb1 from "@/assets/compression-socks-thumb-1.png";
 import compressionSocksThumb2 from "@/assets/compression-socks-thumb-2.png";
@@ -863,18 +862,33 @@ export default function Product() {
                 <p className="text-foreground font-semibold pt-2">
                   Order now and experience the Stepprs™ difference—where science meets self-care.
                 </p>
-              </div> : handle === "heel-cushion-pads" ? <div className="rounded-lg overflow-hidden bg-background border">
-                <img src={heelArchSupportComparison} alt="Heel Arch Support - Before and After Comparison" className="w-full h-auto object-contain" />
               </div> : <>
-                <div className="rounded-lg overflow-hidden bg-background border">
-                  <img src={archSupportComparison} alt="Arch Support Before and After Comparison" className="w-full h-auto object-contain" />
-                </div>
+              <div className="rounded-lg bg-background border p-6 space-y-4">
+                <h2 className="text-2xl font-bold text-foreground">Say Goodbye to Heel Pain — For Good!</h2>
+                <p className="text-muted-foreground">
+                  Tired of struggling with heel discomfort? Our premium heel cushion pads are the ultimate solution. Designed from high-quality materials, these pads provide gentle protection, superior cushioning, and long-lasting comfort. They help reduce friction, absorb pressure, and make every step feel effortless.
+                </p>
                 
-                {/* Black Friday Countdown - Hide for massage-insole */}
-                {handle !== "massage-insole" && <div className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-6 text-center mt-4 shadow-lg">
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">Why You'll Love Them:</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li><span className="font-semibold text-foreground">Unmatched Comfort</span> – Enjoy exceptional support with ultra-soft, cushioned heel pads that ease pressure throughout the day.</li>
+                    <li><span className="font-semibold text-foreground">Universal Fit</span> – Perfect for any shoe type, from sneakers and leather shoes to boots and heels.</li>
+                    <li><span className="font-semibold text-foreground">Effortless Application</span> – The self-adhesive backing allows quick and easy installation—just peel, stick, and you're ready to go.</li>
+                    <li><span className="font-semibold text-foreground">Secure Non-Slip Grip</span> – Stay confident and comfortable with pads that stay firmly in place, preventing slipping or bunching.</li>
+                  </ul>
+                </div>
+
+                <p className="text-foreground font-semibold pt-2">
+                  Step Into Comfort and Confidence. Don't let heel pain slow you down. Treat your feet to the comfort they deserve—try our premium heel cushion pads today and feel the difference with every step.
+                </p>
+              </div>
+                
+                {/* Black Friday Countdown */}
+                <div className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-6 text-center mt-4 shadow-lg">
                   <p className="text-white text-base font-bold mb-3">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
                   <BlackFridayCountdown />
-                </div>}
+                </div>
               </>}
           </div>
           
