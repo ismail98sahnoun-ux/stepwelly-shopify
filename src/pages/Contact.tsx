@@ -10,6 +10,7 @@ import { toast } from "sonner";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
+import { supabase } from "@/integrations/supabase/client";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100, "Name must be less than 100 characters"),
@@ -34,8 +35,21 @@ const Contact = () => {
       const validated = contactSchema.parse(formData);
       setIsSubmitting(true);
       
-      // Simulate form submission
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const { data, error } = await supabase.functions.invoke('send-contact-email', {
+        body: {
+          name: validated.name,
+          email: validated.email,
+          message: validated.message
+        }
+      });
+
+      if (error) {
+        console.error("Error sending email:", error);
+        toast.error("Failed to send message", {
+          description: "Please try again later or email us directly.",
+        });
+        return;
+      }
       
       toast.success("Message sent!", {
         description: "We'll get back to you as soon as possible.",
@@ -52,6 +66,11 @@ const Contact = () => {
         });
         setErrors(fieldErrors);
         toast.error("Please fix the errors in the form");
+      } else {
+        console.error("Unexpected error:", error);
+        toast.error("Failed to send message", {
+          description: "Please try again later.",
+        });
       }
     } finally {
       setIsSubmitting(false);
