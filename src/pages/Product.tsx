@@ -22,6 +22,7 @@ import { FootPainFreeStats } from "@/components/FootPainFreeStats";
 import { Footer } from "@/components/Footer";
 import { SizeGuide } from "@/components/SizeGuide";
 import { SaleCTA } from "@/components/SaleCTA";
+import { BlackFridayCountdown } from "@/components/BlackFridayCountdown";
 import insoleMainImage from "@/assets/insole-main.png";
 import insoleArchCushion from "@/assets/insole-arch-cushion.png";
 import insoleAdjustable from "@/assets/insole-adjustable.png";
@@ -865,6 +866,12 @@ export default function Product() {
             ) : (
               <div className="rounded-lg overflow-hidden bg-background border">
                 <img src={archSupportComparison} alt="Arch Support Before and After Comparison" className="w-full h-auto object-contain" />
+                
+                {/* Black Friday Countdown */}
+                <div className="bg-gradient-to-r from-red-600 to-orange-600 p-3 text-center">
+                  <p className="text-white text-xs font-semibold mb-1">🔥 BLACK FRIDAY SALE ENDS IN</p>
+                  <BlackFridayCountdown />
+                </div>
               </div>
             )}
           </div>
