@@ -1175,38 +1175,6 @@ export default function Product() {
                 </p>
               </div>}
 
-            {/* Key Features */}
-            <div className="space-y-3 py-4 border-y">
-              <div className="flex items-center gap-3">
-                <Check className="w-5 h-5 text-green-600" />
-                <span>Premium Quality Materials</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Check className="w-5 h-5 text-green-600" />
-                <span>Ergonomic Design</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Check className="w-5 h-5 text-green-600" />
-                <span>Easy to Use & Clean</span>
-              </div>
-            </div>
-
-            {/* Trust Badges */}
-            <div className="grid grid-cols-3 gap-4 py-4">
-              <div className="text-center">
-                <Package className="w-8 h-8 mx-auto mb-2 text-primary" />
-                <p className="text-sm font-medium">Free Shipping</p>
-              </div>
-              <div className="text-center">
-                <Truck className="w-8 h-8 mx-auto mb-2 text-primary" />
-                <p className="text-sm font-medium">Fast Delivery</p>
-              </div>
-              <div className="text-center">
-                <Shield className="w-8 h-8 mx-auto mb-2 text-primary" />
-                <p className="text-sm font-medium">30-Day Guarantee</p>
-              </div>
-            </div>
-            
             {/* Quantity/Bundle Selector */}
             <div className="space-y-3 py-4">
               <Label className="text-base font-semibold">Offer Ends Soon</Label>
@@ -1301,6 +1269,38 @@ export default function Product() {
                   <p className="text-white text-base font-bold mb-3">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
                   <BlackFridayCountdown />
                 </div>}
+              
+              {/* Key Features - After Black Friday Countdown */}
+              <div className="space-y-3 py-4 border-y mt-6">
+                <div className="flex items-center gap-3">
+                  <Check className="w-5 h-5 text-green-600" />
+                  <span>Premium Quality Materials</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Check className="w-5 h-5 text-green-600" />
+                  <span>Ergonomic Design</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Check className="w-5 h-5 text-green-600" />
+                  <span>Easy to Use & Clean</span>
+                </div>
+              </div>
+
+              {/* Trust Badges - After Key Features */}
+              <div className="grid grid-cols-3 gap-4 py-4">
+                <div className="text-center">
+                  <Package className="w-8 h-8 mx-auto mb-2 text-primary" />
+                  <p className="text-sm font-medium">Free Shipping</p>
+                </div>
+                <div className="text-center">
+                  <Truck className="w-8 h-8 mx-auto mb-2 text-primary" />
+                  <p className="text-sm font-medium">Fast Delivery</p>
+                </div>
+                <div className="text-center">
+                  <Shield className="w-8 h-8 mx-auto mb-2 text-primary" />
+                  <p className="text-sm font-medium">30-Day Guarantee</p>
+                </div>
+              </div>
               
               {/* Product Description Images/Text - Mobile only, shown after Black Friday Countdown */}
               {handle === "massage-insole" && <div className="rounded-lg overflow-hidden bg-background border md:hidden mt-6">
