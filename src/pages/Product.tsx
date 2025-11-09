@@ -869,6 +869,39 @@ export default function Product() {
                   alt="Massage Insole Before and After Comparison" 
                   className="w-full h-auto"
                 />
+              </div> : handle === "plantar-fasciitis-kit" ? <div className="rounded-lg bg-background border p-6 space-y-4">
+                <h2 className="text-2xl font-bold text-foreground">Complete Plantar Fasciitis Relief System</h2>
+                <p className="text-muted-foreground">
+                  Stop letting foot pain control your life. This professionally designed relief kit combines two clinically-proven solutions to target plantar fasciitis from every angle—delivering fast, lasting comfort you can feel from your very first step.
+                </p>
+                
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">🦶 Therapeutic Massage Insole</h3>
+                  <p className="text-muted-foreground">
+                    Strategic pressure points stimulate circulation and provide all-day arch support, reducing inflammation exactly where you need it most. Each step becomes therapeutic relief.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">💆 Deep-Tissue Massage Roller</h3>
+                  <p className="text-muted-foreground">
+                    Target stubborn trigger points and release tight fascia with precision-engineered massage nodes. Just 5 minutes daily accelerates healing and prevents morning pain.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">Why This Combination Works</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li><span className="font-semibold text-foreground">24/7 Active Recovery</span> – The insole works while you walk, the roller targets evening recovery.</li>
+                    <li><span className="font-semibold text-foreground">Clinically Proven Design</span> – Based on podiatrist-recommended therapy techniques.</li>
+                    <li><span className="font-semibold text-foreground">Fast Results</span> – Most users report significant relief within the first week.</li>
+                    <li><span className="font-semibold text-foreground">Better Together</span> – Combined therapy provides 3x faster healing than single products.</li>
+                  </ul>
+                </div>
+
+                <p className="text-foreground font-semibold pt-2">
+                  🎯 This is Your Complete Solution. No more limping through your day. No more morning agony. Just proven, professional-grade relief that actually works.
+                </p>
               </div> : <>
               <div className="rounded-lg bg-background border p-6 space-y-4">
                 <h2 className="text-2xl font-bold text-foreground">Say Goodbye to Heel Pain — For Good!</h2>
