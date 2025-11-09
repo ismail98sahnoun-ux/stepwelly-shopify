@@ -902,6 +902,39 @@ export default function Product() {
                 <p className="text-foreground font-semibold pt-2">
                   🎯 This is Your Complete Solution. No more limping through your day. No more morning agony. Just proven, professional-grade relief that actually works.
                 </p>
+              </div> : handle === "toe-kit" ? <div className="rounded-lg bg-background border p-6 space-y-4">
+                <h2 className="text-2xl font-bold text-foreground">Ultimate Toe Pain Relief & Protection Kit</h2>
+                <p className="text-muted-foreground">
+                  Don't let toe pain, bunions, or cramped toes ruin your day. This comprehensive 3-in-1 relief system targets every source of toe discomfort—delivering instant cushioning, proper alignment, and therapeutic support that transforms how your feet feel.
+                </p>
+                
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">🦶 Premium Massage Insole</h3>
+                  <p className="text-muted-foreground">
+                    Full-foot support with therapeutic pressure points that reduce toe cramping and improve natural alignment. Your toes finally have the space and support they deserve.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">🛡️ Soft Gel Cushion Pads (2-Pack)</h3>
+                  <p className="text-muted-foreground">
+                    Medical-grade gel absorbs impact and eliminates friction on sensitive toe areas. Perfect for bunions, corns, and pressure points. Invisible under any shoe.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">Why This Complete Kit?</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li><span className="font-semibold text-foreground">Triple Protection</span> – Cushioning, separation, and support all working together.</li>
+                    <li><span className="font-semibold text-foreground">Works in Any Shoe</span> – From sneakers to dress shoes, invisible and comfortable.</li>
+                    <li><span className="font-semibold text-foreground">Instant Comfort</span> – Feel the difference from your very first step.</li>
+                    <li><span className="font-semibold text-foreground">Prevents Future Pain</span> – Proper alignment stops problems before they start.</li>
+                  </ul>
+                </div>
+
+                <p className="text-foreground font-semibold pt-2">
+                  ✨ Everything Your Toes Need. No more avoiding your favorite shoes. No more wincing with every step. Just complete, professional-grade toe relief in one convenient kit.
+                </p>
               </div> : <>
               <div className="rounded-lg bg-background border p-6 space-y-4">
                 <h2 className="text-2xl font-bold text-foreground">Say Goodbye to Heel Pain — For Good!</h2>
