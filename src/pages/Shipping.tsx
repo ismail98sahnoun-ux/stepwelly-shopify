@@ -24,36 +24,22 @@ const Shipping = () => {
 
         {/* Shipping Methods */}
         <section className="max-w-6xl mx-auto px-6 py-16">
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
+          <div className="max-w-2xl mx-auto mb-16">
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-3 mb-2">
                   <Truck className="h-6 w-6 text-primary" />
                   <CardTitle>Standard Shipping</CardTitle>
                 </div>
-                <CardDescription>Free on orders over $50</CardDescription>
+                <CardDescription>Our only shipping option</CardDescription>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground mb-4">
-                  Delivered within 5-7 business days
+                <p className="text-muted-foreground mb-2">
+                  Generally delivered within 5-10 business days
                 </p>
-                <p className="font-semibold">$5.99 for orders under $50</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <div className="flex items-center gap-3 mb-2">
-                  <Package className="h-6 w-6 text-primary" />
-                  <CardTitle>Express Shipping</CardTitle>
-                </div>
-                <CardDescription>Fast delivery when you need it</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground mb-4">
-                  Delivered within 2-3 business days
+                <p className="text-sm text-muted-foreground">
+                  Delivery times may vary based on your location
                 </p>
-                <p className="font-semibold">$12.99</p>
               </CardContent>
             </Card>
           </div>
