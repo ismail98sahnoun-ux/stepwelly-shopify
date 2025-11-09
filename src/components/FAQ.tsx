@@ -9,7 +9,7 @@ export const FAQ = () => {
   const faqs = [
     {
       question: "How long does shipping take?",
-      answer: "We offer free shipping on all orders. Standard delivery takes 5-7 business days. Express shipping is available for faster delivery."
+      answer: "We offer free shipping on all orders. Delivery takes usually 5-10 business days."
     },
     {
       question: "What is your return policy?",
