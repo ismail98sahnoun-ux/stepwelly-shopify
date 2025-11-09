@@ -23,6 +23,7 @@ interface CartStore {
   cartId: string | null;
   checkoutUrl: string | null;
   isLoading: boolean;
+  isCartOpen: boolean;
   
   addItem: (item: CartItem) => void;
   updateQuantity: (variantId: string, quantity: number) => void;
@@ -31,6 +32,7 @@ interface CartStore {
   setCartId: (cartId: string) => void;
   setCheckoutUrl: (url: string) => void;
   setLoading: (loading: boolean) => void;
+  setCartOpen: (isOpen: boolean) => void;
   createCheckout: () => Promise<void>;
 }
 
@@ -120,6 +122,7 @@ export const useCartStore = create<CartStore>()(
       cartId: null,
       checkoutUrl: null,
       isLoading: false,
+      isCartOpen: false,
 
       addItem: (item) => {
         const { items } = get();
@@ -131,10 +134,11 @@ export const useCartStore = create<CartStore>()(
               i.variantId === item.variantId
                 ? { ...i, quantity: i.quantity + item.quantity }
                 : i
-            )
+            ),
+            isCartOpen: true
           });
         } else {
-          set({ items: [...items, item] });
+          set({ items: [...items, item], isCartOpen: true });
         }
       },
 
@@ -164,6 +168,7 @@ export const useCartStore = create<CartStore>()(
       setCartId: (cartId) => set({ cartId }),
       setCheckoutUrl: (checkoutUrl) => set({ checkoutUrl }),
       setLoading: (isLoading) => set({ isLoading }),
+      setCartOpen: (isCartOpen) => set({ isCartOpen }),
 
       createCheckout: async () => {
         const { items, setLoading, setCartId, setCheckoutUrl } = get();

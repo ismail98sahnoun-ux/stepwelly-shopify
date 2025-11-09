@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -13,13 +12,14 @@ import { ShoppingCart, Minus, Plus, Trash2, ExternalLink, Loader2 } from "lucide
 import { useCartStore } from "@/stores/cartStore";
 
 export const CartDrawer = () => {
-  const [isOpen, setIsOpen] = useState(false);
   const { 
     items, 
-    isLoading, 
+    isLoading,
+    isCartOpen,
     updateQuantity, 
     removeItem, 
-    createCheckout 
+    createCheckout,
+    setCartOpen
   } = useCartStore();
   
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
@@ -34,7 +34,7 @@ export const CartDrawer = () => {
         if (!win) {
           window.location.href = checkoutUrl; // mobile fallback when pop-up blocked
         }
-        setIsOpen(false);
+        setCartOpen(false);
       }
     } catch (error) {
       console.error('Checkout failed:', error);
@@ -42,7 +42,7 @@ export const CartDrawer = () => {
   };
 
   return (
-    <Sheet open={isOpen} onOpenChange={setIsOpen}>
+    <Sheet open={isCartOpen} onOpenChange={setCartOpen}>
       <SheetTrigger asChild>
         <Button variant="ghost" size="icon" className="relative text-primary-foreground hover:bg-primary-foreground/10">
           <ShoppingCart className="h-5 w-5" />

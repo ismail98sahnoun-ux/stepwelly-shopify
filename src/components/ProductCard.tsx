@@ -36,7 +36,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
     addItem(cartItem);
     toast.success("Added to cart", {
       description: `${node.title} has been added to your cart.`,
-      position: "bottom-center",
+      position: "top-center",
     });
   };
 
