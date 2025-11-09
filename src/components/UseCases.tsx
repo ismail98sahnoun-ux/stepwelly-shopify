@@ -63,11 +63,11 @@ export const UseCases = () => {
             >
               {useCases.map((useCase, index) => (
                 <div key={index} className="min-w-full relative group">
-                  <div className="relative h-[600px] md:h-[800px] overflow-hidden">
+                  <div className="relative h-[700px] md:h-[900px] overflow-hidden bg-muted/20">
                     <img
                       src={useCase.image}
                       alt={useCase.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent transition-opacity duration-500 group-hover:from-black/70" />
                     <div className="absolute bottom-8 left-8 right-8 text-white transform transition-all duration-500 group-hover:translate-y-[-8px]">
