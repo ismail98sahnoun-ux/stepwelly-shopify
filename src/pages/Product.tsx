@@ -1260,6 +1260,33 @@ export default function Product() {
               <img src={paymentMethods} alt="Accepted payment methods: American Express, Apple Pay, Google Pay, Maestro, Mastercard, Shop Pay, Visa, PayPal" className="h-10" />
             </div>
 
+            {/* Media Gallery Carousel */}
+            <div className="mt-8 relative">
+              <Carousel
+                opts={{
+                  align: "start",
+                  loop: true,
+                }}
+                className="w-full"
+              >
+                <CarouselContent className="-ml-2 md:-ml-4">
+                  {node.images.edges.slice(0, 6).map((image, index) => (
+                    <CarouselItem key={index} className="pl-2 md:pl-4 basis-1/2 md:basis-1/4">
+                      <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                        <img
+                          src={image.node.url}
+                          alt={image.node.altText || `Product image ${index + 1}`}
+                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious className="absolute -left-3 top-1/2 -translate-y-1/2 bg-muted hover:bg-muted/80" />
+                <CarouselNext className="absolute -right-3 top-1/2 -translate-y-1/2 bg-muted hover:bg-muted/80" />
+              </Carousel>
+            </div>
+
             {/* Bundle Offers Section - Now empty, keeping for structure */}
             <div className="mt-6">
               
