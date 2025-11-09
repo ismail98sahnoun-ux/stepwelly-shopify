@@ -21,7 +21,7 @@ export const FAQ = () => {
     },
     {
       question: "Do you offer international shipping?",
-      answer: "Yes, we ship worldwide! International shipping times vary by location but typically take 10-15 business days."
+      answer: "Yes, we ship worldwide! International shipping times vary by location but typically take 5-10 business days."
     },
     {
       question: "How do I choose the right size?",
