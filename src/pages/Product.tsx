@@ -585,33 +585,50 @@ export default function Product() {
               </div>
             ) : handle === "compression-socks" ? (
               <div className="rounded-lg bg-background border p-6 space-y-4">
-                <h2 className="text-2xl font-bold text-foreground">Increase Your Height, Boost Your Confidence</h2>
+                <h2 className="text-2xl font-bold text-foreground">Is Ankle Pain Holding You Back?</h2>
                 <p className="text-muted-foreground">
-                  Tired of feeling short? Want to add a few extra inches to your height? Our Invisible Height Increase Insoles are the discreet solution you've been looking for.
+                  Introducing the solution to your discomfort: Our premium ankle compression sleeves, specifically designed for athletes and everyday individuals alike. These sleeves provide unmatched support, pain relief, and enhanced recovery.
                 </p>
                 
                 <div className="space-y-3">
-                  <h3 className="text-xl font-semibold text-foreground">Comfort and Confidence:</h3>
-                  <ul className="space-y-2 text-muted-foreground">
-                    <li><span className="font-semibold text-foreground">Effortless Height Boost:</span> Gain 1.5 to 3.5 cm of height naturally and comfortably.</li>
-                    <li><span className="font-semibold text-foreground">Invisible Design:</span> Seamlessly fits into your shoes for a subtle height boost.</li>
-                    <li><span className="font-semibold text-foreground">Superior Comfort:</span> Made with premium memory foam for exceptional cushioning and support.</li>
-                    <li><span className="font-semibold text-foreground">Breathable & Odor-Resistant:</span> Keeps your feet fresh and dry all day long.</li>
-                    <li><span className="font-semibold text-foreground">Customizable Fit:</span> Easily trim the insoles to perfectly fit your shoes.</li>
-                  </ul>
+                  <h3 className="text-xl font-semibold text-foreground">Targeted Compression</h3>
+                  <p className="text-muted-foreground">
+                    Our expertly engineered design offers optimal compression exactly where you need it most, reducing swelling, inflammation, and pain.
+                  </p>
                 </div>
 
                 <div className="space-y-3">
-                  <h3 className="text-xl font-semibold text-foreground">Feel the Difference:</h3>
+                  <h3 className="text-xl font-semibold text-foreground">Ultimate Comfort</h3>
+                  <p className="text-muted-foreground">
+                    Crafted from breathable, moisture-wicking fabric, these sleeves stay securely in place throughout the day, providing comfort without irritation.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">Accelerated Recovery</h3>
+                  <p className="text-muted-foreground">
+                    Designed to expedite the healing process from sprains, strains, and arthritis, our sleeves offer essential support to speed up your recovery.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">Versatility</h3>
+                  <p className="text-muted-foreground">
+                    Whether you're working out at the gym, hiking, or simply going about your day, these sleeves are the perfect companion for any activity.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">Why Choose Our Ankle Sleeves?</h3>
                   <ul className="space-y-2 text-muted-foreground">
-                    <li><span className="font-semibold text-foreground">Increased Confidence:</span> Stand taller and feel more confident in any situation.</li>
-                    <li><span className="font-semibold text-foreground">Improved Posture:</span> Better posture leads to improved health and well-being.</li>
-                    <li><span className="font-semibold text-foreground">Enhanced Comfort:</span> Enjoy all-day comfort and support with our high-quality insoles.</li>
+                    <li>Reduce ankle swelling by up to 93%</li>
+                    <li>Improve blood circulation by 91%</li>
+                    <li>Experience faster recovery times</li>
                   </ul>
                 </div>
 
                 <p className="text-foreground font-semibold pt-2">
-                  Don't wait any longer! Order your Height Increase Insoles today and unlock your full potential.
+                  Ready to Feel the Difference? Take the first step towards pain-free living. Order your pair today and unlock your full potential!
                 </p>
               </div>
             ) : (
