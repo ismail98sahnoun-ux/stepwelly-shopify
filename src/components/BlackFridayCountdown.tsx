@@ -3,15 +3,15 @@ import { useState, useEffect } from "react";
 export const BlackFridayCountdown = () => {
   const [timeLeft, setTimeLeft] = useState({
     hours: 12,
-    minutes: 33,
+    minutes: 35,
     seconds: 0
   });
 
   useEffect(() => {
-    // Set countdown to 12 hours 33 minutes from now
+    // Set countdown to 12 hours 35 minutes from now
     const endTime = new Date();
     endTime.setHours(endTime.getHours() + 12);
-    endTime.setMinutes(endTime.getMinutes() + 33);
+    endTime.setMinutes(endTime.getMinutes() + 35);
 
     const calculateTimeLeft = () => {
       const now = new Date().getTime();
