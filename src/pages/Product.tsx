@@ -81,6 +81,7 @@ import reviewRoller2 from "@/assets/review-roller-2.png";
 import reviewRoller3 from "@/assets/review-roller-3.png";
 import reviewHeel1 from "@/assets/review-heel-1.png";
 import reviewHeel2 from "@/assets/review-heel-2.png";
+import paymentMethods from "@/assets/payment-methods.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -1254,6 +1255,11 @@ export default function Product() {
                 })()
               }
             </Button>
+
+            {/* Payment Methods */}
+            <div className="flex justify-center items-center mt-4 opacity-80">
+              <img src={paymentMethods} alt="Accepted payment methods: American Express, Apple Pay, Google Pay, Maestro, Mastercard, Shop Pay, Visa, PayPal" className="h-6" />
+            </div>
 
             {/* Bundle Offers Section - Now empty, keeping for structure */}
             <div className="mt-6">
