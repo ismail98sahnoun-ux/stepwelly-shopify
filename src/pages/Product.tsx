@@ -327,6 +327,9 @@ export default function Product() {
           } else if (handle === "massage-roller") {
             mainImage = massageRollerMainImage;
             altText = "Stepwelly Massage Roller";
+          } else if (handle === "compression-socks") {
+            mainImage = compressionSocksHero;
+            altText = "Stepwelly Compression Socks - Beige Ankle Support";
           } else if (handle === "height-insoles") {
             mainImage = heightInsolesHero;
             altText = "Stepwelly Height Insoles - Stack of Layers";
@@ -728,11 +731,7 @@ export default function Product() {
             <div className="rounded-lg overflow-hidden bg-muted" style={{
             aspectRatio: '1/1'
           }}>
-              {handle === "compression-socks" ? (
-                <img src={compressionSocksHero} alt="Stepwelly Compression Socks - Beige Ankle Support" className="w-full h-full object-cover" />
-              ) : (
-                selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-cover" />
-              )}
+              {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-cover" />}
             </div>
             {images.length > 1 && <div className="grid grid-cols-3 gap-4">
                 {images.slice(1, handle === "heel-cushion-pads" ? 3 : 4).map((img, idx) => <div key={idx} onClick={() => setSelectedImage(img)} className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" style={{
