@@ -62,9 +62,12 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            {variant?.compareAtPrice && (
+            {(variant?.compareAtPrice || node.handle === "compression-socks") && (
               <span className="text-lg text-muted-foreground line-through">
-                {variant.compareAtPrice.currencyCode} {parseFloat(variant.compareAtPrice.amount).toFixed(2)}
+                {node.handle === "compression-socks" 
+                  ? `${price.currencyCode} ${(parseFloat(price.amount) * 1.5).toFixed(2)}`
+                  : `${variant.compareAtPrice.currencyCode} ${parseFloat(variant.compareAtPrice.amount).toFixed(2)}`
+                }
               </span>
             )}
             <span className="text-2xl font-bold text-primary">
