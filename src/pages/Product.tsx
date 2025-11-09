@@ -926,10 +926,12 @@ export default function Product() {
           <ExpertRecommendation />
         </>}
 
-      <div className="max-w-7xl mx-auto px-6 pb-16">
-        {/* Reviews Section */}
-        <ProductReviews reviews={handle === "compression-socks" ? compressionSocksReviews : handle === "height-insoles" ? heightInsolesReviews : undefined} />
-      </div>
+      {/* Reviews Section - Hide for kit products */}
+      {!["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && (
+        <div className="max-w-7xl mx-auto px-6 pb-16">
+          <ProductReviews reviews={handle === "compression-socks" ? compressionSocksReviews : handle === "height-insoles" ? heightInsolesReviews : undefined} />
+        </div>
+      )}
       
       <UseCases />
       <Footer />
