@@ -48,10 +48,10 @@ import heelCushionMainImage from "@/assets/heel-cushion-main.png";
 import heelCushionUsage from "@/assets/heel-cushion-usage.png";
 import heelCushionDetail from "@/assets/heel-cushion-detail.png";
 import compressionSocksMainImage from "@/assets/compression-socks-main.png";
-import compressionSocksDetail from "@/assets/compression-socks-detail.webp";
-import compressionSocksHiking from "@/assets/compression-socks-hiking.webp";
+import compressionSocksThumb1 from "@/assets/compression-socks-thumb-1.png";
+import compressionSocksThumb2 from "@/assets/compression-socks-thumb-2.png";
+import compressionSocksThumb3 from "@/assets/compression-socks-thumb-3.png";
 import massageInsoleMain from "@/assets/massage-insole-main.png";
-import compressionSocksOutdoor from "@/assets/compression-socks-outdoor.webp";
 import heightInsolesMainImage from "@/assets/height-insoles-main.webp";
 import heightInsolesHero from "@/assets/height-insoles-hero.png";
 import heightInsolesStack from "@/assets/height-insoles-stack.webp";
@@ -506,9 +506,9 @@ export default function Product() {
     ];
   } else if (handle === "compression-socks") {
     additionalImages = [
-      { url: compressionSocksDetail, altText: "Compression socks detail view with toe opening" },
-      { url: compressionSocksHiking, altText: "Compression socks for hiking and outdoor activities" },
-      { url: compressionSocksOutdoor, altText: "Compression socks ankle support outdoors" }
+      { url: compressionSocksThumb1, altText: "Compression socks detail view with toe opening" },
+      { url: compressionSocksThumb2, altText: "Compression socks for hiking and outdoor activities" },
+      { url: compressionSocksThumb3, altText: "Compression socks ankle support outdoors" }
     ];
   } else if (handle === "height-insoles") {
     additionalImages = [
