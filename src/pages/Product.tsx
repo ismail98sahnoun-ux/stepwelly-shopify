@@ -1085,7 +1085,8 @@ export default function Product() {
                 </div>}
             </div>
             
-            <p className="text-muted-foreground leading-relaxed text-lg">
+            {/* Description - Desktop only */}
+            <p className="text-muted-foreground leading-relaxed text-lg hidden md:block">
               {node.description || (handle === 'toe-kit' ? "Complete toe care and relief kit. Includes one massage insole and two cushion pads. Perfect for toe pain, bunions, and overall toe comfort." : "This complete relief kit includes 2 products: massage insole and massage roller. Everything you need to ease foot pain and get back on your feet comfortably.")}
             </p>
 
@@ -1227,6 +1228,11 @@ export default function Product() {
                   <BlackFridayCountdown />
                 </div>}
             </div>
+            
+            {/* Description - Mobile only, shown after bundle offers */}
+            <p className="text-muted-foreground leading-relaxed text-lg md:hidden mt-6">
+              {node.description || (handle === 'toe-kit' ? "Complete toe care and relief kit. Includes one massage insole and two cushion pads. Perfect for toe pain, bunions, and overall toe comfort." : "This complete relief kit includes 2 products: massage insole and massage roller. Everything you need to ease foot pain and get back on your feet comfortably.")}
+            </p>
           </div>
         </div>
 
