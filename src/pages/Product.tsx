@@ -49,6 +49,7 @@ import heelCushionUsage from "@/assets/heel-cushion-usage.png";
 import heelCushionDetail from "@/assets/heel-cushion-detail.png";
 import compressionSocksMainImage from "@/assets/compression-socks-main.png";
 import compressionSocksHero from "@/assets/compression-socks-hero.png";
+import compressionSocksGallery from "@/assets/compression-socks-gallery-1.png";
 import compressionSocksDetail from "@/assets/compression-socks-detail.webp";
 import compressionSocksHiking from "@/assets/compression-socks-hiking.webp";
 import massageInsoleMain from "@/assets/massage-insole-main.png";
@@ -507,9 +508,9 @@ export default function Product() {
     ];
   } else if (handle === "compression-socks") {
     additionalImages = [
-      { url: compressionSocksDetail, altText: "Compression socks detail view with toe opening" },
-      { url: compressionSocksHiking, altText: "Compression socks for hiking and outdoor activities" },
-      { url: compressionSocksOutdoor, altText: "Compression socks ankle support outdoors" }
+      { url: compressionSocksGallery, altText: "Compression socks beige color shown on feet" },
+      { url: compressionSocksGallery, altText: "Compression socks detail view with mesh design" },
+      { url: compressionSocksGallery, altText: "Compression socks ankle support and comfort" }
     ];
   } else if (handle === "height-insoles") {
     additionalImages = [
