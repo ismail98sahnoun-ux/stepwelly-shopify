@@ -66,19 +66,19 @@ const FAQ = () => {
 
               <AccordionItem value="product-4" className="border rounded-lg px-6">
                 <AccordionTrigger className="hover:no-underline">
-                  What's included in the Plantar Fasciitis Relief Kit?
+                  Can I use the insoles with any type of shoe?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground">
-                  The kit includes our premium massage insoles, a foot roller for targeted relief, and a comprehensive guide with exercises and tips for managing plantar fasciitis. It's a complete solution for foot pain relief and recovery.
+                  Our insoles work with most types of footwear, including sneakers, work boots, casual shoes, and athletic shoes. They may not fit well in very tight-fitting shoes, high heels, or sandals. For best results, use them in shoes with removable insoles.
                 </AccordionContent>
               </AccordionItem>
 
               <AccordionItem value="product-5" className="border rounded-lg px-6">
                 <AccordionTrigger className="hover:no-underline">
-                  Can I use the insoles with any type of shoe?
+                  Why are your prices so competitive?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground">
-                  Our insoles work with most types of footwear, including sneakers, work boots, casual shoes, and athletic shoes. They may not fit well in very tight-fitting shoes, high heels, or sandals. For best results, use them in shoes with removable insoles.
+                  We keep our prices low by not investing heavily in expensive packaging. This allows us to deliver more ecologically and at a cheaper cost, passing the savings directly to you while being kinder to the environment!
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
