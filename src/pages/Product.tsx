@@ -1107,8 +1107,8 @@ export default function Product() {
                 />
               </div>
               
-              {/* Black Friday Countdown - Hide for heel-kit, plantar-fasciitis-kit, and toe-kit */}
-              {handle !== "heel-kit" && handle !== "plantar-fasciitis-kit" && handle !== "toe-kit" && (
+              {/* Black Friday Countdown - Hide for heel-kit, plantar-fasciitis-kit, toe-kit, and heel-cushion-pads */}
+              {handle !== "heel-kit" && handle !== "plantar-fasciitis-kit" && handle !== "toe-kit" && handle !== "heel-cushion-pads" && (
                 <div className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-6 text-center mt-6 shadow-lg">
                   <p className="text-white text-base font-bold mb-3">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
                   <BlackFridayCountdown />
