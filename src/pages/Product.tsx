@@ -305,10 +305,13 @@ export default function Product() {
           };
           setProduct(productData as ShopifyProduct);
           setSelectedVariant(data.data.productByHandle.variants.edges[0]?.node);
-          // Use appropriate main image based on product handle
-          let mainImage = insoleMainImage;
-          let altText = "Stepwelly Massage Insole";
-          if (handle === "plantar-fasciitis-kit") {
+           // Use appropriate main image based on product handle
+           let mainImage = insoleMainImage;
+           let altText = "Stepwelly Massage Insole";
+           if (handle === "massage-insole") {
+             mainImage = massageInsoleMainOrange;
+             altText = "Stepwelly Orange Massage Insole - Premium Quality";
+           } else if (handle === "plantar-fasciitis-kit") {
             mainImage = kitMainImage;
             altText = "Stepwelly Complete Relief Kit - Massage Insole & Roller";
           } else if (handle === "toe-kit") {
@@ -724,11 +727,7 @@ export default function Product() {
             <div className="rounded-lg overflow-hidden bg-muted" style={{
             aspectRatio: '1/1'
           }}>
-              {handle === "massage-insole" ? (
-                <img src={massageInsoleMainOrange} alt="Stepwelly Orange Massage Insole - Premium Quality" className="w-full h-full object-cover" />
-              ) : (
-                selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-contain" />
-              )}
+              {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-cover" />}
             </div>
             {images.length > 1 && <div className="grid grid-cols-3 gap-4">
                 {images.slice(1, handle === "heel-cushion-pads" ? 3 : 4).map((img, idx) => <div key={idx} onClick={() => setSelectedImage(img)} className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" style={{
