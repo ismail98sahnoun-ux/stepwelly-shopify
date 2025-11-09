@@ -63,7 +63,7 @@ export const UseCases = () => {
             >
               {useCases.map((useCase, index) => (
                 <div key={index} className="min-w-full relative group">
-                  <div className="relative h-96 md:h-[500px] overflow-hidden">
+                  <div className="relative h-[500px] md:h-[700px] overflow-hidden">
                     <img
                       src={useCase.image}
                       alt={useCase.title}
