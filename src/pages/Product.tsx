@@ -688,9 +688,60 @@ export default function Product() {
               )}
             </div>
             
-            <p className="text-muted-foreground leading-relaxed text-lg">
-              {node.description || (handle === 'toe-kit' ? "Complete toe care and relief kit. Includes one massage insole and two cushion pads. Perfect for toe pain, bunions, and overall toe comfort." : "This complete relief kit includes 2 products: massage insole and massage roller. Everything you need to ease foot pain and get back on your feet comfortably.")}
-            </p>
+            {handle === 'massage-roller' ? (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground mb-4">Experience Relief with Every Roll</h2>
+                  <p className="text-muted-foreground leading-relaxed text-lg">
+                    Say goodbye to aching feet, tight calves, and post-workout soreness. Whether you're recovering after a long day, finishing an intense training session, or simply taking a moment to unwind, the Stepprs™ Foot Massage Roller delivers targeted deep-tissue relief exactly where you need it most.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-semibold text-foreground mb-3">Why You'll Love It</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li><span className="font-semibold text-foreground">Deep Tissue Trigger Point Therapy</span> – Relieves tension and promotes muscle recovery.</li>
+                    <li><span className="font-semibold text-foreground">Ergonomic Arch Design</span> – Perfectly shaped to fit the natural curve of your foot.</li>
+                    <li><span className="font-semibold text-foreground">Premium Comfort & Durability</span> – Built to last and easy to clean.</li>
+                    <li><span className="font-semibold text-foreground">Compact & Portable</span> – Take it anywhere: home, office, or gym.</li>
+                    <li><span className="font-semibold text-foreground">Multi-Zone Use</span> – Ideal for feet, calves, and other sore muscle areas.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-semibold text-foreground mb-3">Perfect For:</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li>Professionals who spend long hours on their feet</li>
+                    <li>Runners, lifters, and yoga enthusiasts</li>
+                    <li>Those managing plantar fasciitis or chronic foot pain</li>
+                    <li>Anyone seeking fast, effective pain relief—no spa visit required</li>
+                  </ul>
+                </div>
+
+                <div className="bg-muted/30 p-6 rounded-lg">
+                  <h3 className="text-xl font-bold text-foreground mb-3">Clinically-Inspired Comfort. Guaranteed.</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li>✓ 100% Money-Back Guarantee</li>
+                    <li>✓ Total Satisfaction or Your Money Back</li>
+                    <li>✓ Trusted by athletes, trainers, and active individuals</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-bold text-foreground mb-3">Fast Relief. Real Results.</h3>
+                  <p className="text-muted-foreground leading-relaxed text-lg mb-4">
+                    Your feet work hard—give them the care they deserve. With every roll, tension fades, muscles loosen, and comfort returns.
+                  </p>
+                  <p className="text-foreground font-semibold text-lg">
+                    Order now and experience the Stepprs™ difference—where science meets self-care.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <p className="text-muted-foreground leading-relaxed text-lg">
+                {node.description || (handle === 'toe-kit' ? "Complete toe care and relief kit. Includes one massage insole and two cushion pads. Perfect for toe pain, bunions, and overall toe comfort." : "This complete relief kit includes 2 products: massage insole and massage roller. Everything you need to ease foot pain and get back on your feet comfortably.")}
+              </p>
+            )}
 
             {/* Size Selector */}
             {handle !== "massage-roller" && (
