@@ -51,6 +51,7 @@ import heelCushionHero from "@/assets/heel-cushion-hero.png";
 import heelCushionUsage from "@/assets/heel-cushion-usage.png";
 import heelCushionDetail from "@/assets/heel-cushion-detail.png";
 import compressionSocksMainNew from "@/assets/compression-socks-main-new.png";
+import compressionSocksHero from "@/assets/compression-socks-hero.png";
 import compressionSocksThumb1 from "@/assets/compression-socks-thumb-1.png";
 import compressionSocksThumb2 from "@/assets/compression-socks-thumb-2.png";
 import compressionSocksThumb3 from "@/assets/compression-socks-thumb-3.png";
@@ -724,13 +725,15 @@ export default function Product() {
         <div className="grid md:grid-cols-2 gap-12 mb-16">
           {/* Image Gallery */}
           <div className="space-y-4 self-start">
-            {handle !== "compression-socks" && (
-              <div className="rounded-lg overflow-hidden bg-muted" style={{
-              aspectRatio: '1/1'
-            }}>
-                {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-cover" />}
-              </div>
-            )}
+            <div className="rounded-lg overflow-hidden bg-muted" style={{
+            aspectRatio: '1/1'
+          }}>
+              {handle === "compression-socks" ? (
+                <img src={compressionSocksHero} alt="Stepwelly Compression Socks - Beige Ankle Support" className="w-full h-full object-cover" />
+              ) : (
+                selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-cover" />
+              )}
+            </div>
             {images.length > 1 && <div className="grid grid-cols-3 gap-4">
                 {images.slice(1, handle === "heel-cushion-pads" ? 3 : 4).map((img, idx) => <div key={idx} onClick={() => setSelectedImage(img)} className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" style={{
               aspectRatio: '1/1'
