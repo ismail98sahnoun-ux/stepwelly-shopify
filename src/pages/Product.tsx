@@ -869,7 +869,7 @@ export default function Product() {
                 
                 {/* Black Friday Countdown */}
                 <div className="bg-gradient-to-r from-red-600 to-orange-600 p-3 text-center">
-                  <p className="text-white text-xs font-semibold mb-1">🔥 BLACK FRIDAY SALE ENDS IN</p>
+                  <p className="text-white text-xs font-semibold mb-1">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
                   <BlackFridayCountdown />
                 </div>
               </div>
