@@ -728,9 +728,9 @@ export default function Product() {
           Back to Products
         </Button>
         
-        <div className="grid md:grid-cols-2 gap-12 mb-16">
+        <div className="mb-16">
           {/* Image Gallery */}
-          <div className="space-y-4 self-start">
+          <div className="space-y-4 mb-8 md:mb-0">
             {/* Desktop: Main image + thumbnails */}
             {!isMobile && (
               <>
@@ -1041,51 +1041,99 @@ export default function Product() {
               </>}
           </div>
           
-          {/* Product Info */}
-          <div className="space-y-6">
-            <div>
-              <h1 className="text-4xl font-bold mb-2">{node.title}</h1>
-              {handle === "height-insoles" ? <div className="flex items-center gap-3 flex-wrap">
-                  <div className="text-3xl font-bold text-primary">
-                    €10,99
-                  </div>
-                  <div className="text-2xl text-muted-foreground line-through">
-                    €18,99
-                  </div>
-                  <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
-                    <span>🔥</span>
-                    <span>SAVE UP TO 75%</span>
-                  </div>
-                </div> : handle === "compression-socks" ? <div className="flex items-center gap-3 flex-wrap">
-                  <div className="text-3xl font-bold text-primary">
-                    {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
-                    {selectedVariant ? parseFloat(selectedVariant.price.amount).toFixed(2) : parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
-                  </div>
-                  <div className="text-2xl text-muted-foreground line-through">
-                    {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
-                    {selectedVariant ? (parseFloat(selectedVariant.price.amount) * 1.5).toFixed(2) : (parseFloat(node.priceRange.minVariantPrice.amount) * 1.5).toFixed(2)}
-                  </div>
-                  <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
-                    <span>🔥</span>
-                    <span>SAVE UP TO 75%</span>
-                  </div>
-                </div> : <div className="flex items-center gap-3 flex-wrap">
-                  {selectedVariant?.compareAtPrice && <div className="text-2xl text-muted-foreground line-through">
-                      {selectedVariant.compareAtPrice.currencyCode}{" "}
-                      {parseFloat(selectedVariant.compareAtPrice.amount).toFixed(2)}
-                    </div>}
-                  <div className="text-3xl font-bold text-primary">
-                    {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
-                    {selectedVariant ? parseFloat(selectedVariant.price.amount).toFixed(2) : parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
-                  </div>
-                  <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
-                    <span>🔥</span>
-                    <span>SAVE UP TO 75%</span>
-                  </div>
-                </div>}
-            </div>
+          {/* Title and Price - Mobile Only (appears right after images) */}
+          <div className="md:hidden mb-8">
+            <h1 className="text-4xl font-bold mb-2">{node.title}</h1>
+            {handle === "height-insoles" ? <div className="flex items-center gap-3 flex-wrap">
+                <div className="text-3xl font-bold text-primary">
+                  €10,99
+                </div>
+                <div className="text-2xl text-muted-foreground line-through">
+                  €18,99
+                </div>
+                <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
+                  <span>🔥</span>
+                  <span>SAVE UP TO 75%</span>
+                </div>
+              </div> : handle === "compression-socks" ? <div className="flex items-center gap-3 flex-wrap">
+                <div className="text-3xl font-bold text-primary">
+                  {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
+                  {selectedVariant ? parseFloat(selectedVariant.price.amount).toFixed(2) : parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+                </div>
+                <div className="text-2xl text-muted-foreground line-through">
+                  {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
+                  {selectedVariant ? (parseFloat(selectedVariant.price.amount) * 1.5).toFixed(2) : (parseFloat(node.priceRange.minVariantPrice.amount) * 1.5).toFixed(2)}
+                </div>
+                <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
+                  <span>🔥</span>
+                  <span>SAVE UP TO 75%</span>
+                </div>
+              </div> : <div className="flex items-center gap-3 flex-wrap">
+                {selectedVariant?.compareAtPrice && <div className="text-2xl text-muted-foreground line-through">
+                    {selectedVariant.compareAtPrice.currencyCode}{" "}
+                    {parseFloat(selectedVariant.compareAtPrice.amount).toFixed(2)}
+                  </div>}
+                <div className="text-3xl font-bold text-primary">
+                  {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
+                  {selectedVariant ? parseFloat(selectedVariant.price.amount).toFixed(2) : parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+                </div>
+                <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
+                  <span>🔥</span>
+                  <span>SAVE UP TO 75%</span>
+                </div>
+              </div>}
+          </div>
+          
+          {/* Product Info - Desktop and remaining mobile content */}
+          <div className="md:grid md:grid-cols-2 md:gap-12">
+            {/* Spacer for desktop to maintain layout */}
+            <div className="hidden md:block"></div>
             
-            <p className="text-muted-foreground leading-relaxed text-lg">
+            <div className="space-y-6">
+              {/* Title and Price - Desktop Only */}
+              <div className="hidden md:block">
+                <h1 className="text-4xl font-bold mb-2">{node.title}</h1>
+                {handle === "height-insoles" ? <div className="flex items-center gap-3 flex-wrap">
+                    <div className="text-3xl font-bold text-primary">
+                      €10,99
+                    </div>
+                    <div className="text-2xl text-muted-foreground line-through">
+                      €18,99
+                    </div>
+                    <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
+                      <span>🔥</span>
+                      <span>SAVE UP TO 75%</span>
+                    </div>
+                  </div> : handle === "compression-socks" ? <div className="flex items-center gap-3 flex-wrap">
+                    <div className="text-3xl font-bold text-primary">
+                      {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
+                      {selectedVariant ? parseFloat(selectedVariant.price.amount).toFixed(2) : parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+                    </div>
+                    <div className="text-2xl text-muted-foreground line-through">
+                      {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
+                      {selectedVariant ? (parseFloat(selectedVariant.price.amount) * 1.5).toFixed(2) : (parseFloat(node.priceRange.minVariantPrice.amount) * 1.5).toFixed(2)}
+                    </div>
+                    <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
+                      <span>🔥</span>
+                      <span>SAVE UP TO 75%</span>
+                    </div>
+                  </div> : <div className="flex items-center gap-3 flex-wrap">
+                    {selectedVariant?.compareAtPrice && <div className="text-2xl text-muted-foreground line-through">
+                        {selectedVariant.compareAtPrice.currencyCode}{" "}
+                        {parseFloat(selectedVariant.compareAtPrice.amount).toFixed(2)}
+                      </div>}
+                    <div className="text-3xl font-bold text-primary">
+                      {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
+                      {selectedVariant ? parseFloat(selectedVariant.price.amount).toFixed(2) : parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+                    </div>
+                    <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
+                      <span>🔥</span>
+                      <span>SAVE UP TO 75%</span>
+                    </div>
+                  </div>}
+              </div>
+            
+              <p className="text-muted-foreground leading-relaxed text-lg">
               {node.description || (handle === 'toe-kit' ? "Complete toe care and relief kit. Includes one massage insole and two cushion pads. Perfect for toe pain, bunions, and overall toe comfort." : "This complete relief kit includes 2 products: massage insole and massage roller. Everything you need to ease foot pain and get back on your feet comfortably.")}
             </p>
 
@@ -1225,7 +1273,8 @@ export default function Product() {
               {handle !== "heel-kit" && handle !== "plantar-fasciitis-kit" && handle !== "toe-kit" && handle !== "heel-cushion-pads" && handle !== "height-insoles" && <div className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-6 text-center mt-6 shadow-lg">
                   <p className="text-white text-base font-bold mb-3">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
                   <BlackFridayCountdown />
-                </div>}
+                 </div>}
+              </div>
             </div>
           </div>
         </div>
