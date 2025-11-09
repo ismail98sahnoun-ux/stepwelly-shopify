@@ -1209,7 +1209,7 @@ export default function Product() {
             
             {/* Quantity/Bundle Selector */}
             <div className="space-y-3 py-4">
-              <Label className="text-base font-semibold">Select Quantity</Label>
+              <Label className="text-base font-semibold">Offer Ends Soon</Label>
               <RadioGroup value={selectedQuantity.toString()} onValueChange={(value) => setSelectedQuantity(parseInt(value))}>
                 <div className="space-y-2">
                   {/* Single Item */}
