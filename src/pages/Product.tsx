@@ -21,6 +21,7 @@ import { UseCases } from "@/components/UseCases";
 import { FootPainFreeStats } from "@/components/FootPainFreeStats";
 import { Footer } from "@/components/Footer";
 import { SizeGuide } from "@/components/SizeGuide";
+import { SaleCTA } from "@/components/SaleCTA";
 import insoleMainImage from "@/assets/insole-main.png";
 import insoleArchCushion from "@/assets/insole-arch-cushion.png";
 import insoleAdjustable from "@/assets/insole-adjustable.png";
@@ -1111,6 +1112,9 @@ export default function Product() {
           <ComparisonTable />
           <ExpertRecommendation />
         </>}
+
+      {/* Sale CTA Section */}
+      <SaleCTA />
 
       {/* Reviews Section - Hide for kit products */}
       {!["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && (
