@@ -125,7 +125,11 @@ export default function Product() {
   const addItem = useCartStore(state => state.addItem);
   const sizes = handle === "compression-socks" ? ["S-M", "L-XL"] : ["35-36", "37-38", "39-40", "41-42", "43-44", "45-46"];
   const heightOptions = ["1.5cm", "2.5cm", "3.5cm"];
-  const colorOptions = ["Beige", "Black"];
+  const insoleColorOptions = ["Orange", "Black", "Grey"];
+  const socksColorOptions = ["Beige", "Black"];
+  
+  // Products that include insoles and need color selection
+  const hasInsoles = ["massage-insole", "plantar-fasciitis-kit", "toe-kit", "heel-kit", "height-insoles"].includes(handle || "");
   
   // Compression socks reviews
   const compressionSocksReviews = [
@@ -664,13 +668,13 @@ export default function Product() {
               <SizeGuide />
             </div>
 
-            {/* Color Selector - Only for Compression Socks */}
-            {handle === "compression-socks" && (
+            {/* Color Selector - For Insole Products and Compression Socks */}
+            {(hasInsoles || handle === "compression-socks") && (
               <div className="space-y-3 py-4">
                 <Label className="text-base font-semibold">Select Color</Label>
                 <RadioGroup value={selectedColor} onValueChange={setSelectedColor}>
-                  <div className="grid grid-cols-2 gap-3">
-                    {colorOptions.map(color => <div key={color}>
+                  <div className="grid grid-cols-3 gap-3">
+                    {(hasInsoles ? insoleColorOptions : socksColorOptions).map(color => <div key={color}>
                         <RadioGroupItem value={color} id={`color-${color}`} className="peer sr-only" />
                         <Label htmlFor={`color-${color}`} className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium">
                           <span className="text-lg font-semibold">{color}</span>
