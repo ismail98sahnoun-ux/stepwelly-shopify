@@ -18,6 +18,7 @@ import { StepwellyDifference } from "@/components/StepwellyDifference";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { ExpertRecommendation } from "@/components/ExpertRecommendation";
 import { UseCases } from "@/components/UseCases";
+import { FootPainFreeStats } from "@/components/FootPainFreeStats";
 import { Footer } from "@/components/Footer";
 import { SizeGuide } from "@/components/SizeGuide";
 import insoleMainImage from "@/assets/insole-main.png";
@@ -931,6 +932,11 @@ export default function Product() {
         <div className="max-w-7xl mx-auto px-6 pb-16">
           <ProductReviews reviews={handle === "compression-socks" ? compressionSocksReviews : handle === "height-insoles" ? heightInsolesReviews : undefined} />
         </div>
+      )}
+      
+      {/* Foot Pain Free Stats - Show only for kit products */}
+      {["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && (
+        <FootPainFreeStats />
       )}
       
       <UseCases />
