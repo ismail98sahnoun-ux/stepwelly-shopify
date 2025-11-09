@@ -38,7 +38,8 @@ export const Hero = () => {
             <img 
               src={heroInsole}
               alt="Massage Insole"
-              className="w-full mx-auto drop-shadow-2xl transform hover:scale-105 transition-transform duration-300"
+              className="w-full mx-auto drop-shadow-2xl transform hover:scale-105 transition-transform duration-300 cursor-pointer"
+              onClick={() => navigate('/product/massage-insole')}
             />
           </div>
         </div>
