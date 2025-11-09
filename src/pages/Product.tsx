@@ -158,7 +158,7 @@ export default function Product() {
     id: "1",
     author: "Sarah M.",
     rating: 5,
-    date: "June 15, 2025",
+    date: "Color: YS001-350-SK, Size: S-M",
     content: "It arrived on time and is very helpful for the feet, it helps a lot in its function, thank you.",
     verified: true,
     images: [reviewCompression1]
@@ -166,7 +166,7 @@ export default function Product() {
     id: "2",
     author: "Michael R.",
     rating: 5,
-    date: "July 22, 2025",
+    date: "Size: L/XL, Color: Beige-1Pair",
     content: "Second purchase because they are excellent and fulfill their function very well.",
     verified: true,
     images: [reviewCompression2, reviewCompression3]
@@ -174,7 +174,7 @@ export default function Product() {
     id: "3",
     author: "Jennifer L.",
     rating: 5,
-    date: "August 8, 2025",
+    date: "Size: 40",
     content: "As described; tight, support, light. Fast delivery. Fits perfectly to my size 40, fits well to the foot, worn all day, comfortable foot. Thanks, I recommend this product. 👌",
     verified: true,
     images: [reviewCompression4, reviewCompression5]
@@ -182,14 +182,14 @@ export default function Product() {
     id: "4",
     author: "David K.",
     rating: 5,
-    date: "September 3, 2025",
+    date: "Verified Purchase",
     content: "Item as described, arrived on time.",
     verified: true
   }, {
     id: "5",
     author: "Emma T.",
     rating: 5,
-    date: "October 12, 2025",
+    date: "Verified Purchase",
     content: "Excellent product",
     verified: true
   }];
@@ -199,7 +199,7 @@ export default function Product() {
     id: "1",
     author: "Marc L.",
     rating: 5,
-    date: "May 18, 2025",
+    date: "Height Boost: 3.5cm Shoe Size: 43-44",
     content: "Excellent product, really comfortable, no problems with the leg, you can walk well, the seller was very good.",
     verified: true,
     images: [reviewHeight1]
@@ -207,7 +207,7 @@ export default function Product() {
     id: "2",
     author: "Sophie D.",
     rating: 5,
-    date: "June 25, 2025",
+    date: "Height Boost: 1.5cm Shoe Size: 37-38",
     content: "High quality product, I ordered the wrong size so I bought a larger size",
     verified: true,
     images: [reviewHeight2]
@@ -215,7 +215,7 @@ export default function Product() {
     id: "3",
     author: "Julie P.",
     rating: 5,
-    date: "July 14, 2025",
+    date: "Height Boost: 1.5cm Shoe Size: 35-36",
     content: "Just like the photo, I don't know how to attach them, they are useful for shoes.",
     verified: true,
     images: [reviewHeight3, reviewHeight4]
@@ -223,7 +223,7 @@ export default function Product() {
     id: "4",
     author: "Antoine B.",
     rating: 5,
-    date: "August 30, 2025",
+    date: "Height Boost: 3.5cm Shoe Size: 43-44",
     content: "They arrived today, I need to try them. The package was excellent, well sealed, and they are just the right size. They can be shortened if they are too big, but for me, it's not necessary.",
     verified: true
   }];
