@@ -1,8 +1,6 @@
 import { ShopifyProduct } from "@/lib/shopify";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { useCartStore } from "@/stores/cartStore";
-import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import productKit from "@/assets/product-kit.png";
 import massageInsole from "@/assets/massage-insole.png";
@@ -12,7 +10,6 @@ interface ProductCardProps {
 }
 
 export const ProductCard = ({ product }: ProductCardProps) => {
-  const addItem = useCartStore(state => state.addItem);
   const navigate = useNavigate();
   const { node } = product;
   
@@ -20,24 +17,9 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   const image = node.images.edges[0]?.node;
   const variant = node.variants.edges[0]?.node;
 
-  const handleAddToCart = (e: React.MouseEvent) => {
+  const handleButtonClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (!variant) return;
-
-    const cartItem = {
-      product,
-      variantId: variant.id,
-      variantTitle: variant.title,
-      price: variant.price,
-      quantity: 1,
-      selectedOptions: variant.selectedOptions || []
-    };
-    
-    addItem(cartItem);
-    toast.success("Added to cart", {
-      description: `${node.title} has been added to your cart.`,
-      position: "top-center",
-    });
+    navigate(`/product/${node.handle}`);
   };
 
   const handleCardClick = () => {
@@ -77,11 +59,11 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         </div>
         
         <Button 
-          onClick={handleAddToCart}
+          onClick={handleButtonClick}
           className="w-full"
           size="lg"
         >
-          Add to Cart
+          Select Options
         </Button>
       </div>
     </Card>
