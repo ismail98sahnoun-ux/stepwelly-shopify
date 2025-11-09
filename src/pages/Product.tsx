@@ -48,7 +48,7 @@ import heelCushionMainImage from "@/assets/heel-cushion-main.png";
 import heelCushionHero from "@/assets/heel-cushion-hero.png";
 import heelCushionUsage from "@/assets/heel-cushion-usage.png";
 import heelCushionDetail from "@/assets/heel-cushion-detail.png";
-import compressionSocksMainImage from "@/assets/compression-socks-main.png";
+import compressionSocksMainNew from "@/assets/compression-socks-main-new.png";
 import compressionSocksThumb1 from "@/assets/compression-socks-thumb-1.png";
 import compressionSocksThumb2 from "@/assets/compression-socks-thumb-2.png";
 import compressionSocksThumb3 from "@/assets/compression-socks-thumb-3.png";
@@ -468,7 +468,7 @@ export default function Product() {
     mainImageUrl = heelCushionHero;
     mainImageAlt = "Stepwelly Heel Cushion Pads";
   } else if (handle === "compression-socks") {
-    mainImageUrl = compressionSocksMainImage;
+    mainImageUrl = compressionSocksMainNew;
     mainImageAlt = "Stepwelly Compression Socks";
   } else if (handle === "height-insoles") {
     mainImageUrl = heightInsolesHero;
