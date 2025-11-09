@@ -82,6 +82,11 @@ import reviewRoller3 from "@/assets/review-roller-3.png";
 import reviewHeel1 from "@/assets/review-heel-1.png";
 import reviewHeel2 from "@/assets/review-heel-2.png";
 import paymentMethods from "@/assets/payment-methods.png";
+import carouselVideo1 from "@/assets/carousel-video-1.mp4";
+import carouselVideo2 from "@/assets/carousel-video-2.mp4";
+import carouselVideo3 from "@/assets/carousel-video-3.mp4";
+import carouselImage1 from "@/assets/carousel-image-1.png";
+import carouselImage2 from "@/assets/carousel-image-2.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -1255,11 +1260,31 @@ export default function Product() {
               loop: true
             }} className="w-full">
                 <CarouselContent className="-ml-2 md:-ml-4">
-                  {node.images.edges.slice(0, 6).map((image, index) => <CarouselItem key={index} className="pl-2 md:pl-4 basis-1/2 md:basis-1/4">
-                      <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
-                        
-                      </div>
-                    </CarouselItem>)}
+                  <CarouselItem className="pl-2 md:pl-4 basis-1/2 md:basis-1/4">
+                    <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                      <video src={carouselVideo1} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+                    </div>
+                  </CarouselItem>
+                  <CarouselItem className="pl-2 md:pl-4 basis-1/2 md:basis-1/4">
+                    <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                      <video src={carouselVideo2} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+                    </div>
+                  </CarouselItem>
+                  <CarouselItem className="pl-2 md:pl-4 basis-1/2 md:basis-1/4">
+                    <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                      <video src={carouselVideo3} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+                    </div>
+                  </CarouselItem>
+                  <CarouselItem className="pl-2 md:pl-4 basis-1/2 md:basis-1/4">
+                    <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                      <img src={carouselImage1} alt="Warehouse worker with safety gear" className="w-full h-full object-cover" />
+                    </div>
+                  </CarouselItem>
+                  <CarouselItem className="pl-2 md:pl-4 basis-1/2 md:basis-1/4">
+                    <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                      <img src={carouselImage2} alt="Warehouse worker at desk" className="w-full h-full object-cover" />
+                    </div>
+                  </CarouselItem>
                 </CarouselContent>
                 <CarouselPrevious className="absolute -left-3 top-1/2 -translate-y-1/2 bg-muted hover:bg-muted/80" />
                 <CarouselNext className="absolute -right-3 top-1/2 -translate-y-1/2 bg-muted hover:bg-muted/80" />
