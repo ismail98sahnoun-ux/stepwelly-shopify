@@ -671,7 +671,7 @@ export default function Product() {
             {/* Color Selector - For Insole Products and Compression Socks */}
             {(hasInsoles || handle === "compression-socks") && (
               <div className="space-y-3 py-4">
-                <Label className="text-base font-semibold">Select Color</Label>
+                <Label className="text-base font-semibold">{hasInsoles ? "Select Insole Color" : "Select Color"}</Label>
                 <RadioGroup value={selectedColor} onValueChange={setSelectedColor}>
                   <div className="grid grid-cols-3 gap-3">
                     {(hasInsoles ? insoleColorOptions : socksColorOptions).map(color => <div key={color}>
