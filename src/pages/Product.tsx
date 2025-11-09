@@ -52,6 +52,7 @@ import compressionSocksDetail from "@/assets/compression-socks-detail.webp";
 import compressionSocksHiking from "@/assets/compression-socks-hiking.webp";
 import massageInsoleMain from "@/assets/massage-insole-main.png";
 import compressionSocksOutdoor from "@/assets/compression-socks-outdoor.webp";
+import compressionSocksHero from "@/assets/compression-socks-hero.png";
 import heightInsolesMainImage from "@/assets/height-insoles-main.webp";
 import heightInsolesHero from "@/assets/height-insoles-hero.png";
 import heightInsolesStack from "@/assets/height-insoles-stack.webp";
@@ -463,7 +464,7 @@ export default function Product() {
     mainImageUrl = kitMainImage;
     mainImageAlt = "Stepwelly Complete Relief Kit - Massage Insole & Roller";
   } else if (handle === "compression-socks") {
-    mainImageUrl = compressionSocksMainImage;
+    mainImageUrl = compressionSocksHero;
     mainImageAlt = "Stepwelly Compression Socks";
   } else if (handle === "height-insoles") {
     mainImageUrl = heightInsolesHero;
@@ -505,11 +506,7 @@ export default function Product() {
       { url: heelCushionDetail, altText: "Heel cushion pad detail and material close-up" }
     ];
   } else if (handle === "compression-socks") {
-    additionalImages = [
-      { url: compressionSocksDetail, altText: "Compression socks detail view with toe opening" },
-      { url: compressionSocksHiking, altText: "Compression socks for hiking and outdoor activities" },
-      { url: compressionSocksOutdoor, altText: "Compression socks ankle support outdoors" }
-    ];
+    additionalImages = [];
   } else if (handle === "height-insoles") {
     additionalImages = [
       { url: heightInsolesStack, altText: "Height insoles stacked showing multiple layers" },
