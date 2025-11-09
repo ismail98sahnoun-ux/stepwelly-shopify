@@ -1104,11 +1104,13 @@ export default function Product() {
                 />
               </div>
               
-              {/* Black Friday Countdown */}
-              <div className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-6 text-center mt-6 shadow-lg">
-                <p className="text-white text-base font-bold mb-3">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
-                <BlackFridayCountdown />
-              </div>
+              {/* Black Friday Countdown - Hide for heel-kit */}
+              {handle !== "heel-kit" && (
+                <div className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-6 text-center mt-6 shadow-lg">
+                  <p className="text-white text-base font-bold mb-3">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
+                  <BlackFridayCountdown />
+                </div>
+              )}
             </div>
           </div>
         </div>
