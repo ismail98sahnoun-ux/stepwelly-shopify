@@ -1205,7 +1205,7 @@ export default function Product() {
             <div className="mt-6">
               <h3 className="text-xl font-bold mb-4">Special Bundle Offers</h3>
               
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <BundleOffer onAddBundle={() => handleAddBundle(2)} originalPrice={handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={handle === "height-insoles" ? 10.99 * 2 * 0.80 : parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.80} currencyCode={handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode} quantity={2} discount={20} />
                 
                 <BundleOffer onAddBundle={() => handleAddBundle(3)} originalPrice={handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={handle === "height-insoles" ? 10.99 * 3 * 0.70 : parseFloat(node.priceRange.minVariantPrice.amount) * 3 * 0.70} currencyCode={handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode} quantity={3} discount={30} />
