@@ -461,7 +461,7 @@ export default function Product() {
     description += " has been added to your cart.";
     toast.success("Added to cart", {
       description,
-      position: "top-center"
+      position: "bottom-center"
     });
   };
   const handleAddBundle = (quantity: number) => {
@@ -570,7 +570,7 @@ export default function Product() {
     description += " bundle has been added to your cart.";
     toast.success("Bundle added to cart", {
       description,
-      position: "top-center"
+      position: "bottom-center"
     });
   };
   if (loading) {
