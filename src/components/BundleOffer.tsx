@@ -47,7 +47,7 @@ export const BundleOffer = ({ onAddBundle, originalPrice, bundlePrice, currencyC
 
   return (
     <Card className="p-3 md:p-4 bg-gradient-to-br from-primary/5 to-primary/10 border-primary/20 relative overflow-hidden hover:shadow-lg transition-shadow">
-      <Badge className="absolute top-2 right-2 md:top-3 md:right-3 bg-destructive text-destructive-foreground text-[10px] md:text-xs">
+      <Badge className="absolute top-2 left-2 md:top-3 md:left-3 bg-destructive text-destructive-foreground text-[10px] md:text-xs">
         Save {discount}%
       </Badge>
       
