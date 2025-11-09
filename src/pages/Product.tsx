@@ -693,27 +693,29 @@ export default function Product() {
             </p>
 
             {/* Size Selector */}
-            <div className="space-y-3 py-4">
-              <Label className="text-base font-semibold">
-                {handle === "height-insoles" ? "Select Shoe Size (EU)" : handle === "compression-socks" ? "Select Size" : "Select Size (EU)"}
-              </Label>
-              <RadioGroup value={selectedSize} onValueChange={setSelectedSize}>
-                <div className={`grid ${handle === "compression-socks" ? "grid-cols-2" : "grid-cols-3"} gap-3`}>
-                  {sizes.map(size => <div key={size}>
-                      <RadioGroupItem value={size} id={`size-${size}`} className="peer sr-only" />
-                      <Label htmlFor={`size-${size}`} className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium">
-                        {size}
-                      </Label>
-                    </div>)}
-                </div>
-              </RadioGroup>
-              {handle !== "compression-socks" && (
-                <p className="text-sm text-muted-foreground">
-                  ✂️ Size adjustable - cut along dotted line if needed
-                </p>
-              )}
-              <SizeGuide />
-            </div>
+            {handle !== "massage-roller" && (
+              <div className="space-y-3 py-4">
+                <Label className="text-base font-semibold">
+                  {handle === "height-insoles" ? "Select Shoe Size (EU)" : handle === "compression-socks" ? "Select Size" : "Select Size (EU)"}
+                </Label>
+                <RadioGroup value={selectedSize} onValueChange={setSelectedSize}>
+                  <div className={`grid ${handle === "compression-socks" ? "grid-cols-2" : "grid-cols-3"} gap-3`}>
+                    {sizes.map(size => <div key={size}>
+                        <RadioGroupItem value={size} id={`size-${size}`} className="peer sr-only" />
+                        <Label htmlFor={`size-${size}`} className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium">
+                          {size}
+                        </Label>
+                      </div>)}
+                  </div>
+                </RadioGroup>
+                {handle !== "compression-socks" && (
+                  <p className="text-sm text-muted-foreground">
+                    ✂️ Size adjustable - cut along dotted line if needed
+                  </p>
+                )}
+                <SizeGuide />
+              </div>
+            )}
 
             {/* Color Selector - For Insole Products and Compression Socks */}
             {(hasInsoles || handle === "compression-socks") && (
