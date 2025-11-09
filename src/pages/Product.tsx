@@ -1207,7 +1207,6 @@ export default function Product() {
                   {[
                     { qty: 2, discount: 20, multiplier: 0.80 },
                     { qty: 3, discount: 30, multiplier: 0.70 },
-                    { qty: 4, discount: 35, multiplier: 0.65 },
                     { qty: 5, discount: 40, multiplier: 0.60 }
                   ].map(({ qty, discount, multiplier }) => {
                     const basePrice = handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount);
@@ -1249,7 +1248,7 @@ export default function Product() {
                 (() => {
                   const basePrice = handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount);
                   const currencyCode = handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode;
-                  const multipliers = { 1: 1, 2: 0.80, 3: 0.70, 4: 0.65, 5: 0.60 };
+                  const multipliers = { 1: 1, 2: 0.80, 3: 0.70, 5: 0.60 };
                   const price = basePrice * selectedQuantity * (multipliers[selectedQuantity as keyof typeof multipliers] || 1);
                   return `${currencyCode} ${price.toFixed(2)}`;
                 })()
