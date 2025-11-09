@@ -72,6 +72,8 @@ import reviewHeight4 from "@/assets/review-height-4.png";
 import reviewRoller1 from "@/assets/review-roller-1.png";
 import reviewRoller2 from "@/assets/review-roller-2.png";
 import reviewRoller3 from "@/assets/review-roller-3.png";
+import reviewHeel1 from "@/assets/review-heel-1.png";
+import reviewHeel2 from "@/assets/review-heel-2.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -228,6 +230,44 @@ export default function Product() {
       rating: 5,
       date: "Height Boost: 3.5cm Shoe Size: 43-44",
       content: "They arrived today, I need to try them. The package was excellent, well sealed, and they are just the right size. They can be shortened if they are too big, but for me, it's not necessary.",
+      verified: true
+    }
+  ];
+
+  // Heel cushion pads reviews
+  const heelCushionReviews = [
+    {
+      id: "1",
+      author: "s***s",
+      rating: 5,
+      date: "Color: Beige, Thickness: 5mm",
+      content: "Excellent product and seller",
+      verified: true,
+      images: [reviewHeel1]
+    },
+    {
+      id: "2",
+      author: "Verified Customer",
+      rating: 5,
+      date: "Color: Black, Thickness: 5mm",
+      content: "Excellent, doesn't make you sweat",
+      verified: true,
+      images: [reviewHeel2]
+    },
+    {
+      id: "3",
+      author: "Verified Customer",
+      rating: 5,
+      date: "Color: Beige, Thickness: 5mm",
+      content: "A very useful item",
+      verified: true
+    },
+    {
+      id: "4",
+      author: "Verified Customer",
+      rating: 5,
+      date: "Color: Black, Thickness: 5mm",
+      content: "Fits perfectly",
       verified: true
     }
   ];
@@ -1250,7 +1290,7 @@ export default function Product() {
       {/* Reviews Section - Hide for kit products */}
       {!["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && (
         <div className="max-w-7xl mx-auto px-6 pb-16">
-          <ProductReviews reviews={handle === "compression-socks" ? compressionSocksReviews : handle === "height-insoles" ? heightInsolesReviews : handle === "massage-roller" ? massageRollerReviews : undefined} />
+          <ProductReviews reviews={handle === "compression-socks" ? compressionSocksReviews : handle === "height-insoles" ? heightInsolesReviews : handle === "massage-roller" ? massageRollerReviews : handle === "heel-cushion-pads" ? heelCushionReviews : undefined} />
         </div>
       )}
       
