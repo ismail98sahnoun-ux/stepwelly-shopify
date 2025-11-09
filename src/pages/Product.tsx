@@ -18,6 +18,7 @@ import { StepwellyDifference } from "@/components/StepwellyDifference";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { ExpertRecommendation } from "@/components/ExpertRecommendation";
 import { Footer } from "@/components/Footer";
+import { SizeGuide } from "@/components/SizeGuide";
 import insoleMainImage from "@/assets/insole-main.png";
 import insoleArchCushion from "@/assets/insole-arch-cushion.png";
 import insoleAdjustable from "@/assets/insole-adjustable.png";
@@ -656,6 +657,7 @@ export default function Product() {
                   ✂️ Size adjustable - cut along dotted line if needed
                 </p>
               )}
+              <SizeGuide />
             </div>
 
             {/* Color Selector - Only for Compression Socks */}
