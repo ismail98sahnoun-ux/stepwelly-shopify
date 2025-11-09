@@ -17,6 +17,7 @@ import { WalkPainFree } from "@/components/WalkPainFree";
 import { StepwellyDifference } from "@/components/StepwellyDifference";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { ExpertRecommendation } from "@/components/ExpertRecommendation";
+import { UseCases } from "@/components/UseCases";
 import { Footer } from "@/components/Footer";
 import { SizeGuide } from "@/components/SizeGuide";
 import insoleMainImage from "@/assets/insole-main.png";
@@ -930,6 +931,7 @@ export default function Product() {
         <ProductReviews reviews={handle === "compression-socks" ? compressionSocksReviews : handle === "height-insoles" ? heightInsolesReviews : undefined} />
       </div>
       
+      <UseCases />
       <Footer />
       
       {/* Sticky Size Selection Banner */}

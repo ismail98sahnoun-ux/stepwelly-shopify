@@ -1,4 +1,5 @@
 import { Navigation } from "@/components/Navigation";
+import { UseCases } from "@/components/UseCases";
 import { Footer } from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Heart, Target, Award, Users } from "lucide-react";
@@ -193,6 +194,7 @@ const About = () => {
         </section>
       </main>
 
+      <UseCases />
       <Footer />
     </div>
   );

@@ -1,5 +1,6 @@
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Navigation } from "@/components/Navigation";
+import { UseCases } from "@/components/UseCases";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -179,6 +180,7 @@ const Contact = () => {
         </div>
       </div>
 
+      <UseCases />
       <Footer />
     </div>
   );

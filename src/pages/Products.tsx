@@ -1,6 +1,7 @@
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Navigation } from "@/components/Navigation";
 import { ProductGrid } from "@/components/ProductGrid";
+import { UseCases } from "@/components/UseCases";
 import { Footer } from "@/components/Footer";
 
 const Products = () => {
@@ -17,6 +18,7 @@ const Products = () => {
         </div>
         <ProductGrid />
       </div>
+      <UseCases />
       <Footer />
     </div>
   );

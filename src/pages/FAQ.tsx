@@ -1,4 +1,5 @@
 import { Navigation } from "@/components/Navigation";
+import { UseCases } from "@/components/UseCases";
 import { Footer } from "@/components/Footer";
 import {
   Accordion,
@@ -246,6 +247,7 @@ const FAQ = () => {
         </section>
       </main>
 
+      <UseCases />
       <Footer />
     </div>
   );

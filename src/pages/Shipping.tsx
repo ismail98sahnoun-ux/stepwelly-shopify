@@ -1,4 +1,5 @@
 import { Navigation } from "@/components/Navigation";
+import { UseCases } from "@/components/UseCases";
 import { Footer } from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Package, Truck, Clock, MapPin } from "lucide-react";
@@ -127,6 +128,7 @@ const Shipping = () => {
         </section>
       </main>
 
+      <UseCases />
       <Footer />
     </div>
   );
