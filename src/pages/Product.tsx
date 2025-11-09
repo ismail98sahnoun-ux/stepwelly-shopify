@@ -94,6 +94,10 @@ const PRODUCT_QUERY = `
               amount
               currencyCode
             }
+            compareAtPrice {
+              amount
+              currencyCode
+            }
             availableForSale
             selectedOptions {
               name
@@ -634,9 +638,17 @@ export default function Product() {
                   </div>
                 </div>
               ) : (
-                <div className="text-3xl font-bold text-primary">
-                  {node.priceRange.minVariantPrice.currencyCode}{" "}
-                  {parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+                <div className="flex items-center gap-3 flex-wrap">
+                  {selectedVariant?.compareAtPrice && (
+                    <div className="text-2xl text-muted-foreground line-through">
+                      {selectedVariant.compareAtPrice.currencyCode}{" "}
+                      {parseFloat(selectedVariant.compareAtPrice.amount).toFixed(2)}
+                    </div>
+                  )}
+                  <div className="text-3xl font-bold text-primary">
+                    {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
+                    {selectedVariant ? parseFloat(selectedVariant.price.amount).toFixed(2) : parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+                  </div>
                 </div>
               )}
             </div>

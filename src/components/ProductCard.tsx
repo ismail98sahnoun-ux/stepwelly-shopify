@@ -61,9 +61,16 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         <h3 className="font-semibold text-lg line-clamp-2">{node.title}</h3>
         
         <div className="flex items-center justify-between">
-          <span className="text-2xl font-bold text-primary">
-            {price.currencyCode} {parseFloat(price.amount).toFixed(2)}
-          </span>
+          <div className="flex items-center gap-2">
+            {variant?.compareAtPrice && (
+              <span className="text-lg text-muted-foreground line-through">
+                {variant.compareAtPrice.currencyCode} {parseFloat(variant.compareAtPrice.amount).toFixed(2)}
+              </span>
+            )}
+            <span className="text-2xl font-bold text-primary">
+              {price.currencyCode} {parseFloat(price.amount).toFixed(2)}
+            </span>
+          </div>
         </div>
         
         <Button 
