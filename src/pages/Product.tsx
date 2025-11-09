@@ -661,6 +661,17 @@ export default function Product() {
                     <span>SAVE UP TO 75%</span>
                   </div>
                 </div>
+              ) : handle === "compression-socks" ? (
+                <div className="flex items-center gap-3 flex-wrap">
+                  <div className="text-3xl font-bold text-primary">
+                    {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
+                    {selectedVariant ? parseFloat(selectedVariant.price.amount).toFixed(2) : parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+                  </div>
+                  <div className="text-2xl text-muted-foreground line-through">
+                    {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
+                    {selectedVariant ? (parseFloat(selectedVariant.price.amount) * 1.5).toFixed(2) : (parseFloat(node.priceRange.minVariantPrice.amount) * 1.5).toFixed(2)}
+                  </div>
+                </div>
               ) : (
                 <div className="flex items-center gap-3 flex-wrap">
                   {selectedVariant?.compareAtPrice && (
