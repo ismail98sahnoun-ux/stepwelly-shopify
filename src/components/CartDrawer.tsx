@@ -30,7 +30,10 @@ export const CartDrawer = () => {
       await createCheckout();
       const checkoutUrl = useCartStore.getState().checkoutUrl;
       if (checkoutUrl) {
-        window.open(checkoutUrl, '_blank');
+        const win = window.open(checkoutUrl, '_blank');
+        if (!win) {
+          window.location.href = checkoutUrl; // mobile fallback when pop-up blocked
+        }
         setIsOpen(false);
       }
     } catch (error) {
