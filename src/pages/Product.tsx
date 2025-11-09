@@ -447,7 +447,6 @@ export default function Product() {
     if (selectedQuantity > 1) {
       variantTitle += ` (Bundle x${selectedQuantity})`;
     }
-    
     const cartItem = {
       product,
       variantId: selectedVariant.id,
@@ -457,7 +456,6 @@ export default function Product() {
       selectedOptions: [...(selectedVariant.selectedOptions || []), ...options]
     };
     addItem(cartItem);
-    
     let description = selectedQuantity > 1 ? `${selectedQuantity}x ${product.node.title}` : `${product.node.title}`;
     if (handle === "heel-cushion-pads") {
       description += ` (${selectedColor}, ${selectedThickness})`;
@@ -471,7 +469,6 @@ export default function Product() {
       description += ")";
     }
     description += selectedQuantity > 1 ? " bundle has been added to your cart." : " has been added to your cart.";
-    
     toast.success(selectedQuantity > 1 ? "Bundle added to cart" : "Added to cart", {
       description,
       position: "bottom-center"
@@ -742,50 +739,35 @@ export default function Product() {
           {/* Image Gallery */}
           <div className="space-y-4 self-start">
             {/* Desktop: Main image + thumbnails */}
-            {!isMobile && (
-              <>
+            {!isMobile && <>
                 <div className="rounded-lg overflow-hidden bg-muted" style={{
-                  aspectRatio: '1/1'
-                }}>
+              aspectRatio: '1/1'
+            }}>
                   {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-cover" />}
                 </div>
-                {images.length > 1 && (
-                  <div className="grid grid-cols-3 gap-4">
-                    {images.slice(1, handle === "heel-cushion-pads" ? 3 : 4).map((img, idx) => (
-                      <div 
-                        key={idx} 
-                        onClick={() => setSelectedImage(img)} 
-                        className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" 
-                        style={{ aspectRatio: '1/1' }}
-                      >
+                {images.length > 1 && <div className="grid grid-cols-3 gap-4">
+                    {images.slice(1, handle === "heel-cushion-pads" ? 3 : 4).map((img, idx) => <div key={idx} onClick={() => setSelectedImage(img)} className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" style={{
+                aspectRatio: '1/1'
+              }}>
                         <img src={img.url} alt={img.altText || `Product image ${idx + 2}`} className="w-full h-full object-contain" />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </>
-            )}
+                      </div>)}
+                  </div>}
+              </>}
 
             {/* Mobile: Swipeable carousel */}
-            {isMobile && (
-              <Carousel className="w-full">
+            {isMobile && <Carousel className="w-full">
                 <CarouselContent>
-                  {images.map((img, idx) => (
-                    <CarouselItem key={idx}>
-                      <div className="rounded-lg overflow-hidden bg-muted" style={{ aspectRatio: '4/3' }}>
-                        <img 
-                          src={img.url} 
-                          alt={img.altText || `Product image ${idx + 1}`} 
-                          className="w-full h-full object-cover" 
-                        />
+                  {images.map((img, idx) => <CarouselItem key={idx}>
+                      <div className="rounded-lg overflow-hidden bg-muted" style={{
+                  aspectRatio: '4/3'
+                }}>
+                        <img src={img.url} alt={img.altText || `Product image ${idx + 1}`} className="w-full h-full object-cover" />
                       </div>
-                    </CarouselItem>
-                  ))}
+                    </CarouselItem>)}
                 </CarouselContent>
                 <CarouselPrevious className="left-2" />
                 <CarouselNext className="right-2" />
-              </Carousel>
-            )}
+              </Carousel>}
             
             {/* Height Insoles Description */}
             {handle === "height-insoles" ? <>
@@ -1179,15 +1161,12 @@ export default function Product() {
             {/* Quantity/Bundle Selector */}
             <div className="space-y-3 py-4">
               <Label className="text-base font-semibold">Offer Ends Soon</Label>
-              <RadioGroup value={selectedQuantity.toString()} onValueChange={(value) => setSelectedQuantity(parseInt(value))}>
+              <RadioGroup value={selectedQuantity.toString()} onValueChange={value => setSelectedQuantity(parseInt(value))}>
                 <div className="space-y-2">
                   {/* Single Item */}
                   <div className="relative">
                     <RadioGroupItem value="1" id="qty-1" className="peer sr-only" />
-                    <Label 
-                      htmlFor="qty-1" 
-                      className="flex items-center justify-between rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all"
-                    >
+                    <Label htmlFor="qty-1" className="flex items-center justify-between rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all">
                       <div className="flex items-center gap-3">
                         <Package className="w-4 h-4 text-primary" />
                         <div>
@@ -1204,23 +1183,30 @@ export default function Product() {
                   </div>
 
                   {/* Bundle Options */}
-                  {[
-                    { qty: 2, discount: 20, multiplier: 0.80 },
-                    { qty: 3, discount: 30, multiplier: 0.70 },
-                    { qty: 5, discount: 40, multiplier: 0.60 }
-                  ].map(({ qty, discount, multiplier }) => {
-                    const basePrice = handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount);
-                    const bundlePrice = basePrice * qty * multiplier;
-                    const savings = (basePrice * qty - bundlePrice).toFixed(2);
-                    const currencyCode = handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode;
-                    
-                    return (
-                      <div key={qty} className="relative">
+                  {[{
+                  qty: 2,
+                  discount: 20,
+                  multiplier: 0.80
+                }, {
+                  qty: 3,
+                  discount: 30,
+                  multiplier: 0.70
+                }, {
+                  qty: 5,
+                  discount: 40,
+                  multiplier: 0.60
+                }].map(({
+                  qty,
+                  discount,
+                  multiplier
+                }) => {
+                  const basePrice = handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount);
+                  const bundlePrice = basePrice * qty * multiplier;
+                  const savings = (basePrice * qty - bundlePrice).toFixed(2);
+                  const currencyCode = handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode;
+                  return <div key={qty} className="relative">
                         <RadioGroupItem value={qty.toString()} id={`qty-${qty}`} className="peer sr-only" />
-                        <Label 
-                          htmlFor={`qty-${qty}`} 
-                          className="flex items-center justify-between rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all"
-                        >
+                        <Label htmlFor={`qty-${qty}`} className="flex items-center justify-between rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all">
                           <div className="flex items-center gap-3">
                             <Package className="w-4 h-4 text-primary" />
                             <div>
@@ -1236,23 +1222,25 @@ export default function Product() {
                             <p className="text-xs line-through text-muted-foreground">{currencyCode} {(basePrice * qty).toFixed(2)}</p>
                           </div>
                         </Label>
-                      </div>
-                    );
-                  })}
+                      </div>;
+                })}
                 </div>
               </RadioGroup>
             </div>
 
             <Button onClick={handleAddToCart} size="lg" className="w-full px-12">
-              {selectedQuantity > 1 ? `Add ${selectedQuantity} Pairs to Cart` : "Add to Cart"} - {
-                (() => {
-                  const basePrice = handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount);
-                  const currencyCode = handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode;
-                  const multipliers = { 1: 1, 2: 0.80, 3: 0.70, 5: 0.60 };
-                  const price = basePrice * selectedQuantity * (multipliers[selectedQuantity as keyof typeof multipliers] || 1);
-                  return `${currencyCode} ${price.toFixed(2)}`;
-                })()
-              }
+              {selectedQuantity > 1 ? `Add ${selectedQuantity} Pairs to Cart` : "Add to Cart"} - {(() => {
+              const basePrice = handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount);
+              const currencyCode = handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode;
+              const multipliers = {
+                1: 1,
+                2: 0.80,
+                3: 0.70,
+                5: 0.60
+              };
+              const price = basePrice * selectedQuantity * (multipliers[selectedQuantity as keyof typeof multipliers] || 1);
+              return `${currencyCode} ${price.toFixed(2)}`;
+            })()}
             </Button>
 
             {/* Payment Methods */}
@@ -1262,25 +1250,16 @@ export default function Product() {
 
             {/* Media Gallery Carousel */}
             <div className="mt-8 relative">
-              <Carousel
-                opts={{
-                  align: "start",
-                  loop: true,
-                }}
-                className="w-full"
-              >
+              <Carousel opts={{
+              align: "start",
+              loop: true
+            }} className="w-full">
                 <CarouselContent className="-ml-2 md:-ml-4">
-                  {node.images.edges.slice(0, 6).map((image, index) => (
-                    <CarouselItem key={index} className="pl-2 md:pl-4 basis-1/2 md:basis-1/4">
+                  {node.images.edges.slice(0, 6).map((image, index) => <CarouselItem key={index} className="pl-2 md:pl-4 basis-1/2 md:basis-1/4">
                       <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
-                        <img
-                          src={image.node.url}
-                          alt={image.node.altText || `Product image ${index + 1}`}
-                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                        />
+                        
                       </div>
-                    </CarouselItem>
-                  ))}
+                    </CarouselItem>)}
                 </CarouselContent>
                 <CarouselPrevious className="absolute -left-3 top-1/2 -translate-y-1/2 bg-muted hover:bg-muted/80" />
                 <CarouselNext className="absolute -right-3 top-1/2 -translate-y-1/2 bg-muted hover:bg-muted/80" />
