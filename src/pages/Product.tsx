@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { storefrontApiRequest, ShopifyProduct } from "@/lib/shopify";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
 import { Loader2, ArrowLeft, Check, Package, Truck, Shield } from "lucide-react";
@@ -143,6 +144,7 @@ export default function Product() {
   const [selectedHeight, setSelectedHeight] = useState("");
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedThickness, setSelectedThickness] = useState("");
+  const [selectedQuantity, setSelectedQuantity] = useState(1);
   const [showStickyBanner, setShowStickyBanner] = useState(false);
   const addItem = useCartStore(state => state.addItem);
   const sizes = handle === "compression-socks" ? ["S-M", "L-XL"] : ["35-36", "37-38", "39-40", "41-42", "43-44", "45-46"];
@@ -440,16 +442,22 @@ export default function Product() {
         variantTitle += ` - ${selectedColor}`;
       }
     }
+    // Add bundle info to variant title if quantity > 1
+    if (selectedQuantity > 1) {
+      variantTitle += ` (Bundle x${selectedQuantity})`;
+    }
+    
     const cartItem = {
       product,
       variantId: selectedVariant.id,
       variantTitle,
       price: selectedVariant.price,
-      quantity: 1,
+      quantity: selectedQuantity,
       selectedOptions: [...(selectedVariant.selectedOptions || []), ...options]
     };
     addItem(cartItem);
-    let description = `${product.node.title}`;
+    
+    let description = selectedQuantity > 1 ? `${selectedQuantity}x ${product.node.title}` : `${product.node.title}`;
     if (handle === "heel-cushion-pads") {
       description += ` (${selectedColor}, ${selectedThickness})`;
     } else {
@@ -461,8 +469,9 @@ export default function Product() {
       }
       description += ")";
     }
-    description += " has been added to your cart.";
-    toast.success("Added to cart", {
+    description += selectedQuantity > 1 ? " bundle has been added to your cart." : " has been added to your cart.";
+    
+    toast.success(selectedQuantity > 1 ? "Bundle added to cart" : "Added to cart", {
       description,
       position: "bottom-center"
     });
@@ -1198,23 +1207,88 @@ export default function Product() {
               </div>
             </div>
             
+            {/* Quantity/Bundle Selector */}
+            <div className="space-y-3 py-4">
+              <Label className="text-base font-semibold">Select Quantity</Label>
+              <RadioGroup value={selectedQuantity.toString()} onValueChange={(value) => setSelectedQuantity(parseInt(value))}>
+                <div className="space-y-2">
+                  {/* Single Item */}
+                  <div className="relative">
+                    <RadioGroupItem value="1" id="qty-1" className="peer sr-only" />
+                    <Label 
+                      htmlFor="qty-1" 
+                      className="flex items-center justify-between rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Package className="w-4 h-4 text-primary" />
+                        <div>
+                          <p className="font-semibold">Buy 1 Pair</p>
+                          <p className="text-xs text-muted-foreground">Regular Price</p>
+                        </div>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-lg font-bold text-primary">
+                          {handle === "height-insoles" ? "€10.99" : `${node.priceRange.minVariantPrice.currencyCode} ${parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}`}
+                        </p>
+                      </div>
+                    </Label>
+                  </div>
+
+                  {/* Bundle Options */}
+                  {[
+                    { qty: 2, discount: 20, multiplier: 0.80 },
+                    { qty: 3, discount: 30, multiplier: 0.70 },
+                    { qty: 4, discount: 35, multiplier: 0.65 },
+                    { qty: 5, discount: 40, multiplier: 0.60 }
+                  ].map(({ qty, discount, multiplier }) => {
+                    const basePrice = handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount);
+                    const bundlePrice = basePrice * qty * multiplier;
+                    const savings = (basePrice * qty - bundlePrice).toFixed(2);
+                    const currencyCode = handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode;
+                    
+                    return (
+                      <div key={qty} className="relative">
+                        <RadioGroupItem value={qty.toString()} id={`qty-${qty}`} className="peer sr-only" />
+                        <Label 
+                          htmlFor={`qty-${qty}`} 
+                          className="flex items-center justify-between rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all"
+                        >
+                          <div className="flex items-center gap-3">
+                            <Package className="w-4 h-4 text-primary" />
+                            <div>
+                              <p className="font-semibold">Buy {qty} Pairs</p>
+                              <p className="text-xs text-muted-foreground">Save {currencyCode} {savings}</p>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <Badge className="absolute top-2 right-2 bg-destructive text-destructive-foreground text-[10px]">
+                              Save {discount}%
+                            </Badge>
+                            <p className="text-lg font-bold text-primary">{currencyCode} {bundlePrice.toFixed(2)}</p>
+                            <p className="text-xs line-through text-muted-foreground">{currencyCode} {(basePrice * qty).toFixed(2)}</p>
+                          </div>
+                        </Label>
+                      </div>
+                    );
+                  })}
+                </div>
+              </RadioGroup>
+            </div>
+
             <Button onClick={handleAddToCart} size="lg" className="w-full px-12">
-              Add to Cart - {handle === "height-insoles" ? "€10,99" : `${node.priceRange.minVariantPrice.currencyCode} ${parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}`}
+              {selectedQuantity > 1 ? `Add ${selectedQuantity} Pairs to Cart` : "Add to Cart"} - {
+                (() => {
+                  const basePrice = handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount);
+                  const currencyCode = handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode;
+                  const multipliers = { 1: 1, 2: 0.80, 3: 0.70, 4: 0.65, 5: 0.60 };
+                  const price = basePrice * selectedQuantity * (multipliers[selectedQuantity as keyof typeof multipliers] || 1);
+                  return `${currencyCode} ${price.toFixed(2)}`;
+                })()
+              }
             </Button>
 
-            {/* Bundle Offers */}
+            {/* Bundle Offers Section - Now empty, keeping for structure */}
             <div className="mt-6">
-              <h3 className="text-xl font-bold mb-4">Special Bundle Offers</h3>
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <BundleOffer onAddBundle={() => handleAddBundle(2)} originalPrice={handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={handle === "height-insoles" ? 10.99 * 2 * 0.80 : parseFloat(node.priceRange.minVariantPrice.amount) * 2 * 0.80} currencyCode={handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode} quantity={2} discount={20} />
-                
-                <BundleOffer onAddBundle={() => handleAddBundle(3)} originalPrice={handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={handle === "height-insoles" ? 10.99 * 3 * 0.70 : parseFloat(node.priceRange.minVariantPrice.amount) * 3 * 0.70} currencyCode={handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode} quantity={3} discount={30} />
-                
-                <BundleOffer onAddBundle={() => handleAddBundle(4)} originalPrice={handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={handle === "height-insoles" ? 10.99 * 4 * 0.65 : parseFloat(node.priceRange.minVariantPrice.amount) * 4 * 0.65} currencyCode={handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode} quantity={4} discount={35} />
-                
-                <BundleOffer onAddBundle={() => handleAddBundle(5)} originalPrice={handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={handle === "height-insoles" ? 10.99 * 5 * 0.60 : parseFloat(node.priceRange.minVariantPrice.amount) * 5 * 0.60} currencyCode={handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode} quantity={5} discount={40} />
-              </div>
               
               {/* Black Friday Countdown - Show for plantar-fasciitis-kit, toe-kit, and heel-kit under bundles */}
               {(handle === "plantar-fasciitis-kit" || handle === "toe-kit" || handle === "heel-kit") && <div className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-6 text-center mt-6 shadow-lg">
