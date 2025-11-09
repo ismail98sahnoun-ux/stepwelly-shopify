@@ -240,33 +240,33 @@ export default function Product() {
       id: "1",
       author: "s***s",
       rating: 5,
-      date: "Color: Beige, Thickness: 5mm",
+      date: "May 22, 2025",
       content: "Excellent product and seller",
       verified: true,
       images: [reviewHeel1]
     },
     {
       id: "2",
-      author: "Verified Customer",
+      author: "J***m",
       rating: 5,
-      date: "Color: Black, Thickness: 5mm",
+      date: "June 18, 2025",
       content: "Excellent, doesn't make you sweat",
       verified: true,
       images: [reviewHeel2]
     },
     {
       id: "3",
-      author: "Verified Customer",
+      author: "T***a",
       rating: 5,
-      date: "Color: Beige, Thickness: 5mm",
+      date: "July 9, 2025",
       content: "A very useful item",
       verified: true
     },
     {
       id: "4",
-      author: "Verified Customer",
+      author: "P***n",
       rating: 5,
-      date: "Color: Black, Thickness: 5mm",
+      date: "August 5, 2025",
       content: "Fits perfectly",
       verified: true
     }
