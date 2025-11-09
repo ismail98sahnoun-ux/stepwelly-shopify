@@ -133,12 +133,15 @@ export default function Product() {
   const [selectedSize, setSelectedSize] = useState("");
   const [selectedHeight, setSelectedHeight] = useState("");
   const [selectedColor, setSelectedColor] = useState("");
+  const [selectedThickness, setSelectedThickness] = useState("");
   const [showStickyBanner, setShowStickyBanner] = useState(false);
   const addItem = useCartStore(state => state.addItem);
   const sizes = handle === "compression-socks" ? ["S-M", "L-XL"] : ["35-36", "37-38", "39-40", "41-42", "43-44", "45-46"];
   const heightOptions = ["1.5cm", "2.5cm", "3.5cm"];
   const insoleColorOptions = ["Orange", "Black", "Grey"];
   const socksColorOptions = ["Beige", "Black"];
+  const heelCushionColorOptions = ["Beige", "Black"];
+  const thicknessOptions = ["5mm", "10mm"];
   
   // Products that include insoles and need color selection
   const hasInsoles = ["massage-insole", "plantar-fasciitis-kit", "toe-kit", "heel-kit", "height-insoles"].includes(handle || "");
@@ -327,7 +330,24 @@ export default function Product() {
   }, []);
   const handleAddToCart = () => {
     if (!product || !selectedVariant) return;
-    if (!selectedSize) {
+    
+    // Special validation for heel cushion pads
+    if (handle === "heel-cushion-pads") {
+      if (!selectedColor) {
+        toast.error("Please select a color", {
+          description: "Choose your preferred color before adding to cart.",
+          position: "top-center"
+        });
+        return;
+      }
+      if (!selectedThickness) {
+        toast.error("Please select a thickness", {
+          description: "Choose your preferred thickness before adding to cart.",
+          position: "top-center"
+        });
+        return;
+      }
+    } else if (!selectedSize) {
       toast.error("Please select a size", {
         description: "Choose your shoe size before adding to cart.",
         position: "top-center"
@@ -349,10 +369,24 @@ export default function Product() {
       return;
     }
     
-    const options = [{
-      name: "Size",
-      value: selectedSize
-    }];
+    const options = [];
+    
+    // Add appropriate options based on product type
+    if (handle === "heel-cushion-pads") {
+      options.push({
+        name: "Color",
+        value: selectedColor
+      });
+      options.push({
+        name: "Thickness",
+        value: selectedThickness
+      });
+    } else {
+      options.push({
+        name: "Size",
+        value: selectedSize
+      });
+    }
     
     if (handle === "height-insoles" && selectedHeight) {
       options.push({
@@ -368,11 +402,17 @@ export default function Product() {
       });
     }
     
-    let variantTitle = `${selectedVariant.title} - Size ${selectedSize}`;
-    if (handle === "height-insoles") {
-      variantTitle += ` - ${selectedHeight}`;
-    } else if (handle === "compression-socks") {
-      variantTitle += ` - ${selectedColor}`;
+    let variantTitle = selectedVariant.title;
+    
+    if (handle === "heel-cushion-pads") {
+      variantTitle += ` - ${selectedColor} - ${selectedThickness}`;
+    } else {
+      variantTitle += ` - Size ${selectedSize}`;
+      if (handle === "height-insoles") {
+        variantTitle += ` - ${selectedHeight}`;
+      } else if (handle === "compression-socks") {
+        variantTitle += ` - ${selectedColor}`;
+      }
     }
     
     const cartItem = {
@@ -385,13 +425,21 @@ export default function Product() {
     };
     addItem(cartItem);
     
-    let description = `${product.node.title} (Size ${selectedSize}`;
-    if (handle === "height-insoles") {
-      description += `, Height ${selectedHeight}`;
-    } else if (handle === "compression-socks") {
-      description += `, Color ${selectedColor}`;
+    let description = `${product.node.title}`;
+    
+    if (handle === "heel-cushion-pads") {
+      description += ` (${selectedColor}, ${selectedThickness})`;
+    } else {
+      description += ` (Size ${selectedSize}`;
+      if (handle === "height-insoles") {
+        description += `, Height ${selectedHeight}`;
+      } else if (handle === "compression-socks") {
+        description += `, Color ${selectedColor}`;
+      }
+      description += ")";
     }
-    description += ") has been added to your cart.";
+    
+    description += " has been added to your cart.";
     
     toast.success("Added to cart", {
       description,
@@ -400,13 +448,31 @@ export default function Product() {
   };
   const handleAddBundle = (quantity: number) => {
     if (!product || !selectedVariant) return;
-    if (!selectedSize) {
+    
+    // Special validation for heel cushion pads
+    if (handle === "heel-cushion-pads") {
+      if (!selectedColor) {
+        toast.error("Please select a color", {
+          description: "Choose your preferred color before adding bundle to cart.",
+          position: "top-center"
+        });
+        return;
+      }
+      if (!selectedThickness) {
+        toast.error("Please select a thickness", {
+          description: "Choose your preferred thickness before adding bundle to cart.",
+          position: "top-center"
+        });
+        return;
+      }
+    } else if (!selectedSize) {
       toast.error("Please select a size", {
         description: "Choose your shoe size before adding bundle to cart.",
         position: "top-center"
       });
       return;
     }
+    
     if (handle === "height-insoles" && !selectedHeight) {
       toast.error("Please select a height", {
         description: "Choose your desired height boost before adding bundle to cart.",
@@ -422,10 +488,24 @@ export default function Product() {
       return;
     }
     
-    const options = [{
-      name: "Size",
-      value: selectedSize
-    }];
+    const options = [];
+    
+    // Add appropriate options based on product type
+    if (handle === "heel-cushion-pads") {
+      options.push({
+        name: "Color",
+        value: selectedColor
+      });
+      options.push({
+        name: "Thickness",
+        value: selectedThickness
+      });
+    } else {
+      options.push({
+        name: "Size",
+        value: selectedSize
+      });
+    }
     
     if (handle === "height-insoles" && selectedHeight) {
       options.push({
@@ -441,11 +521,17 @@ export default function Product() {
       });
     }
     
-    let variantTitle = `${selectedVariant.title} - Size ${selectedSize}`;
-    if (handle === "height-insoles") {
-      variantTitle += ` - ${selectedHeight}`;
-    } else if (handle === "compression-socks") {
-      variantTitle += ` - ${selectedColor}`;
+    let variantTitle = selectedVariant.title;
+    
+    if (handle === "heel-cushion-pads") {
+      variantTitle += ` - ${selectedColor} - ${selectedThickness}`;
+    } else {
+      variantTitle += ` - Size ${selectedSize}`;
+      if (handle === "height-insoles") {
+        variantTitle += ` - ${selectedHeight}`;
+      } else if (handle === "compression-socks") {
+        variantTitle += ` - ${selectedColor}`;
+      }
     }
     variantTitle += ` (Bundle x${quantity})`;
     
@@ -459,13 +545,21 @@ export default function Product() {
     };
     addItem(cartItem);
     
-    let description = `${quantity}x ${product.node.title} (Size ${selectedSize}`;
-    if (handle === "height-insoles") {
-      description += `, Height ${selectedHeight}`;
-    } else if (handle === "compression-socks") {
-      description += `, Color ${selectedColor}`;
+    let description = `${quantity}x ${product.node.title}`;
+    
+    if (handle === "heel-cushion-pads") {
+      description += ` (${selectedColor}, ${selectedThickness})`;
+    } else {
+      description += ` (Size ${selectedSize}`;
+      if (handle === "height-insoles") {
+        description += `, Height ${selectedHeight}`;
+      } else if (handle === "compression-socks") {
+        description += `, Color ${selectedColor}`;
+      }
+      description += ")";
     }
-    description += ") bundle has been added to your cart.";
+    
+    description += " bundle has been added to your cart.";
     
     toast.success("Bundle added to cart", {
       description,
@@ -784,7 +878,7 @@ export default function Product() {
             </p>
 
             {/* Size Selector */}
-            {handle !== "massage-roller" && (
+            {handle !== "massage-roller" && handle !== "heel-cushion-pads" && (
               <div className="space-y-3 py-4">
                 <Label className="text-base font-semibold">
                   {handle === "height-insoles" ? "Select Shoe Size (EU)" : handle === "compression-socks" ? "Select Size" : "Select Size (EU)"}
@@ -805,6 +899,43 @@ export default function Product() {
                   </p>
                 )}
                 <SizeGuide />
+              </div>
+            )}
+
+            {/* Color Selector - For Heel Cushion Pads */}
+            {handle === "heel-cushion-pads" && (
+              <div className="space-y-3 py-4">
+                <Label className="text-base font-semibold">Select Color</Label>
+                <RadioGroup value={selectedColor} onValueChange={setSelectedColor}>
+                  <div className="grid grid-cols-2 gap-3">
+                    {heelCushionColorOptions.map(color => <div key={color}>
+                        <RadioGroupItem value={color} id={`color-${color}`} className="peer sr-only" />
+                        <Label htmlFor={`color-${color}`} className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium">
+                          <span className="text-lg font-semibold">{color}</span>
+                        </Label>
+                      </div>)}
+                  </div>
+                </RadioGroup>
+              </div>
+            )}
+
+            {/* Thickness Selector - For Heel Cushion Pads */}
+            {handle === "heel-cushion-pads" && (
+              <div className="space-y-3 py-4">
+                <Label className="text-base font-semibold">Select Thickness</Label>
+                <RadioGroup value={selectedThickness} onValueChange={setSelectedThickness}>
+                  <div className="grid grid-cols-2 gap-3">
+                    {thicknessOptions.map(thickness => <div key={thickness}>
+                        <RadioGroupItem value={thickness} id={`thickness-${thickness}`} className="peer sr-only" />
+                        <Label htmlFor={`thickness-${thickness}`} className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium">
+                          <span className="text-lg font-semibold">{thickness}</span>
+                        </Label>
+                      </div>)}
+                  </div>
+                </RadioGroup>
+                <p className="text-sm text-muted-foreground">
+                  Choose your preferred cushion thickness for optimal comfort
+                </p>
               </div>
             )}
 
@@ -1132,17 +1263,25 @@ export default function Product() {
       <Footer />
       
       {/* Sticky Size Selection Banner */}
-      {showStickyBanner && !selectedSize && <div className="fixed bottom-0 left-0 right-0 bg-primary text-primary-foreground p-4 shadow-lg z-50 animate-in slide-in-from-bottom">
+      {showStickyBanner && (handle === "heel-cushion-pads" ? (!selectedColor || !selectedThickness) : !selectedSize) && handle !== "massage-roller" && <div className="fixed bottom-0 left-0 right-0 bg-primary text-primary-foreground p-4 shadow-lg z-50 animate-in slide-in-from-bottom">
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-center sm:text-left">
-              <p className="font-bold text-lg">Select your size to continue</p>
-              <p className="text-sm opacity-90">Choose a size above to add to cart</p>
+              <p className="font-bold text-lg">
+                {handle === "heel-cushion-pads" 
+                  ? "Select color and thickness to continue" 
+                  : "Select your size to continue"}
+              </p>
+              <p className="text-sm opacity-90">
+                {handle === "heel-cushion-pads"
+                  ? "Choose options above to add to cart"
+                  : "Choose a size above to add to cart"}
+              </p>
             </div>
             <Button variant="secondary" size="lg" onClick={() => window.scrollTo({
           top: 0,
           behavior: 'smooth'
         })}>
-              Select Size
+              {handle === "heel-cushion-pads" ? "Select Options" : "Select Size"}
             </Button>
           </div>
         </div>}
