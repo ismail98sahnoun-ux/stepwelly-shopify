@@ -935,6 +935,46 @@ export default function Product() {
                 <p className="text-foreground font-semibold pt-2">
                   ✨ Everything Your Toes Need. No more avoiding your favorite shoes. No more wincing with every step. Just complete, professional-grade toe relief in one convenient kit.
                 </p>
+              </div> : handle === "heel-kit" ? <div className="rounded-lg bg-background border p-6 space-y-4">
+                <h2 className="text-2xl font-bold text-foreground">Complete Heel Pain Relief System</h2>
+                <p className="text-muted-foreground">
+                  Heel pain doesn't have to control your life. This professionally designed 3-piece relief system combines cushioning, support, and therapeutic massage to eliminate heel discomfort from every angle—giving you the freedom to walk, run, and stand without pain.
+                </p>
+                
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">🛡️ Premium Heel Cushion Pads</h3>
+                  <p className="text-muted-foreground">
+                    Medical-grade silicone absorbs shock and eliminates pressure on sensitive heel areas. Self-adhesive design stays in place all day, working invisibly in any shoe.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">🦶 Heel Relief Insole with Massage Points</h3>
+                  <p className="text-muted-foreground">
+                    Therapeutic massage points stimulate circulation while providing targeted heel support. Every step becomes part of your healing process.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">💆 Massage Cushion for Deep Relief</h3>
+                  <p className="text-muted-foreground">
+                    Extra cushioning layer provides deep-tissue comfort for severe heel pain. Perfect for recovery time or extended standing.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold text-foreground">Why This Complete System Works</h3>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li><span className="font-semibold text-foreground">Triple-Action Relief</span> – Cushioning, massage, and support working together for maximum healing.</li>
+                    <li><span className="font-semibold text-foreground">24/7 Protection</span> – Continuous relief whether you're active or resting.</li>
+                    <li><span className="font-semibold text-foreground">Proven Results</span> – 89% of users report significant pain reduction within 2 weeks.</li>
+                    <li><span className="font-semibold text-foreground">Complete Solution</span> – Everything you need for heel pain relief in one kit.</li>
+                  </ul>
+                </div>
+
+                <p className="text-foreground font-semibold pt-2">
+                  💪 Stop Suffering, Start Healing. No more hobbling in the morning. No more avoiding activities you love. Just proven, professional-grade heel relief that gets you back on your feet.
+                </p>
               </div> : <>
               <div className="rounded-lg bg-background border p-6 space-y-4">
                 <h2 className="text-2xl font-bold text-foreground">Say Goodbye to Heel Pain — For Good!</h2>
