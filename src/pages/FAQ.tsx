@@ -195,7 +195,7 @@ const FAQ = () => {
                   How do I start a return?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground">
-                  Contact our customer service team at support@stepwelly.com with your order number and reason for return. We'll provide you with a return authorization and shipping instructions. Please note that return shipping costs are the customer's responsibility unless the item is defective.
+                  Contact our customer service team at contact@stepwelly.com with your order number and reason for return. We'll provide you with a return authorization and shipping instructions. Please note that return shipping costs are the customer's responsibility unless the item is defective.
                 </AccordionContent>
               </AccordionItem>
 

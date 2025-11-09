@@ -117,7 +117,7 @@ const Shipping = () => {
               </CardHeader>
               <CardContent className="space-y-3">
                 <p className="text-muted-foreground">
-                  If your package appears to be lost or arrives damaged, please contact us immediately at support@stepwelly.com with your order number and photos of any damage.
+                  If your package appears to be lost or arrives damaged, please contact us immediately at contact@stepwelly.com with your order number and photos of any damage.
                 </p>
                 <p className="text-muted-foreground">
                   We will work with the carrier to resolve the issue and ensure you receive your products.
