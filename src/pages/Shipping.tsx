@@ -2,7 +2,7 @@ import { Navigation } from "@/components/Navigation";
 import { UseCases } from "@/components/UseCases";
 import { Footer } from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Package, Truck, Clock, MapPin, Search } from "lucide-react";
+import { Package, Truck, Clock, MapPin, Search, AlertTriangle } from "lucide-react";
 
 const Shipping = () => {
   return (
@@ -102,7 +102,10 @@ const Shipping = () => {
 
             <Card>
               <CardHeader>
-                <CardTitle>Lost or Damaged Packages</CardTitle>
+                <div className="flex items-center gap-3">
+                  <AlertTriangle className="h-6 w-6 text-primary" />
+                  <CardTitle>Lost or Damaged Packages</CardTitle>
+                </div>
               </CardHeader>
               <CardContent className="space-y-3">
                 <p className="text-muted-foreground">
