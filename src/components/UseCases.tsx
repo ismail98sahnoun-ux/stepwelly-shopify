@@ -1,27 +1,37 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import useCaseAthletic from "@/assets/use-case-athletic.png";
+import useCaseProfessional from "@/assets/use-case-professional.png";
+import useCaseHealthcare from "@/assets/use-case-healthcare.png";
+import useCaseDaily from "@/assets/use-case-daily.png";
+import useCaseWarehouse from "@/assets/use-case-warehouse.png";
 
 const useCases = [
   {
-    title: "Daily Comfort",
-    description: "Perfect for everyday wear and all-day comfort",
-    image: "https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=800&h=600&fit=crop"
-  },
-  {
     title: "Athletic Performance",
     description: "Enhance your workout with superior support",
-    image: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800&h=600&fit=crop"
+    image: useCaseAthletic
   },
   {
     title: "Professional Use",
-    description: "Ideal for those who stand all day",
-    image: "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=800&h=600&fit=crop"
+    description: "Built for demanding work environments",
+    image: useCaseProfessional
   },
   {
-    title: "Active Lifestyle",
-    description: "Built for adventure and exploration",
-    image: "https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&h=600&fit=crop"
+    title: "Healthcare Professionals",
+    description: "All-day comfort for those who care",
+    image: useCaseHealthcare
+  },
+  {
+    title: "Daily Comfort",
+    description: "Perfect for everyday wear and mobility",
+    image: useCaseDaily
+  },
+  {
+    title: "Warehouse & Logistics",
+    description: "Ideal for active, on-your-feet jobs",
+    image: useCaseWarehouse
   }
 ];
 
@@ -46,23 +56,24 @@ export const UseCases = () => {
         </div>
 
         <div className="relative">
-          <div className="overflow-hidden rounded-2xl">
+          <div className="overflow-hidden rounded-2xl shadow-2xl">
             <div 
-              className="flex transition-transform duration-500 ease-in-out"
+              className="flex transition-transform duration-700 ease-out"
               style={{ transform: `translateX(-${currentIndex * 100}%)` }}
             >
               {useCases.map((useCase, index) => (
-                <div key={index} className="min-w-full relative">
-                  <div className="relative h-96 md:h-[500px]">
+                <div key={index} className="min-w-full relative group">
+                  <div className="relative h-96 md:h-[500px] overflow-hidden">
                     <img
                       src={useCase.image}
                       alt={useCase.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-                    <div className="absolute bottom-8 left-8 text-white">
-                      <h3 className="text-3xl md:text-4xl font-bold mb-2">{useCase.title}</h3>
-                      <p className="text-lg opacity-90">{useCase.description}</p>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent transition-opacity duration-500 group-hover:from-black/70" />
+                    <div className="absolute bottom-8 left-8 right-8 text-white transform transition-all duration-500 group-hover:translate-y-[-8px]">
+                      <h3 className="text-3xl md:text-4xl font-bold mb-3 animate-fade-in">{useCase.title}</h3>
+                      <p className="text-lg opacity-90 max-w-xl animate-fade-in">{useCase.description}</p>
+                      <div className="mt-4 w-16 h-1 bg-primary rounded-full transition-all duration-500 group-hover:w-24"></div>
                     </div>
                   </div>
                 </div>
@@ -73,7 +84,7 @@ export const UseCases = () => {
           <Button
             variant="outline"
             size="icon"
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white"
+            className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:shadow-lg z-10"
             onClick={prev}
           >
             <ChevronLeft className="w-6 h-6" />
@@ -82,7 +93,7 @@ export const UseCases = () => {
           <Button
             variant="outline"
             size="icon"
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white"
+            className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:shadow-lg z-10"
             onClick={next}
           >
             <ChevronRight className="w-6 h-6" />
@@ -93,8 +104,10 @@ export const UseCases = () => {
               <button
                 key={index}
                 onClick={() => setCurrentIndex(index)}
-                className={`w-2 h-2 rounded-full transition-all ${
-                  index === currentIndex ? "bg-primary w-8" : "bg-muted-foreground/30"
+                className={`rounded-full transition-all duration-300 hover:scale-110 ${
+                  index === currentIndex 
+                    ? "bg-primary w-8 h-2 shadow-lg" 
+                    : "bg-muted-foreground/30 w-2 h-2 hover:bg-muted-foreground/50"
                 }`}
               />
             ))}
