@@ -52,6 +52,7 @@ import compressionSocksThumb1 from "@/assets/compression-socks-thumb-1.png";
 import compressionSocksThumb2 from "@/assets/compression-socks-thumb-2.png";
 import compressionSocksThumb3 from "@/assets/compression-socks-thumb-3.png";
 import massageInsoleMain from "@/assets/massage-insole-main.png";
+import massageInsoleHero from "@/assets/massage-insole-hero.png";
 import heightInsolesMainImage from "@/assets/height-insoles-main.webp";
 import heightInsolesHero from "@/assets/height-insoles-hero.png";
 import heightInsolesStack from "@/assets/height-insoles-stack.webp";
@@ -457,7 +458,7 @@ export default function Product() {
   let mainImageAlt = "Stepwelly Massage Insole - Main";
   
   if (handle === "massage-insole") {
-    mainImageUrl = massageInsoleMain;
+    mainImageUrl = massageInsoleHero;
     mainImageAlt = "Stepwelly Massage Insole";
   } else if (handle === "plantar-fasciitis-kit") {
     mainImageUrl = kitMainImage;
@@ -542,6 +543,7 @@ export default function Product() {
             <div className="rounded-lg overflow-hidden bg-muted" style={{
             aspectRatio: '1/1'
           }}>
+              {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-contain" />}
             </div>
             {images.length > 1 && <div className="grid grid-cols-3 gap-4">
                 {images.slice(1, 4).map((img, idx) => <div key={idx} onClick={() => setSelectedImage(img)} className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" style={{
