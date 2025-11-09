@@ -30,6 +30,10 @@ export const FAQ = () => {
     {
       question: "Can I track my order?",
       answer: "Absolutely! Once your order ships, you'll receive a tracking number via email so you can monitor your delivery every step of the way."
+    },
+    {
+      question: "Why are your prices so competitive?",
+      answer: "We keep our prices low by not investing heavily in expensive packaging. This allows us to deliver more ecologically and at a cheaper cost, passing the savings directly to you while being kinder to the environment!"
     }
   ];
 
