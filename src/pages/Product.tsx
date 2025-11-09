@@ -45,6 +45,7 @@ import massageRollerDetail from "@/assets/massage-roller-detail.png";
 import massageRollerUses from "@/assets/massage-roller-uses.png";
 import massageRollerScenarios from "@/assets/massage-roller-scenarios.png";
 import heelCushionMainImage from "@/assets/heel-cushion-main.png";
+import heelCushionHero from "@/assets/heel-cushion-hero.png";
 import heelCushionUsage from "@/assets/heel-cushion-usage.png";
 import heelCushionDetail from "@/assets/heel-cushion-detail.png";
 import compressionSocksMainImage from "@/assets/compression-socks-main.png";
@@ -463,6 +464,9 @@ export default function Product() {
   } else if (handle === "plantar-fasciitis-kit") {
     mainImageUrl = kitMainImage;
     mainImageAlt = "Stepwelly Complete Relief Kit - Massage Insole & Roller";
+  } else if (handle === "heel-cushion-pads") {
+    mainImageUrl = heelCushionHero;
+    mainImageAlt = "Stepwelly Heel Cushion Pads";
   } else if (handle === "compression-socks") {
     mainImageUrl = compressionSocksMainImage;
     mainImageAlt = "Stepwelly Compression Socks";
@@ -543,7 +547,7 @@ export default function Product() {
             <div className="rounded-lg overflow-hidden bg-muted" style={{
             aspectRatio: '1/1'
           }}>
-              {selectedImage && handle !== "heel-cushion-pads" && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-contain" />}
+              {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-contain" />}
             </div>
             {images.length > 1 && <div className="grid grid-cols-3 gap-4">
                 {images.slice(1, handle === "heel-cushion-pads" ? 3 : 4).map((img, idx) => <div key={idx} onClick={() => setSelectedImage(img)} className="rounded-lg overflow-hidden bg-muted cursor-pointer hover:opacity-80 transition-opacity" style={{
