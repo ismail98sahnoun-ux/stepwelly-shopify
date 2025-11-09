@@ -1256,8 +1256,8 @@ export default function Product() {
             </Button>
 
             {/* Payment Methods */}
-            <div className="flex justify-center items-center mt-4 opacity-80">
-              <img src={paymentMethods} alt="Accepted payment methods: American Express, Apple Pay, Google Pay, Maestro, Mastercard, Shop Pay, Visa, PayPal" className="h-6" />
+            <div className="flex justify-center items-center mt-4 opacity-90">
+              <img src={paymentMethods} alt="Accepted payment methods: American Express, Apple Pay, Google Pay, Maestro, Mastercard, Shop Pay, Visa, PayPal" className="h-10" />
             </div>
 
             {/* Bundle Offers Section - Now empty, keeping for structure */}
