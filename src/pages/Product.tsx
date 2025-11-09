@@ -863,16 +863,18 @@ export default function Product() {
                 <p className="text-foreground font-semibold pt-2">
                   Order now and experience the Stepprs™ difference—where science meets self-care.
                 </p>
-              </div> : <>
-              <div className="rounded-lg overflow-hidden bg-background border">
+              </div> : handle === "heel-cushion-pads" ? <div className="rounded-lg overflow-hidden bg-background border">
                 <img src={heelArchSupportComparison} alt="Heel Arch Support - Before and After Comparison" className="w-full h-auto object-contain" />
-              </div>
+              </div> : <>
+                <div className="rounded-lg overflow-hidden bg-background border">
+                  <img src={archSupportComparison} alt="Arch Support Before and After Comparison" className="w-full h-auto object-contain" />
+                </div>
                 
-                {/* Black Friday Countdown */}
-                <div className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-6 text-center mt-4 shadow-lg">
+                {/* Black Friday Countdown - Hide for massage-insole */}
+                {handle !== "massage-insole" && <div className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-6 text-center mt-4 shadow-lg">
                   <p className="text-white text-base font-bold mb-3">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
                   <BlackFridayCountdown />
-                </div>
+                </div>}
               </>}
           </div>
           
