@@ -14,11 +14,12 @@ export const Hero = () => {
             <span className="ml-2">Rated 4.8 by 1,000+ customers</span>
           </div>
           
-          <h1 className="text-5xl md:text-6xl font-bold leading-tight">Buy the real comfort With the real price<br />Walking on Air
+          <h1 className="text-5xl md:text-6xl font-bold leading-tight">Buy the real comfort With the real price
+          <br />Walking on Air
           </h1>
           
           <p className="text-xl opacity-90">Stop being SCAMMED 
-Your Feet Deserve Better !</p>
+ Your Feet Deserve Better !</p>
           
           <Button size="lg" variant="secondary" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 font-semibold text-lg px-8" onClick={() => navigate('/product/massage-insole')}>
             SHOP OUR BIGGEST SALE!

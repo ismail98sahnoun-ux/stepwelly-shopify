@@ -6,9 +6,8 @@ export const Footer = () => {
           {/* Brand */}
           <div className="space-y-4">
             <h3 className="text-2xl font-bold">Stepwelly</h3>
-            <p className="text-muted-foreground">
-              Feel like you're walking on air. Premium foot comfort solutions for everyday life.
-            </p>
+            <p className="text-muted-foreground">Buy the real comfort
+ With the real price</p>
           </div>
 
           {/* Quick Links */}
