@@ -1131,8 +1131,8 @@ export default function Product() {
                 <BundleOffer onAddBundle={() => handleAddBundle(5)} originalPrice={handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount)} bundlePrice={handle === "height-insoles" ? 10.99 * 5 * 0.60 : parseFloat(node.priceRange.minVariantPrice.amount) * 5 * 0.60} currencyCode={handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode} quantity={5} discount={40} />
               </div>
               
-              {/* Black Friday Countdown - Show for plantar-fasciitis-kit under bundles */}
-              {handle === "plantar-fasciitis-kit" && <div className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-6 text-center mt-6 shadow-lg">
+              {/* Black Friday Countdown - Show for plantar-fasciitis-kit and toe-kit under bundles */}
+              {(handle === "plantar-fasciitis-kit" || handle === "toe-kit") && <div className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-6 text-center mt-6 shadow-lg">
                   <p className="text-white text-base font-bold mb-3">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
                   <BlackFridayCountdown />
                 </div>}
