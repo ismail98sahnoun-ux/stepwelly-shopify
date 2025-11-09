@@ -68,6 +68,9 @@ import reviewHeight1 from "@/assets/review-height-1.png";
 import reviewHeight2 from "@/assets/review-height-2.png";
 import reviewHeight3 from "@/assets/review-height-3.png";
 import reviewHeight4 from "@/assets/review-height-4.png";
+import reviewRoller1 from "@/assets/review-roller-1.png";
+import reviewRoller2 from "@/assets/review-roller-2.png";
+import reviewRoller3 from "@/assets/review-roller-3.png";
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
     productByHandle(handle: $handle) {
@@ -221,6 +224,45 @@ export default function Product() {
       rating: 5,
       date: "Height Boost: 3.5cm Shoe Size: 43-44",
       content: "They arrived today, I need to try them. The package was excellent, well sealed, and they are just the right size. They can be shortened if they are too big, but for me, it's not necessary.",
+      verified: true
+    }
+  ];
+
+  // Massage roller reviews
+  const massageRollerReviews = [
+    {
+      id: "1",
+      author: "a***r",
+      rating: 5,
+      date: "Color: GRAY",
+      content: "Hard roller with pointed pins. It's solid. I weigh 70 kg and I get on it without any problem.",
+      verified: true,
+      images: [reviewRoller1]
+    },
+    {
+      id: "2",
+      author: "Verified Customer",
+      rating: 5,
+      date: "Color: GRAY",
+      content: "Compact sized foot massager. Very comfortable and simple to use, it touches all points of the foot. It came with minor scratches on one side, which does not affect the effectiveness of the massage.",
+      verified: true,
+      images: [reviewRoller2]
+    },
+    {
+      id: "3",
+      author: "Verified Customer",
+      rating: 5,
+      date: "Color: GRAY",
+      content: "The foot massage roller is a durable and easy-to-use tool designed for muscle relaxation and pain relief. Perfect for yoga and plantar fascia care, it targets pressure points, improves circulation and relieves tension. Compact and lightweight, this manual plastic roller offers an effective massage experience anytime, anywhere.",
+      verified: true,
+      images: [reviewRoller3]
+    },
+    {
+      id: "4",
+      author: "Verified Customer",
+      rating: 5,
+      date: "Color: GRAY",
+      content: "The product arrived on time. A good massage roller. Made with high quality materials. The bumps are firm. It does its job well. It massages the soles well. I am satisfied with everything. Thank you!",
       verified: true
     }
   ];
@@ -1013,7 +1055,7 @@ export default function Product() {
       {/* Reviews Section - Hide for kit products */}
       {!["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && (
         <div className="max-w-7xl mx-auto px-6 pb-16">
-          <ProductReviews reviews={handle === "compression-socks" ? compressionSocksReviews : handle === "height-insoles" ? heightInsolesReviews : undefined} />
+          <ProductReviews reviews={handle === "compression-socks" ? compressionSocksReviews : handle === "height-insoles" ? heightInsolesReviews : handle === "massage-roller" ? massageRollerReviews : undefined} />
         </div>
       )}
       
