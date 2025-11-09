@@ -234,34 +234,34 @@ export default function Product() {
       id: "1",
       author: "a***r",
       rating: 5,
-      date: "Color: GRAY",
+      date: "June 15, 2025",
       content: "Hard roller with pointed pins. It's solid. I weigh 70 kg and I get on it without any problem.",
       verified: true,
       images: [reviewRoller1]
     },
     {
       id: "2",
-      author: "Verified Customer",
+      author: "M***a",
       rating: 5,
-      date: "Color: GRAY",
+      date: "July 8, 2025",
       content: "Compact sized foot massager. Very comfortable and simple to use, it touches all points of the foot. It came with minor scratches on one side, which does not affect the effectiveness of the massage.",
       verified: true,
       images: [reviewRoller2]
     },
     {
       id: "3",
-      author: "Verified Customer",
+      author: "R***d",
       rating: 5,
-      date: "Color: GRAY",
+      date: "August 12, 2025",
       content: "The foot massage roller is a durable and easy-to-use tool designed for muscle relaxation and pain relief. Perfect for yoga and plantar fascia care, it targets pressure points, improves circulation and relieves tension. Compact and lightweight, this manual plastic roller offers an effective massage experience anytime, anywhere.",
       verified: true,
       images: [reviewRoller3]
     },
     {
       id: "4",
-      author: "Verified Customer",
+      author: "K***n",
       rating: 5,
-      date: "Color: GRAY",
+      date: "September 3, 2025",
       content: "The product arrived on time. A good massage roller. Made with high quality materials. The bumps are firm. It does its job well. It massages the soles well. I am satisfied with everything. Thank you!",
       verified: true
     }
