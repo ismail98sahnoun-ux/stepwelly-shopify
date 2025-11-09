@@ -926,6 +926,66 @@ export default function Product() {
           </div>
         </div>
 
+        {/* Massage Roller Benefits Section */}
+        {handle === "massage-roller" && (
+          <div className="mb-16 bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-8 border border-primary/20">
+            <h3 className="text-3xl font-bold text-center mb-8">How to Use Your Massage Roller</h3>
+            <div className="grid md:grid-cols-3 gap-6">
+              <Card className="p-6 hover-scale bg-background/80 backdrop-blur">
+                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4 mx-auto">
+                  <span className="text-3xl">1️⃣</span>
+                </div>
+                <h4 className="text-xl font-bold mb-3 text-center">Warm Up</h4>
+                <p className="text-muted-foreground text-center">
+                  Start with light pressure, rolling slowly back and forth for 30 seconds to warm up the muscles
+                </p>
+              </Card>
+              
+              <Card className="p-6 hover-scale bg-background/80 backdrop-blur">
+                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4 mx-auto">
+                  <span className="text-3xl">2️⃣</span>
+                </div>
+                <h4 className="text-xl font-bold mb-3 text-center">Target Areas</h4>
+                <p className="text-muted-foreground text-center">
+                  Focus on tight spots by applying moderate pressure for 1-2 minutes, breathing deeply throughout
+                </p>
+              </Card>
+              
+              <Card className="p-6 hover-scale bg-background/80 backdrop-blur">
+                <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mb-4 mx-auto">
+                  <span className="text-3xl">3️⃣</span>
+                </div>
+                <h4 className="text-xl font-bold mb-3 text-center">Daily Routine</h4>
+                <p className="text-muted-foreground text-center">
+                  Use 5-10 minutes daily for best results. Perfect after workouts, long days, or before bed
+                </p>
+              </Card>
+            </div>
+            
+            <div className="mt-8 pt-8 border-t border-primary/20">
+              <h4 className="text-2xl font-bold text-center mb-6">Perfect For</h4>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="text-center p-4 rounded-lg bg-background/60 backdrop-blur">
+                  <div className="text-3xl mb-2">🏃</div>
+                  <p className="font-semibold">Athletes</p>
+                </div>
+                <div className="text-center p-4 rounded-lg bg-background/60 backdrop-blur">
+                  <div className="text-3xl mb-2">💼</div>
+                  <p className="font-semibold">Office Workers</p>
+                </div>
+                <div className="text-center p-4 rounded-lg bg-background/60 backdrop-blur">
+                  <div className="text-3xl mb-2">🧘</div>
+                  <p className="font-semibold">Yoga Lovers</p>
+                </div>
+                <div className="text-center p-4 rounded-lg bg-background/60 backdrop-blur">
+                  <div className="text-3xl mb-2">👟</div>
+                  <p className="font-semibold">Active Lifestyles</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Product Details Tabs */}
         <div className="mb-16">
           <Tabs defaultValue="details" className="w-full">
