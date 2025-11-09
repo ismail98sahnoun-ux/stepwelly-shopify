@@ -738,36 +738,44 @@ export default function Product() {
             
             {/* Height Insoles Description */}
             {handle === "height-insoles" ? (
-              <div className="rounded-lg bg-background border p-6 space-y-4">
-                <h2 className="text-2xl font-bold text-foreground">Gain Height, Boost Confidence</h2>
-                <p className="text-muted-foreground">
-                  Tired of feeling short? Want to add a few inches to your stature? Our Invisible Height Increase Insoles are the discreet solution you've been looking for.
-                </p>
+              <>
+                <div className="rounded-lg bg-background border p-6 space-y-4">
+                  <h2 className="text-2xl font-bold text-foreground">Gain Height, Boost Confidence</h2>
+                  <p className="text-muted-foreground">
+                    Tired of feeling short? Want to add a few inches to your stature? Our Invisible Height Increase Insoles are the discreet solution you've been looking for.
+                  </p>
+                  
+                  <div className="space-y-3">
+                    <h3 className="text-xl font-semibold text-foreground">Designed for Comfort and Confidence:</h3>
+                    <ul className="space-y-2 text-muted-foreground">
+                      <li><span className="font-semibold text-foreground">Effortless Height Boost:</span> Gain 1.5-3.5cm of height naturally and comfortably.</li>
+                      <li><span className="font-semibold text-foreground">Invisible Design:</span> Seamlessly integrate into your shoes for a discreet boost.</li>
+                      <li><span className="font-semibold text-foreground">Superior Comfort:</span> Crafted with premium memory foam for exceptional cushioning and support.</li>
+                      <li><span className="font-semibold text-foreground">Breathable & Odor-Resistant:</span> Keeps your feet cool and dry throughout the day.</li>
+                      <li><span className="font-semibold text-foreground">Customizable Fit:</span> Easily trim the insoles to perfectly fit your shoes.</li>
+                    </ul>
+                  </div>
+
+                  <div className="space-y-3">
+                    <h3 className="text-xl font-semibold text-foreground">Experience the difference:</h3>
+                    <ul className="space-y-2 text-muted-foreground">
+                      <li><span className="font-semibold text-foreground">Increased Confidence:</span> Stand taller and feel more confident in any situation.</li>
+                      <li><span className="font-semibold text-foreground">Improved Posture:</span> Better posture can lead to improved overall health and well-being.</li>
+                      <li><span className="font-semibold text-foreground">Enhanced Comfort:</span> Enjoy all-day comfort and support with our premium insoles.</li>
+                    </ul>
+                  </div>
+
+                  <p className="text-foreground font-semibold pt-2">
+                    Don't wait any longer! Order your Height Increase Insoles today and unlock your full potential.
+                  </p>
+                </div>
                 
-                <div className="space-y-3">
-                  <h3 className="text-xl font-semibold text-foreground">Designed for Comfort and Confidence:</h3>
-                  <ul className="space-y-2 text-muted-foreground">
-                    <li><span className="font-semibold text-foreground">Effortless Height Boost:</span> Gain 1.5-3.5cm of height naturally and comfortably.</li>
-                    <li><span className="font-semibold text-foreground">Invisible Design:</span> Seamlessly integrate into your shoes for a discreet boost.</li>
-                    <li><span className="font-semibold text-foreground">Superior Comfort:</span> Crafted with premium memory foam for exceptional cushioning and support.</li>
-                    <li><span className="font-semibold text-foreground">Breathable & Odor-Resistant:</span> Keeps your feet cool and dry throughout the day.</li>
-                    <li><span className="font-semibold text-foreground">Customizable Fit:</span> Easily trim the insoles to perfectly fit your shoes.</li>
-                  </ul>
+                {/* Black Friday Countdown for Height Insoles only */}
+                <div className="bg-gradient-to-r from-red-600 to-orange-600 rounded-lg p-6 text-center mt-4 shadow-lg">
+                  <p className="text-white text-base font-bold mb-3">🔥 EARLY BLACK FRIDAY SALE ENDS IN</p>
+                  <BlackFridayCountdown />
                 </div>
-
-                <div className="space-y-3">
-                  <h3 className="text-xl font-semibold text-foreground">Experience the difference:</h3>
-                  <ul className="space-y-2 text-muted-foreground">
-                    <li><span className="font-semibold text-foreground">Increased Confidence:</span> Stand taller and feel more confident in any situation.</li>
-                    <li><span className="font-semibold text-foreground">Improved Posture:</span> Better posture can lead to improved overall health and well-being.</li>
-                    <li><span className="font-semibold text-foreground">Enhanced Comfort:</span> Enjoy all-day comfort and support with our premium insoles.</li>
-                  </ul>
-                </div>
-
-                <p className="text-foreground font-semibold pt-2">
-                  Don't wait any longer! Order your Height Increase Insoles today and unlock your full potential.
-                </p>
-              </div>
+              </>
             ) : handle === "compression-socks" ? (
               <div className="rounded-lg bg-background border p-6 space-y-4">
                 <h2 className="text-2xl font-bold text-foreground">Is Ankle Pain Holding You Back?</h2>
