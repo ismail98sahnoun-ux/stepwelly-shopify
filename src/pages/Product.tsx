@@ -48,6 +48,7 @@ import heelCushionDetail from "@/assets/heel-cushion-detail.png";
 import compressionSocksMainImage from "@/assets/compression-socks-main.png";
 import compressionSocksDetail from "@/assets/compression-socks-detail.webp";
 import compressionSocksHiking from "@/assets/compression-socks-hiking.webp";
+import massageInsoleMain from "@/assets/massage-insole-main.png";
 import compressionSocksOutdoor from "@/assets/compression-socks-outdoor.webp";
 import heightInsolesMainImage from "@/assets/height-insoles-main.webp";
 import heightInsolesHero from "@/assets/height-insoles-hero.png";
@@ -445,7 +446,10 @@ export default function Product() {
   let mainImageUrl = insoleMainImage;
   let mainImageAlt = "Stepwelly Massage Insole - Main";
   
-  if (handle === "plantar-fasciitis-kit") {
+  if (handle === "massage-insole") {
+    mainImageUrl = massageInsoleMain;
+    mainImageAlt = "Stepwelly Massage Insole";
+  } else if (handle === "plantar-fasciitis-kit") {
     mainImageUrl = kitMainImage;
     mainImageAlt = "Stepwelly Complete Relief Kit - Massage Insole & Roller";
   } else if (handle === "compression-socks") {
