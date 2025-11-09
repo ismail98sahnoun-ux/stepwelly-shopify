@@ -56,6 +56,7 @@ import compressionSocksThumb2 from "@/assets/compression-socks-thumb-2.png";
 import compressionSocksThumb3 from "@/assets/compression-socks-thumb-3.png";
 import massageInsoleMain from "@/assets/massage-insole-main.png";
 import massageInsoleHero from "@/assets/massage-insole-hero.png";
+import massageInsoleComparison from "@/assets/massage-insole-comparison.png";
 import heightInsolesMainImage from "@/assets/height-insoles-main.webp";
 import heightInsolesHero from "@/assets/height-insoles-hero.png";
 import heightInsolesStack from "@/assets/height-insoles-stack.webp";
@@ -862,6 +863,12 @@ export default function Product() {
                 <p className="text-foreground font-semibold pt-2">
                   Order now and experience the Stepprs™ difference—where science meets self-care.
                 </p>
+              </div> : handle === "massage-insole" ? <div className="rounded-lg overflow-hidden bg-background border">
+                <img 
+                  src={massageInsoleComparison} 
+                  alt="Massage Insole Before and After Comparison" 
+                  className="w-full h-auto"
+                />
               </div> : <>
               <div className="rounded-lg bg-background border p-6 space-y-4">
                 <h2 className="text-2xl font-bold text-foreground">Say Goodbye to Heel Pain — For Good!</h2>
