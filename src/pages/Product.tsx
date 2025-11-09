@@ -1325,7 +1325,7 @@ export default function Product() {
                   <p>• Free standard shipping on all orders</p>
                   <p>• Expedited shipping available at checkout</p>
                   <p>• Orders typically ship within 1-2 business days</p>
-                  <p>• Delivery time: 3-7 business days</p>
+                  <p>• Delivery time: 5-10 business days</p>
                 </div>
                 
                 <h3 className="text-2xl font-bold mb-4 mt-8">Returns & Exchanges</h3>
