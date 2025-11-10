@@ -1797,16 +1797,13 @@ export default function Product() {
                   </div>
                   <div className="flex border-b pb-3">
                     <span className="font-semibold w-48">Color Options:</span>
-                    <span className="text-muted-foreground">Black, Blue, Gray</span>
+                    <span className="text-muted-foreground">Black, Orange, Grey</span>
                   </div>
                   <div className="flex border-b pb-3">
                     <span className="font-semibold w-48">Care Instructions:</span>
                     <span className="text-muted-foreground">Wipe clean with damp cloth</span>
                   </div>
-                  <div className="flex pb-3">
-                    <span className="font-semibold w-48">Warranty:</span>
-                    <span className="text-muted-foreground">1 Year Limited Warranty</span>
-                  </div>
+                  
                 </div>
               </Card>
             </TabsContent>
