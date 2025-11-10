@@ -2037,7 +2037,11 @@ export default function Product() {
             <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto mb-8">
               <TabsTrigger value="details">Details</TabsTrigger>
               <TabsTrigger value="specifications">Specifications</TabsTrigger>
-              <TabsTrigger value="shipping">Shipping/Returns</TabsTrigger>
+              <TabsTrigger value="shipping">
+                Shipping
+                <br />
+                Returns
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="details" className="space-y-4">
