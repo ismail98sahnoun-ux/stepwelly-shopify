@@ -773,7 +773,7 @@ export default function Product() {
                   {images.map((img, idx) => <CarouselItem key={idx}>
                       <div style={{
                   aspectRatio: "4/3"
-                }} className="overflow-hidden bg-[#e96100] rounded-sm">
+                }} className="overflow-hidden bg-[#e96100] rounded-none">
                         <img src={img.url} alt={img.altText || `Product image ${idx + 1}`} className="max-w-full max-h-full " />
                       </div>
                     </CarouselItem>)}
