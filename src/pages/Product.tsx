@@ -402,7 +402,7 @@ export default function Product() {
       });
       return;
     }
-    if (handle === "compression-socks" && !selectedColor) {
+    if ((handle === "compression-socks" || hasInsoles) && !selectedColor) {
       toast.error("Please select a color", {
         description: "Choose your preferred color before adding to cart.",
         position: "top-center"
@@ -433,7 +433,7 @@ export default function Product() {
         value: selectedHeight
       });
     }
-    if (handle === "compression-socks" && selectedColor) {
+    if ((handle === "compression-socks" || hasInsoles) && selectedColor) {
       options.push({
         name: "Color",
         value: selectedColor
@@ -446,7 +446,8 @@ export default function Product() {
       variantTitle += ` - Size ${selectedSize}`;
       if (handle === "height-insoles") {
         variantTitle += ` - ${selectedHeight}`;
-      } else if (handle === "compression-socks") {
+      }
+      if (handle === "compression-socks" || hasInsoles) {
         variantTitle += ` - ${selectedColor}`;
       }
     }
@@ -470,7 +471,8 @@ export default function Product() {
       description += ` (Size ${selectedSize}`;
       if (handle === "height-insoles") {
         description += `, Height ${selectedHeight}`;
-      } else if (handle === "compression-socks") {
+      }
+      if (handle === "compression-socks" || hasInsoles) {
         description += `, Color ${selectedColor}`;
       }
       description += ")";
@@ -1144,7 +1146,22 @@ export default function Product() {
               </div>}
 
             {/* Color Selector - For Insole Products and Compression Socks */}
-            {hasInsoles || handle === "compression-socks"}
+            {(hasInsoles || handle === "compression-socks") && <div className="space-y-3 py-4">
+                <Label className="text-base font-semibold">Select Color</Label>
+                <RadioGroup value={selectedColor} onValueChange={setSelectedColor}>
+                  <div className="grid grid-cols-3 gap-3">
+                    {(handle === "compression-socks" ? socksColorOptions : hasInsoles && (handle === "plantar-fasciitis-kit" || handle === "toe-kit" || handle === "heel-kit") ? heelKitColorOptions : insoleColorOptions).map(color => <div key={color}>
+                        <RadioGroupItem value={color} id={`color-${color}`} className="peer sr-only" />
+                        <Label htmlFor={`color-${color}`} className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium">
+                          <span className="text-lg font-semibold">{color}</span>
+                        </Label>
+                      </div>)}
+                  </div>
+                </RadioGroup>
+                <p className="text-sm text-muted-foreground">
+                  Choose your preferred color
+                </p>
+              </div>}
 
             {/* Height Selector - Only for Height Insoles */}
             {handle === "height-insoles" && <div className="space-y-3 py-4">
