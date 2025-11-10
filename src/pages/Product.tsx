@@ -779,34 +779,22 @@ export default function Product() {
               </Carousel>}
             
             {/* Reviews Banner */}
-            {!["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && (
-              <div 
-                onClick={() => {
-                  const reviewsSection = document.getElementById('reviews-section');
-                  reviewsSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-                className="mt-4 cursor-pointer hover:scale-[1.02] transition-transform"
-              >
-                <Card className="p-4 bg-gradient-to-r from-primary/5 to-primary/10 border-primary/20">
+            {!["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && <div onClick={() => {
+            const reviewsSection = document.getElementById('reviews-section');
+            reviewsSection?.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }} className="mt-4 cursor-pointer hover:scale-[1.02] transition-transform">
+                <Card className="p-4 bg-gradient-to-r from-primary/5 to-primary/10 border-primary/20 rounded-none py-0 mx-[10px] my-0">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <div className="flex">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            className="w-5 h-5 fill-yellow-400 text-yellow-400"
-                          />
-                        ))}
+                        {[...Array(5)].map((_, i) => <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />)}
                       </div>
                       <div>
                         <p className="font-bold text-lg">5.0</p>
-                        <p className="text-sm text-muted-foreground">
-                          {handle === "compression-socks" ? "5 reviews" : 
-                           handle === "height-insoles" ? "4 reviews" : 
-                           handle === "massage-roller" ? "4 reviews" : 
-                           handle === "heel-cushion-pads" ? "4 reviews" : 
-                           "5 reviews"}
-                        </p>
+                        
                       </div>
                     </div>
                     <Button variant="ghost" size="sm" className="text-primary">
@@ -814,8 +802,7 @@ export default function Product() {
                     </Button>
                   </div>
                 </Card>
-              </div>
-            )}
+              </div>}
             
             {/* Height Insoles Description */}
             {handle === "height-insoles" ? <>
@@ -1084,7 +1071,7 @@ export default function Product() {
           {/* Product Info */}
           <div className="space-y-6">
             <div>
-              <h1 className="text-4xl font-bold mb-2">{node.title}</h1>
+              <h1 className="text-4xl font-bold mb-2 py-0">{node.title}</h1>
               {handle === "height-insoles" ? <div className="flex items-center gap-3 flex-wrap">
                   <div className="text-3xl font-bold text-primary">
                     €10,99
