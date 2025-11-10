@@ -2032,7 +2032,7 @@ export default function Product() {
         )}
 
         {/* Product Details Tabs */}
-        <div className="mb-16">
+        <div className="mb-14">
           <Tabs defaultValue="details" className="w-full">
             <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto mb-8">
               <TabsTrigger value="details">Details</TabsTrigger>
