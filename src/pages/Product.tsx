@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
-import { Loader2, ArrowLeft, Check, Package, Truck, Shield } from "lucide-react";
+import { Loader2, ArrowLeft, Check, Package, Truck, Shield, Star } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { ProductReviews } from "@/components/ProductReviews";
@@ -777,6 +777,45 @@ export default function Product() {
                 <CarouselPrevious className="left-2" />
                 <CarouselNext className="right-2" />
               </Carousel>}
+            
+            {/* Reviews Banner */}
+            {!["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && (
+              <div 
+                onClick={() => {
+                  const reviewsSection = document.getElementById('reviews-section');
+                  reviewsSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="mt-4 cursor-pointer hover:scale-[1.02] transition-transform"
+              >
+                <Card className="p-4 bg-gradient-to-r from-primary/5 to-primary/10 border-primary/20">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="flex">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            className="w-5 h-5 fill-yellow-400 text-yellow-400"
+                          />
+                        ))}
+                      </div>
+                      <div>
+                        <p className="font-bold text-lg">5.0</p>
+                        <p className="text-sm text-muted-foreground">
+                          {handle === "compression-socks" ? "5 reviews" : 
+                           handle === "height-insoles" ? "4 reviews" : 
+                           handle === "massage-roller" ? "4 reviews" : 
+                           handle === "heel-cushion-pads" ? "4 reviews" : 
+                           "5 reviews"}
+                        </p>
+                      </div>
+                    </div>
+                    <Button variant="ghost" size="sm" className="text-primary">
+                      See all reviews →
+                    </Button>
+                  </div>
+                </Card>
+              </div>
+            )}
             
             {/* Height Insoles Description */}
             {handle === "height-insoles" ? <>
@@ -1676,7 +1715,7 @@ export default function Product() {
       <SaleCTA />
 
       {/* Reviews Section - Hide for kit products */}
-      {!["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && <div className="max-w-7xl mx-auto px-6 pb-16">
+      {!["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && <div id="reviews-section" className="max-w-7xl mx-auto px-6 pb-16">
           <ProductReviews reviews={handle === "compression-socks" ? compressionSocksReviews : handle === "height-insoles" ? heightInsolesReviews : handle === "massage-roller" ? massageRollerReviews : handle === "heel-cushion-pads" ? heelCushionReviews : undefined} />
         </div>}
       
