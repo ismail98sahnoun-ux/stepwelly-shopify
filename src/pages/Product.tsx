@@ -770,9 +770,9 @@ export default function Product() {
             {isMobile && <Carousel className="w-full">
                 <CarouselContent>
                   {images.map((img, idx) => <CarouselItem key={idx}>
-                      <div className="rounded-lg overflow-hidden bg-muted" style={{
+                      <div style={{
                   aspectRatio: "4/3"
-                }}>
+                }} className="rounded-lg overflow-hidden bg-[#892800]">
                         <img src={img.url} alt={img.altText || `Product image ${idx + 1}`} className="max-w-full max-h-full " />
                       </div>
                     </CarouselItem>)}
