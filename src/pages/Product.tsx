@@ -2034,14 +2034,10 @@ export default function Product() {
         {/* Product Details Tabs */}
         <div className="mb-14">
           <Tabs defaultValue="details" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 max-w-4xl mx-auto mb-8 bg-gray-200 items-stretch">
-              <TabsTrigger className="flex items-center justify-center h-full px-6 py-4 text-lg" value="details">
-                Details
-              </TabsTrigger>
-              <TabsTrigger className="flex items-center justify-center h-full px-6 py-4 text-lg" value="specifications">
-                Specifications
-              </TabsTrigger>
-              <TabsTrigger className="flex items-center justify-center h-full px-6 py-4 text-lg" value="shipping">
+            <TabsList className="grid w-full grid-cols-3 max-w-4xl mx-auto mb-8">
+              <TabsTrigger value="details">Details</TabsTrigger>
+              <TabsTrigger value="specifications">Specifications</TabsTrigger>
+              <TabsTrigger value="shipping">
                 Shipping
                 <br />
                 Returns
