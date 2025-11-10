@@ -22,7 +22,8 @@ export const Hero = () => {
 
           <h1 className="text-5xl md:text-6xl font-bold leading-tight">Buy the real comfort With the real price</h1>
 
-          <p className="text-xl opacity-90">Stop being SCAMMED   Your Feet Deserve Better !</p>
+          <p className="text-xl opacity-90">Stop being SCAMMED</p>
+          <p className="text-xl opacity-90">Your Feet Deserve Better !</p>
 
           <Button
             size="lg"
