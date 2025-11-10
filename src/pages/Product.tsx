@@ -1263,37 +1263,37 @@ export default function Product() {
             }} className="w-full">
                 <CarouselContent className="-ml-2 md:-ml-4">
                   <CarouselItem className="pl-2 md:pl-4 basis-full md:basis-1/4">
-                    <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                    <div className="relative w-full aspect-[4/5] overflow-hidden rounded-lg border border-border">
                       <video src={carouselVideo1} autoPlay loop muted playsInline className="w-full h-full object-cover" />
                     </div>
                   </CarouselItem>
                   <CarouselItem className="pl-2 md:pl-4 basis-full md:basis-1/4">
-                    <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                    <div className="relative w-full aspect-[4/5] overflow-hidden rounded-lg border border-border">
                       <img src={carouselImage3} alt="Person holding insoles" className="w-full h-full object-cover" />
                     </div>
                   </CarouselItem>
                   <CarouselItem className="pl-2 md:pl-4 basis-full md:basis-1/4">
-                    <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                    <div className="relative w-full aspect-[4/5] overflow-hidden rounded-lg border border-border">
                       <video src={carouselVideo2} autoPlay loop muted playsInline className="w-full h-full object-cover" />
                     </div>
                   </CarouselItem>
                   <CarouselItem className="pl-2 md:pl-4 basis-full md:basis-1/4">
-                    <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                    <div className="relative w-full aspect-[4/5] overflow-hidden rounded-lg border border-border">
                       <img src={carouselImage1} alt="Warehouse worker with safety gear" className="w-full h-full object-cover" />
                     </div>
                   </CarouselItem>
                   <CarouselItem className="pl-2 md:pl-4 basis-full md:basis-1/4">
-                    <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                    <div className="relative w-full aspect-[4/5] overflow-hidden rounded-lg border border-border">
                       <video src={carouselVideo3} autoPlay loop muted playsInline className="w-full h-full object-cover" />
                     </div>
                   </CarouselItem>
                   <CarouselItem className="pl-2 md:pl-4 basis-full md:basis-1/4">
-                    <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                    <div className="relative w-full aspect-[4/5] overflow-hidden rounded-lg border border-border">
                       <img src={carouselImage2} alt="Warehouse worker at desk" className="w-full h-full object-cover" />
                     </div>
                   </CarouselItem>
                   <CarouselItem className="pl-2 md:pl-4 basis-full md:basis-1/4">
-                    <div className="relative w-full aspect-[2/3] overflow-hidden rounded-md border border-border">
+                    <div className="relative w-full aspect-[4/5] overflow-hidden rounded-lg border border-border">
                       <video src={carouselVideo4} autoPlay loop muted playsInline className="w-full h-full object-cover" />
                     </div>
                   </CarouselItem>
