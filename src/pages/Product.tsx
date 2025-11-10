@@ -774,7 +774,7 @@ export default function Product() {
                       <div style={{
                   aspectRatio: "4/3"
                 }} className="overflow-hidden bg-[#e96100] rounded">
-                        <img src={img.url} alt={img.altText || `Product image ${idx + 1}`} className="max-h-fit " />
+                        <img src={img.url} alt={img.altText || `Product image ${idx + 1}`} className="w-full h-full object-contain" />
                       </div>
                     </CarouselItem>)}
                 </CarouselContent>
