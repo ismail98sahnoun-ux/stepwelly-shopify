@@ -91,7 +91,7 @@ import carouselImage2 from "@/assets/carousel-image-2.png";
 import carouselImage3 from "@/assets/carousel-image-3.png";
 import massageinsolex1 from "@/assets/image-insoleX1.png";
 import massageinsolex2 from "@/assets/image-insoleX2.png";
-import massageinsolex2 from "@/assets/image-insoleX3.png";
+import massageinsolex3 from "@/assets/image-insoleX3.png";
 
 const PRODUCT_QUERY = `
   query GetProduct($handle: String!) {
