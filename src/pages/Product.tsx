@@ -1101,10 +1101,13 @@ export default function Product() {
               </div>
             ) : handle === "massage-insole" ? (
               <div className="rounded-lg overflow-hidden bg-background border hidden md:block">
-                <img
-                  src={massageInsoleComparison}
-                  alt="Massage Insole Before and After Comparison"
-                  className="w-full h-auto"
+                <video
+                  src={videomassageinsole}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-full object-cover"
                 />
               </div>
             ) : handle === "plantar-fasciitis-kit" ? (
