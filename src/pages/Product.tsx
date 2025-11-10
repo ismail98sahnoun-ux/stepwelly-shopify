@@ -2123,7 +2123,7 @@ export default function Product() {
               <Card className="p-6 bg-gradient-to-br from-orange-600/10 to-orange-700/20 border-orange-600/30">
                 <div className="aspect-square rounded-lg bg-orange-600/20 mb-4 flex items-center justify-center">
                   <img
-                    src={massageinsolex2}
+                    src={massageInsoleComparison}
                     alt="Massage Insole Before and After Comparison"
                     className="w-full h-auto"
                   />{" "}
@@ -2149,7 +2149,7 @@ export default function Product() {
               <Card className="p-6 bg-gradient-to-br from-orange-600/10 to-orange-700/20 border-orange-600/30">
                 <div className="aspect-square rounded-lg bg-orange-600/20 mb-4 flex items-center justify-center">
                   <img
-                    src={massageinsolex3}
+                    src={massageInsoleComparison}
                     alt="Massage Insole Before and After Comparison"
                     className="w-full h-auto"
                   />{" "}
