@@ -1779,10 +1779,13 @@ export default function Product() {
               {/* Product Description Images/Text - Mobile only, shown after Black Friday Countdown */}
               {handle === "massage-insole" && (
                 <div className="rounded-lg overflow-hidden bg-background border md:hidden mt-6">
-                  <img
-                    src={massageInsoleComparison}
-                    alt="Massage Insole Before and After Comparison"
-                    className="w-full h-auto"
+                  <video
+                    src={videomassageinsole}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    className="w-full h-full object-cover"
                   />
                 </div>
               )}
