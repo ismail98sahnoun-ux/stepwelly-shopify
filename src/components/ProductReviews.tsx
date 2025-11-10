@@ -34,7 +34,7 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
       date: "March 12, 2025",
       content: "The cushion is really nice. Now, it's time for Daiso. It seems that it's not necessary.",
       verified: true,
-      images: [review1, review2]
+      images: [review1],
     },
     {
       id: "2",
@@ -43,7 +43,7 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
       date: "April 8, 2025",
       content: "I am very satisfied with my insoles, good thickness to not feel the ground thank you very much",
       verified: true,
-      images: [review3, review4]
+      images: [review3, review2],
     },
     {
       id: "3",
@@ -52,7 +52,7 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
       date: "May 27, 2025",
       content: "Real latex insoles. This is not the first time I order them, I highly recommend them.",
       verified: true,
-      images: [review5]
+      images: [review4],
     },
     {
       id: "4",
@@ -61,17 +61,18 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
       date: "August 23, 2025",
       content: "Really comfortable, I can't say much else.....",
       verified: true,
-      images: [review6]
+      images: [review5, review6],
     },
     {
       id: "5",
       author: "E***v",
       rating: 5,
       date: "June 19, 2025",
-      content: "There is no smell. The color is beautiful. The material is soft and different from the usual rubber or foam. I will take more. I recommend buying.",
+      content:
+        "There is no smell. The color is beautiful. The material is soft and different from the usual rubber or foam. I will take more. I recommend buying.",
       verified: true,
-      images: [review7, review8]
-    }
+      images: [review7, review8],
+    },
   ];
 
   const displayReviews = reviews.length > 0 ? reviews : defaultReviews;
@@ -88,18 +89,14 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
                 <Star
                   key={i}
                   className={`w-5 h-5 ${
-                    i < Math.round(averageRating)
-                      ? "fill-yellow-400 text-yellow-400"
-                      : "text-gray-300"
+                    i < Math.round(averageRating) ? "fill-yellow-400 text-yellow-400" : "text-gray-300"
                   }`}
                 />
               ))}
             </div>
             <span className="text-lg font-semibold">{averageRating.toFixed(1)}</span>
           </div>
-          <span className="text-muted-foreground">
-            Based on {displayReviews.length} reviews
-          </span>
+          <span className="text-muted-foreground">Based on {displayReviews.length} reviews</span>
         </div>
       </div>
 
@@ -111,7 +108,10 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
                 <div className="flex items-center gap-3">
                   <Avatar>
                     <AvatarFallback>
-                      {review.author.split(' ').map(n => n[0]).join('')}
+                      {review.author
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")}
                     </AvatarFallback>
                   </Avatar>
                   <div>
@@ -130,17 +130,13 @@ export const ProductReviews = ({ reviews = [] }: ProductReviewsProps) => {
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className={`w-4 h-4 ${
-                        i < review.rating
-                          ? "fill-yellow-400 text-yellow-400"
-                          : "text-gray-300"
-                      }`}
+                      className={`w-4 h-4 ${i < review.rating ? "fill-yellow-400 text-yellow-400" : "text-gray-300"}`}
                     />
                   ))}
                 </div>
               </div>
               <p className="text-foreground leading-relaxed">{review.content}</p>
-              
+
               {review.images && review.images.length > 0 && (
                 <div className="flex gap-2 flex-wrap mt-4">
                   {review.images.map((img, idx) => (
