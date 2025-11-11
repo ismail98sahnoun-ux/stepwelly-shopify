@@ -1195,13 +1195,12 @@ export default function Product() {
           </div>
 
           {/* Product Info */}
-          <div className="space-y-6">
 <div className="space-y-6">
   <div>
     <h1 className="text-4xl font-bold mb-2 py-0">{node.title}</h1>
 
     <div className="flex items-center gap-3 flex-wrap">
-      {/* Current Price */}
+      {/* Main Price */}
       <div className="text-3xl font-bold text-primary">
         {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
         {selectedVariant
@@ -1209,7 +1208,7 @@ export default function Product() {
           : parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
       </div>
 
-      {/* Strike-through Price (always visible) */}
+      {/* Strike-through Price */}
       <div className="text-2xl text-muted-foreground line-through">
         {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
         {selectedVariant
@@ -1224,6 +1223,7 @@ export default function Product() {
       </div>
     </div>
   </div>
+</div>
 
 
             {/* Description - Desktop only */}
