@@ -2048,6 +2048,48 @@ export default function Product() {
               </TabsTrigger>
             </TabsList>
 
+            {/* Reviews Banner */}
+            {!["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && (
+              <div
+                onClick={() => {
+                  const reviewsSection = document.getElementById("reviews-section");
+                  reviewsSection?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  });
+                }}
+                className="max-w-4xl mx-auto mb-8 cursor-pointer hover:scale-[1.02] transition-transform"
+              >
+                <Card className="p-4 bg-gradient-to-r from-primary/5 to-primary/10 border-primary/20">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="flex">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
+                        ))}
+                      </div>
+                      <div className="flex flex-col">
+                        <span className="font-semibold text-lg">5.0</span>
+                        <span className="text-sm text-muted-foreground">
+                          {handle === "compression-socks"
+                            ? compressionSocksReviews.length
+                            : handle === "height-insoles"
+                              ? heightInsolesReviews.length
+                              : handle === "massage-roller"
+                                ? massageRollerReviews.length
+                                : handle === "heel-cushion-pads"
+                                  ? heelCushionReviews.length
+                                  : 5}{" "}
+                          Reviews
+                        </span>
+                      </div>
+                    </div>
+                    <span className="text-sm text-primary font-medium">View All →</span>
+                  </div>
+                </Card>
+              </div>
+            )}
+
             <TabsContent value="details" className="space-y-4">
               <Card className="p-6">
                 <h3 className="text-2xl font-bold mb-4">Product Details</h3>
