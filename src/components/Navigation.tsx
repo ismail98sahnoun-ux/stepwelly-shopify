@@ -20,6 +20,8 @@ export const Navigation = () => {
         <div className="hidden md:flex items-center gap-6">
           <NavLink to="/">Home</NavLink>
           <NavLink to="/products">Products</NavLink>
+          <NavLink to="/about">About Us</NavLink>
+          <NavLink to="/faq">FAQ</NavLink>
           <NavLink to="/contact">Contact</NavLink>
         </div>
         
@@ -48,6 +50,20 @@ export const Navigation = () => {
                   onClick={() => setIsOpen(false)}
                 >
                   Products
+                </Link>
+                <Link 
+                  to="/about" 
+                  className="text-lg font-medium hover:text-primary transition-colors"
+                  onClick={() => setIsOpen(false)}
+                >
+                  About Us
+                </Link>
+                <Link 
+                  to="/faq" 
+                  className="text-lg font-medium hover:text-primary transition-colors"
+                  onClick={() => setIsOpen(false)}
+                >
+                  FAQ
                 </Link>
                 <Link 
                   to="/contact" 
