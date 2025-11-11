@@ -1434,13 +1434,13 @@ export default function Product() {
                         <RadioGroupItem value={color} id={`color-${color}`} className="peer sr-only" />
                         <Label
                           htmlFor={`color-${color}`}
-                          className={`
+                          className="
                 w-10 h-10 rounded-full border-2 border-muted cursor-pointer 
                 transition-all transform
                 peer-checked:scale-110
                 peer-checked:border-primary
                 peer-checked:shadow-[0_0_10px_2px_rgba(0,0,0,0.3)]
-              `}
+              "
                           style={{ backgroundColor: color.toLowerCase() }}
                         />
                       </div>
