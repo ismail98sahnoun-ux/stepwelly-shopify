@@ -12,7 +12,7 @@ interface ProductCardProps {
 export const ProductCard = ({ product }: ProductCardProps) => {
   const navigate = useNavigate();
   const { node } = product;
-  
+
   const price = node.priceRange.minVariantPrice;
   const image = node.images.edges[0]?.node;
   const variant = node.variants.edges[0]?.node;
@@ -27,7 +27,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   };
 
   return (
-    <Card 
+    <Card
       className="overflow-hidden cursor-pointer group hover:shadow-lg transition-all duration-300"
       onClick={handleCardClick}
     >
@@ -38,31 +38,25 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
       </div>
-      
+
       <div className="p-4 space-y-3">
         <h3 className="font-semibold text-lg line-clamp-2">{node.title}</h3>
-        
+
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            {(variant?.compareAtPrice || node.handle === "compression-socks") && (
-              <span className="text-lg text-muted-foreground line-through">
-                {node.handle === "compression-socks" 
-                  ? `${price.currencyCode} ${(parseFloat(price.amount) * 1.5).toFixed(2)}`
-                  : `${variant.compareAtPrice.currencyCode} ${parseFloat(variant.compareAtPrice.amount).toFixed(2)}`
-                }
-              </span>
-            )}
+            <span className="text-lg text-muted-foreground line-through">
+              {variant?.compareAtPrice
+                ? `${variant.compareAtPrice.currencyCode} ${parseFloat(variant.compareAtPrice.amount).toFixed(2)}`
+                : `${price.currencyCode} ${(parseFloat(price.amount) * 1.5).toFixed(2)}`}
+            </span>
+
             <span className="text-2xl font-bold text-primary">
               {price.currencyCode} {parseFloat(price.amount).toFixed(2)}
             </span>
           </div>
         </div>
-        
-        <Button 
-          onClick={handleButtonClick}
-          className="w-full"
-          size="lg"
-        >
+
+        <Button onClick={handleButtonClick} className="w-full" size="lg">
           Select Options
         </Button>
       </div>
