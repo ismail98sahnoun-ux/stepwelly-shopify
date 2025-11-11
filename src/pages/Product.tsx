@@ -94,7 +94,7 @@ import massageinsolex2 from "@/assets/image-insoleX2.png";
 import massageinsolex3 from "@/assets/image-insoleX3.png";
 import videomassageinsole from "@/assets/fba8b2ed-8c2c-427f-9a48-a1b2aebc9c0d.mp4";
 const PRODUCT_QUERY = `
-  query GetProduct($handle: String!) {
+  query GetProduct($handle: String!, $country: CountryCode!) @inContext(country: $country) {
     productByHandle(handle: $handle) {
       id
       title

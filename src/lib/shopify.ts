@@ -5,6 +5,26 @@ const SHOPIFY_STORE_PERMANENT_DOMAIN = 'stepprs-clone-shop-ivs4w.myshopify.com';
 const SHOPIFY_STOREFRONT_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
 const SHOPIFY_STOREFRONT_TOKEN = '640cc5f266156419b337c4e08fc4c839';
 
+// Detect user's country for Shopify Markets
+let userCountry: string | null = null;
+
+export async function detectUserCountry(): Promise<string> {
+  if (userCountry) return userCountry;
+  
+  try {
+    const response = await fetch('https://ipapi.co/json/');
+    const data = await response.json();
+    userCountry = data.country_code || 'US';
+    localStorage.setItem('shopify_user_country', userCountry);
+    return userCountry;
+  } catch (error) {
+    console.error('Failed to detect country:', error);
+    const stored = localStorage.getItem('shopify_user_country');
+    userCountry = stored || 'US';
+    return userCountry;
+  }
+}
+
 export interface ShopifyProduct {
   node: {
     id: string;
@@ -55,15 +75,22 @@ export interface ShopifyProduct {
 }
 
 export async function storefrontApiRequest(query: string, variables: any = {}) {
+  // Get user's country for Markets pricing
+  const country = await detectUserCountry();
+  
   const response = await fetch(SHOPIFY_STOREFRONT_URL, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT_TOKEN
+      'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT_TOKEN,
+      'Shopify-Storefront-Buyer-IP': '',
     },
     body: JSON.stringify({
       query,
-      variables,
+      variables: {
+        ...variables,
+        country,
+      },
     }),
   });
 
@@ -88,7 +115,7 @@ export async function storefrontApiRequest(query: string, variables: any = {}) {
 }
 
 export const STOREFRONT_QUERY = `
-  query GetProducts($first: Int!, $query: String) {
+  query GetProducts($first: Int!, $query: String, $country: CountryCode!) @inContext(country: $country) {
     products(first: $first, query: $query) {
       edges {
         node {
