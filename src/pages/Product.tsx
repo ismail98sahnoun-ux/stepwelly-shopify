@@ -1471,7 +1471,27 @@ export default function Product() {
             )}
 
             {/* Color Selector - For Insole Products and Compression Socks */}
-            {hasInsoles || handle === "compression-socks"}
+            {/* Color Selector - For Insole Products and Compression Socks */}
+            {(hasInsoles || handle === "compression-socks") && (
+              <div className="space-y-3 py-4">
+                <Label className="text-base font-semibold">Select Color</Label>
+                <RadioGroup value={selectedColor} onValueChange={setSelectedColor}>
+                  <div className="grid grid-cols-2 gap-3">
+                    {(handle === "compression-socks" ? socksColorOptions : insoleColorOptions).map((color) => (
+                      <div key={color}>
+                        <RadioGroupItem value={color} id={`color-${color}`} className="peer sr-only" />
+                        <Label
+                          htmlFor={`color-${color}`}
+                          className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium"
+                        >
+                          <span className="text-lg font-semibold">{color}</span>
+                        </Label>
+                      </div>
+                    ))}
+                  </div>
+                </RadioGroup>
+              </div>
+            )}
 
             {/* Height Selector - Only for Height Insoles */}
             {handle === "height-insoles" && (
