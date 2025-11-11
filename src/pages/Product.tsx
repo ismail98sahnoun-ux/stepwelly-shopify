@@ -1195,36 +1195,44 @@ export default function Product() {
           </div>
 
           {/* Product Info */}
-<div className="space-y-6">
-  <div>
-    <h1 className="text-4xl font-bold mb-2 py-0">{node.title}</h1>
-
-    <div className="flex items-center gap-3 flex-wrap">
-      {/* Main Price */}
-      <div className="text-3xl font-bold text-primary">
-        {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
-        {selectedVariant
-          ? parseFloat(selectedVariant.price.amount).toFixed(2)
-          : parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
-      </div>
-
-      {/* Strike-through Price */}
-      <div className="text-2xl text-muted-foreground line-through">
-        {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
-        {selectedVariant
-          ? (parseFloat(selectedVariant.price.amount) * 1.5).toFixed(2)
-          : (parseFloat(node.priceRange.minVariantPrice.amount) * 1.5).toFixed(2)}
-      </div>
-
-      {/* Sale Badge */}
-      <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
-        <span>🔥</span>
-        <span>SAVE UP TO 75%</span>
-      </div>
-    </div>
-  </div>
-</div>
-
+          <div className="space-y-6">
+            <div>
+              <h1 className="text-4xl font-bold mb-2 py-0">{node.title}</h1>
+              {handle === "height-insoles" ? <div className="flex items-center gap-3 flex-wrap">
+                  <div className="text-3xl font-bold text-primary">€10,99</div>
+                  <div className="text-2xl text-muted-foreground line-through">€18,99</div>
+                  <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
+                    <span>🔥</span>
+                    <span>SAVE UP TO 75%</span>
+                  </div>
+                </div> : handle === "compression-socks" ? <div className="flex items-center gap-3 flex-wrap">
+                  <div className="text-3xl font-bold text-primary">
+                    {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
+                    {selectedVariant ? parseFloat(selectedVariant.price.amount).toFixed(2) : parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+                  </div>
+                  <div className="text-2xl text-muted-foreground line-through">
+                    {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
+                    {selectedVariant ? (parseFloat(selectedVariant.price.amount) * 1.5).toFixed(2) : (parseFloat(node.priceRange.minVariantPrice.amount) * 1.5).toFixed(2)}
+                  </div>
+                  <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
+                    <span>🔥</span>
+                    <span>SAVE UP TO 75%</span>
+                  </div>
+                </div> : <div className="flex items-center gap-3 flex-wrap">
+                  {selectedVariant?.compareAtPrice && <div className="text-2xl text-muted-foreground line-through">
+                      {selectedVariant.compareAtPrice.currencyCode}{" "}
+                      {parseFloat(selectedVariant.compareAtPrice.amount).toFixed(2)}
+                    </div>}
+                  <div className="text-3xl font-bold text-primary">
+                    {selectedVariant?.price.currencyCode || node.priceRange.minVariantPrice.currencyCode}{" "}
+                    {selectedVariant ? parseFloat(selectedVariant.price.amount).toFixed(2) : parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
+                  </div>
+                  <div className="inline-flex items-center gap-1 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold">
+                    <span>🔥</span>
+                    <span>SAVE UP TO 75%</span>
+                  </div>
+                </div>}
+            </div>
 
             {/* Description - Desktop only */}
             <p className="text-muted-foreground leading-relaxed text-lg hidden md:block">
