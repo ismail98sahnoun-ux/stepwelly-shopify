@@ -1423,26 +1423,21 @@ export default function Product() {
               </div>
             )}
 
-            {/* Color Selector - Horizontal Circles with Highlight */}
-            {(hasInsoles || handle === "compression-socks") && handle !== "height-insoles" && (
+            {/* Color Selector - For Heel Cushion Pads */}
+            {handle === "heel-cushion-pads" && (
               <div className="space-y-3 py-4">
-                <Label className="text-base font-semibold">COLOR</Label>
+                <Label className="text-base font-semibold">Select Color</Label>
                 <RadioGroup value={selectedColor} onValueChange={setSelectedColor}>
-                  <div className="flex gap-3">
-                    {(handle === "compression-socks" ? socksColorOptions : insoleColorOptions).map((color) => (
-                      <div key={color} className="relative">
+                  <div className="grid grid-cols-2 gap-3">
+                    {heelCushionColorOptions.map((color) => (
+                      <div key={color}>
                         <RadioGroupItem value={color} id={`color-${color}`} className="peer sr-only" />
                         <Label
                           htmlFor={`color-${color}`}
-                          className="
-                w-10 h-10 rounded-full border-2 border-muted cursor-pointer 
-                transition-all transform
-                peer-checked:scale-110
-                peer-checked:border-primary
-                peer-checked:shadow-[0_0_10px_2px_rgba(0,0,0,0.3)]
-              "
-                          style={{ backgroundColor: color.toLowerCase() }}
-                        />
+                          className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium"
+                        >
+                          <span className="text-lg font-semibold">{color}</span>
+                        </Label>
                       </div>
                     ))}
                   </div>
@@ -1476,27 +1471,7 @@ export default function Product() {
             )}
 
             {/* Color Selector - For Insole Products and Compression Socks */}
-            {/* Color Selector - For Insole Products and Compression Socks */}
-            {(hasInsoles || handle === "compression-socks") && (
-              <div className="space-y-3 py-4">
-                <Label className="text-base font-semibold">Select Color</Label>
-                <RadioGroup value={selectedColor} onValueChange={setSelectedColor}>
-                  <div className="grid grid-cols-2 gap-3">
-                    {(handle === "compression-socks" ? socksColorOptions : insoleColorOptions).map((color) => (
-                      <div key={color}>
-                        <RadioGroupItem value={color} id={`color-${color}`} className="peer sr-only" />
-                        <Label
-                          htmlFor={`color-${color}`}
-                          className="flex items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary peer-data-[state=checked]:text-primary-foreground cursor-pointer transition-all font-medium"
-                        >
-                          <span className="text-lg font-semibold">{color}</span>
-                        </Label>
-                      </div>
-                    ))}
-                  </div>
-                </RadioGroup>
-              </div>
-            )}
+            {hasInsoles || handle === "compression-socks"}
 
             {/* Height Selector - Only for Height Insoles */}
             {handle === "height-insoles" && (
