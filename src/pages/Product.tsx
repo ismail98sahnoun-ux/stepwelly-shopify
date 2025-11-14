@@ -10,6 +10,7 @@ import { Navigation } from "@/components/Navigation";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { ProductReviews } from "@/components/ProductReviews";
 import { BundleOffer } from "@/components/BundleOffer";
+import { FreeEbookBadge } from "@/components/FreeEbookBadge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -753,9 +754,10 @@ export default function Product() {
           <div className="space-y-4 self-start">
             {/* Desktop: Main image + thumbnails */}
             {!isMobile && <>
-                <div className="rounded-lg overflow-hidden bg-muted" style={{
+                <div className="rounded-lg overflow-hidden bg-muted relative" style={{
               aspectRatio: "1/1"
             }}>
+                  <FreeEbookBadge />
                   {selectedImage && <img src={selectedImage.url} alt={selectedImage.altText || "Product image"} className="w-full h-full object-cover" />}
                 </div>
                 {images.length > 1 && <div className="grid grid-cols-3 gap-4">
@@ -768,19 +770,22 @@ export default function Product() {
               </>}
 
             {/* Mobile: Swipeable carousel */}
-            {isMobile && <Carousel className="w-full">
-                <CarouselContent>
-                  {images.map((img, idx) => <CarouselItem key={idx}>
-                      <div style={{
-                  aspectRatio: "4/3"
-                }} className="overflow-hidden bg-[#e96100] rounded">
-                        <img src={img.url} alt={img.altText || `Product image ${idx + 1}`} className="w-full h-full object-contain" />
-                      </div>
-                    </CarouselItem>)}
-                </CarouselContent>
-                <CarouselPrevious className="left-2" />
-                <CarouselNext className="right-2" />
-              </Carousel>}
+            {isMobile && <div className="relative">
+                <FreeEbookBadge />
+                <Carousel className="w-full">
+                  <CarouselContent>
+                    {images.map((img, idx) => <CarouselItem key={idx}>
+                        <div style={{
+                    aspectRatio: "4/3"
+                  }} className="overflow-hidden bg-[#e96100] rounded">
+                          <img src={img.url} alt={img.altText || `Product image ${idx + 1}`} className="w-full h-full object-contain" />
+                        </div>
+                      </CarouselItem>)}
+                  </CarouselContent>
+                  <CarouselPrevious className="left-2" />
+                  <CarouselNext className="right-2" />
+                </Carousel>
+              </div>}
 
             {/* Reviews Banner */}
             {!["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && <div onClick={() => {

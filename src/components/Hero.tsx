@@ -1,9 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { Star } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { FreeEbookBadge } from "@/components/FreeEbookBadge";
 import heroInsole from "@/assets/hero-insole.png";
+
 export const Hero = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   return (
     <section
       className="relative min-h-[600px] flex items-center justify-center overflow-hidden"
@@ -17,13 +21,13 @@ export const Hero = () => {
             {[...Array(5)].map((_, i) => (
               <Star key={i} className="w-4 h-4 fill-current" />
             ))}
-            <span className="ml-2">Rated 4.8 by 1,000+ customers</span>
+            <span className="ml-2">{t("hero.rating")}</span>
           </div>
 
-          <h1 className="text-5xl md:text-6xl font-bold leading-tight">Buy the real comfort With the real price</h1>
+          <h1 className="text-5xl md:text-6xl font-bold leading-tight">{t("hero.title")}</h1>
 
-          <p className="text-xl opacity-90">Stop being SCAMMED</p>
-          <p className="text-xl opacity-90">Your Feet Deserve Better !</p>
+          <p className="text-xl opacity-90">{t("hero.subtitle1")}</p>
+          <p className="text-xl opacity-90">{t("hero.subtitle2")}</p>
 
           <Button
             size="lg"
@@ -31,11 +35,12 @@ export const Hero = () => {
             className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 font-semibold text-lg px-8"
             onClick={() => navigate("/product/massage-insole")}
           >
-            SHOP OUR BIGGEST SALE!
+            {t("hero.cta")}
           </Button>
         </div>
 
         <div className="relative">
+          <FreeEbookBadge />
           <div className="relative z-10">
             <img
               src={heroInsole}
