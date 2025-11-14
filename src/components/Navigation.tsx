@@ -1,6 +1,7 @@
 import { Menu, ShoppingCart, User, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CartDrawer } from "@/components/CartDrawer";
+import { LanguageSelector } from "@/components/LanguageSelector";
 import { Link } from "react-router-dom";
 import { NavLink } from "@/components/NavLink";
 import { useState } from "react";
@@ -28,6 +29,7 @@ export const Navigation = () => {
         </div>
         
         <div className="flex items-center gap-2">
+          <LanguageSelector />
           <CartDrawer />
           
           {/* Mobile Menu */}

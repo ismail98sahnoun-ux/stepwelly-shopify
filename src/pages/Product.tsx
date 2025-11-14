@@ -11,6 +11,7 @@ import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { ProductReviews } from "@/components/ProductReviews";
 import { BundleOffer } from "@/components/BundleOffer";
 import { FreeEbookBadge } from "@/components/FreeEbookBadge";
+import { EbookSection } from "@/components/EbookSection";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -1903,6 +1904,7 @@ export default function Product() {
       {/* Foot Pain Free Stats - Show only for kit products */}
       {["plantar-fasciitis-kit", "toe-kit", "heel-kit"].includes(handle || "") && <FootPainFreeStats />}
 
+      <EbookSection />
       <UseCases />
       <Footer />
 

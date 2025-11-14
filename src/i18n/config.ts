@@ -3,6 +3,9 @@ import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { en } from './locales/en';
 import { fr } from './locales/fr';
+import { de } from './locales/de';
+import { es } from './locales/es';
+import { it } from './locales/it';
 
 i18n
   .use(LanguageDetector)
@@ -11,6 +14,9 @@ i18n
     resources: {
       en: { translation: en },
       fr: { translation: fr },
+      de: { translation: de },
+      es: { translation: es },
+      it: { translation: it },
     },
     fallbackLng: 'en',
     detection: {

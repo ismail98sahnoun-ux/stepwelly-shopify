@@ -5,6 +5,7 @@ import { ProductGrid } from "@/components/ProductGrid";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { UseCases } from "@/components/UseCases";
 import { SaleCTA } from "@/components/SaleCTA";
+import { EbookSection } from "@/components/EbookSection";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
 
@@ -15,6 +16,7 @@ const Index = () => {
       <Navigation />
       <Hero />
       <ProductGrid />
+      <EbookSection />
       <BeforeAfter />
       <UseCases />
       <SaleCTA />
