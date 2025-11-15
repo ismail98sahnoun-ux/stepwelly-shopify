@@ -75,7 +75,8 @@ export const en = {
   "faq.q6": "Can I track my order?",
   "faq.a6": "Absolutely! Once your order ships, you'll receive a tracking number via email.",
   "faq.q7": "Why are your prices so competitive?",
-  "faq.a7": "We keep our prices low by not investing heavily in expensive packaging. This allows us to deliver more ecologically and at a cheaper cost!",
+  "faq.a7":
+    "We keep our prices low by not investing heavily in expensive packaging. This allows us to deliver more ecologically and at a cheaper cost!",
 
   // Common
   "common.loading": "Loading...",
@@ -97,7 +98,7 @@ export const en = {
   "difference.washable.desc": "Simply hand wash with soap and water.",
 
   // Before After
-  "beforeAfter.title": "See The",
+  "beforeAfter.title": "The Stepwelly",
   "beforeAfter.titleHighlight": "Difference",
   "beforeAfter.subtitle": "Join thousands who've transformed their daily comfort",
 
@@ -118,7 +119,8 @@ export const en = {
   // Comparison Table
   "comparison.title": "What Makes Stepwelly So",
   "comparison.titleHighlight": "Special?",
-  "comparison.subtitle": "We're dedicated to your comfort and satisfaction, we strive to make a real difference in your daily life.",
+  "comparison.subtitle":
+    "We're dedicated to your comfort and satisfaction, we strive to make a real difference in your daily life.",
   "comparison.stepwelly": "Stepwelly",
   "comparison.others": "Others",
   "comparison.cushioning": "Cushioning",
@@ -148,11 +150,15 @@ export const en = {
   "about.hero.title": "Our Story",
   "about.hero.subtitle": "Born from a simple belief: everyone deserves to walk pain-free",
   "about.story.title": "Walking Through Pain No More",
-  "about.story.p1": "Stepwelly was founded by a team of podiatrists and biomechanical engineers who witnessed too many people suffering from preventable foot pain. We saw how everyday activities became challenges, and how quality of life diminished due to inadequate foot support.",
-  "about.story.p2": "After years of research and development, we created our revolutionary massage insole technology that combines orthotic science with comfort innovation. Our mission became clear: to help people rediscover the joy of movement, one step at a time.",
-  "about.story.p3": "Today, Stepwelly has helped over 10,000 people walk, stand, and live pain-free. But we're just getting started.",
+  "about.story.p1":
+    "Stepwelly was founded by a team of podiatrists and biomechanical engineers who witnessed too many people suffering from preventable foot pain. We saw how everyday activities became challenges, and how quality of life diminished due to inadequate foot support.",
+  "about.story.p2":
+    "After years of research and development, we created our revolutionary massage insole technology that combines orthotic science with comfort innovation. Our mission became clear: to help people rediscover the joy of movement, one step at a time.",
+  "about.story.p3":
+    "Today, Stepwelly has helped over 10,000 people walk, stand, and live pain-free. But we're just getting started.",
   "about.mission.title": "Our Mission",
-  "about.mission.desc": "To provide innovative foot comfort solutions that empower people to live active, pain-free lives",
+  "about.mission.desc":
+    "To provide innovative foot comfort solutions that empower people to live active, pain-free lives",
   "about.passion.title": "Our Passion",
   "about.passion.desc": "We're passionate about helping people rediscover the simple joy of walking without pain",
   "about.quality.title": "Quality First",
@@ -168,7 +174,8 @@ export const en = {
 
   // Contact Page
   "contact.title": "Contact Us",
-  "contact.subtitle": "Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.",
+  "contact.subtitle":
+    "Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.",
   "contact.form.name": "Name",
   "contact.form.namePlaceholder": "Your name",
   "contact.form.email": "Email",
@@ -196,16 +203,24 @@ export const en = {
   "shipping.standard.delivery": "Generally delivered within 5-10 business days",
   "shipping.standard.note": "Delivery times may vary based on your location",
   "shipping.processing.title": "Processing Time",
-  "shipping.processing.p1": "All orders are processed within 1-2 business days. Orders are not shipped or delivered on weekends or holidays.",
-  "shipping.processing.p2": "If we are experiencing a high volume of orders, shipments may be delayed by a few days. Please allow additional days in transit for delivery.",
+  "shipping.processing.p1":
+    "All orders are processed within 1-2 business days. Orders are not shipped or delivered on weekends or holidays.",
+  "shipping.processing.p2":
+    "If we are experiencing a high volume of orders, shipments may be delayed by a few days. Please allow additional days in transit for delivery.",
   "shipping.international.title": "International Shipping",
-  "shipping.international.p1": "We currently ship to the United States, Canada, United Kingdom, and select European countries.",
-  "shipping.international.p2": "International shipping rates are calculated at checkout based on destination and package weight.",
-  "shipping.international.p3": "Please note that international orders may be subject to import duties and taxes, which are the responsibility of the customer.",
+  "shipping.international.p1":
+    "We currently ship to the United States, Canada, United Kingdom, and select European countries.",
+  "shipping.international.p2":
+    "International shipping rates are calculated at checkout based on destination and package weight.",
+  "shipping.international.p3":
+    "Please note that international orders may be subject to import duties and taxes, which are the responsibility of the customer.",
   "shipping.tracking.title": "Order Tracking",
-  "shipping.tracking.p1": "You will receive a shipping confirmation email with your tracking number once your order has shipped.",
+  "shipping.tracking.p1":
+    "You will receive a shipping confirmation email with your tracking number once your order has shipped.",
   "shipping.tracking.p2": "Please allow 24 hours for tracking information to become available.",
   "shipping.issues.title": "Shipping Issues",
-  "shipping.issues.p1": "If your order hasn't arrived within the estimated delivery time, please check your tracking information first.",
-  "shipping.issues.p2": "If there are any issues with your delivery, please contact our customer service team and we'll be happy to help resolve the situation.",
+  "shipping.issues.p1":
+    "If your order hasn't arrived within the estimated delivery time, please check your tracking information first.",
+  "shipping.issues.p2":
+    "If there are any issues with your delivery, please contact our customer service team and we'll be happy to help resolve the situation.",
 };
