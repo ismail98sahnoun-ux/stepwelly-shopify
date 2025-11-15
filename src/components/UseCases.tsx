@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import useCaseAthletic from "@/assets/use-case-athletic.png";
@@ -8,37 +7,36 @@ import useCaseHealthcare from "@/assets/use-case-healthcare.png";
 import useCaseDaily from "@/assets/use-case-daily.png";
 import useCaseWarehouse from "@/assets/use-case-warehouse.png";
 
+const useCases = [
+  {
+    title: "Athletic Performance",
+    description: "Enhance your workout with superior support",
+    image: useCaseAthletic
+  },
+  {
+    title: "Professional Use",
+    description: "Built for demanding work environments",
+    image: useCaseProfessional
+  },
+  {
+    title: "Healthcare Professionals",
+    description: "All-day comfort for those who care",
+    image: useCaseHealthcare
+  },
+  {
+    title: "Daily Comfort",
+    description: "Perfect for everyday wear and mobility",
+    image: useCaseDaily
+  },
+  {
+    title: "Warehouse & Logistics",
+    description: "Ideal for active, on-your-feet jobs",
+    image: useCaseWarehouse
+  }
+];
+
 export const UseCases = () => {
-  const { t } = useTranslation();
   const [currentIndex, setCurrentIndex] = useState(0);
-  
-  const useCases = [
-    {
-      title: t("useCases.athletic"),
-      description: t("useCases.athleticDesc"),
-      image: useCaseAthletic
-    },
-    {
-      title: t("useCases.professional"),
-      description: t("useCases.professionalDesc"),
-      image: useCaseProfessional
-    },
-    {
-      title: t("useCases.healthcare"),
-      description: t("useCases.healthcareDesc"),
-      image: useCaseHealthcare
-    },
-    {
-      title: t("useCases.daily"),
-      description: t("useCases.dailyDesc"),
-      image: useCaseDaily
-    },
-    {
-      title: t("useCases.warehouse"),
-      description: t("useCases.warehouseDesc"),
-      image: useCaseWarehouse
-    }
-  ];
 
   const next = () => {
     setCurrentIndex((prev) => (prev + 1) % useCases.length);
@@ -53,7 +51,7 @@ export const UseCases = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            {t("useCases.title")} <span className="text-primary">{t("useCases.titleHighlight")}</span>
+            Built for <span className="text-primary">All Purposes</span>
           </h2>
         </div>
 

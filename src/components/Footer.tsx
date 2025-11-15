@@ -1,41 +1,37 @@
-import { useTranslation } from "react-i18next";
 import { Facebook, Instagram, Twitter } from "lucide-react";
-
 export const Footer = () => {
-  const { t } = useTranslation();
-  
-  return (
-    <footer className="bg-card border-t">
+  return <footer className="bg-card border-t">
       <div className="max-w-7xl mx-auto px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="space-y-4">
             <h3 className="text-2xl font-bold">Stepwelly</h3>
-            <p className="text-muted-foreground">{t("footer.tagline")}</p>
+            <p className="text-muted-foreground">Buy the real comfort
+ With the real price</p>
           </div>
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h4 className="font-semibold text-lg">{t("footer.quickLinks")}</h4>
+            <h4 className="font-semibold text-lg">Quick Links</h4>
             <ul className="space-y-2">
               <li>
                 <a href="/" className="text-muted-foreground hover:text-primary transition-colors">
-                  {t("nav.home")}
+                  Home
                 </a>
               </li>
               <li>
                 <a href="/" className="text-muted-foreground hover:text-primary transition-colors">
-                  {t("nav.products")}
+                  Products
                 </a>
               </li>
               <li>
                 <a href="/about" className="text-muted-foreground hover:text-primary transition-colors">
-                  {t("nav.about")}
+                  About Us
                 </a>
               </li>
               <li>
                 <a href="/contact" className="text-muted-foreground hover:text-primary transition-colors">
-                  {t("nav.contact")}
+                  Contact
                 </a>
               </li>
             </ul>
@@ -43,18 +39,22 @@ export const Footer = () => {
 
           {/* Support */}
           <div className="space-y-4">
-            <h4 className="font-semibold text-lg">{t("footer.support")}</h4>
+            <h4 className="font-semibold text-lg">Support</h4>
             <ul className="space-y-2">
               <li>
                 <a href="/shipping" className="text-muted-foreground hover:text-primary transition-colors">
-                  {t("footer.shippingInfo")}
+                  Shipping Info
                 </a>
               </li>
               <li>
+                
+              </li>
+              <li>
                 <a href="/faq" className="text-muted-foreground hover:text-primary transition-colors">
-                  {t("nav.faq")}
+                  FAQ
                 </a>
               </li>
+              
             </ul>
           </div>
 
@@ -63,9 +63,8 @@ export const Footer = () => {
         </div>
 
         <div className="border-t mt-8 pt-8 text-center text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Stepwelly. {t("footer.rights")}</p>
+          <p>&copy; {new Date().getFullYear()} Stepwelly. All rights reserved.</p>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 };

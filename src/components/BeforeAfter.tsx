@@ -1,18 +1,15 @@
-import { useTranslation } from "react-i18next";
 import { Star, Zap, Ruler, Droplets } from "lucide-react";
 
 export const BeforeAfter = () => {
-  const { t } = useTranslation();
-  
   return (
     <section className="py-16 bg-gradient-to-b from-background to-muted/20">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            {t("beforeAfter.title")} <span className="text-primary">{t("beforeAfter.titleHighlight")}</span>
+            The Stepwelly <span className="text-primary">Difference</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {t("beforeAfter.subtitle")}
+            Experience the transformation for yourself and step into a brighter, pain-free future today.
           </p>
         </div>
 
@@ -47,9 +44,9 @@ export const BeforeAfter = () => {
             <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto">
               <Star className="w-8 h-8 text-primary" />
             </div>
-            <h3 className="font-semibold">{t("difference.posture.title")}</h3>
+            <h3 className="font-semibold">Improve Posture</h3>
             <p className="text-sm text-muted-foreground">
-              {t("difference.posture.desc")}
+              Proper arch support promotes better spine alignment.
             </p>
           </div>
 
@@ -57,9 +54,9 @@ export const BeforeAfter = () => {
             <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto">
               <Zap className="w-8 h-8 text-primary" />
             </div>
-            <h3 className="font-semibold">{t("difference.performance.title")}</h3>
+            <h3 className="font-semibold">Boost Performance</h3>
             <p className="text-sm text-muted-foreground">
-              {t("difference.performance.desc")}
+              Adds a spring to each step making walking and running easier.
             </p>
           </div>
 
@@ -67,9 +64,9 @@ export const BeforeAfter = () => {
             <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto">
               <Ruler className="w-8 h-8 text-primary" />
             </div>
-            <h3 className="font-semibold">{t("difference.adjustable.title")}</h3>
+            <h3 className="font-semibold">Size Adjustable</h3>
             <p className="text-sm text-muted-foreground">
-              {t("difference.adjustable.desc")}
+              Simply cut along the dotted line with scissors.
             </p>
           </div>
 
@@ -77,9 +74,9 @@ export const BeforeAfter = () => {
             <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto">
               <Droplets className="w-8 h-8 text-primary" />
             </div>
-            <h3 className="font-semibold">{t("difference.washable.title")}</h3>
+            <h3 className="font-semibold">Easily Washable</h3>
             <p className="text-sm text-muted-foreground">
-              {t("difference.washable.desc")}
+              Simply hand wash with soap and water.
             </p>
           </div>
         </div>
