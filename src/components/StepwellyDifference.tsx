@@ -1,27 +1,30 @@
+import { useTranslation } from "react-i18next";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export const StepwellyDifference = () => {
+  const { t } = useTranslation();
+  
   const benefits = [
     {
       icon: "⭐",
-      title: "Improve Posture",
-      description: "Proper arch support promotes better spine alignment.",
+      title: t("difference.posture.title"),
+      description: t("difference.posture.desc"),
     },
     {
       icon: "⚡",
-      title: "Boost Performance",
-      description: "Adds a spring to each step, making walking and running easier.",
+      title: t("difference.performance.title"),
+      description: t("difference.performance.desc"),
     },
     {
       icon: "📏",
-      title: "Size Adjustable",
-      description: "Simply cut along the dotted line with scissors.",
+      title: t("difference.adjustable.title"),
+      description: t("difference.adjustable.desc"),
     },
     {
       icon: "🧼",
-      title: "Easily Washable",
-      description: "Simply hand wash with soap and water.",
+      title: t("difference.washable.title"),
+      description: t("difference.washable.desc"),
     },
   ];
 
@@ -29,12 +32,12 @@ export const StepwellyDifference = () => {
     <section className="py-16">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-12">
-          <Badge className="mb-4 bg-orange-600 hover:bg-orange-700">SALE</Badge>
+          <Badge className="mb-4 bg-orange-600 hover:bg-orange-700">{t("difference.badge")}</Badge>
           <h2 className="text-4xl font-bold mb-4">
-            The Stepwelly <span className="text-orange-600">Difference</span>
+            {t("difference.title")} <span className="text-orange-600">{t("difference.titleHighlight")}</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Experience the transformation for yourself and step into a brighter, pain-free future today.
+            {t("difference.subtitle")}
           </p>
         </div>
 

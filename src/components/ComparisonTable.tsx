@@ -1,15 +1,18 @@
+import { useTranslation } from "react-i18next";
 import { Card } from "@/components/ui/card";
 import { Check, X } from "lucide-react";
 
 export const ComparisonTable = () => {
+  const { t } = useTranslation();
+  
   const features = [
-    { name: "Cushioning", stepwelly: true, others: false },
-    { name: "Breathable", stepwelly: true, others: false },
-    { name: "Instant Relief", stepwelly: true, others: false },
-    { name: "Arch Support", stepwelly: true, others: false },
-    { name: "Shock absorption", stepwelly: true, others: false },
-    { name: "Bad Odor Removal", stepwelly: true, others: false },
-    { name: "Costs $$$", stepwelly: false, others: true },
+    { name: t("comparison.cushioning"), stepwelly: true, others: false },
+    { name: t("comparison.breathable"), stepwelly: true, others: false },
+    { name: t("comparison.instantRelief"), stepwelly: true, others: false },
+    { name: t("comparison.archSupport"), stepwelly: true, others: false },
+    { name: t("comparison.shockAbsorption"), stepwelly: true, others: false },
+    { name: t("comparison.odorRemoval"), stepwelly: true, others: false },
+    { name: t("comparison.expensive"), stepwelly: false, others: true },
   ];
 
   return (
@@ -17,10 +20,10 @@ export const ComparisonTable = () => {
       <div className="max-w-4xl mx-auto px-6">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold mb-4">
-            What Makes Stepwelly So <span className="text-orange-600">Special?</span>
+            {t("comparison.title")} <span className="text-orange-600">{t("comparison.titleHighlight")}</span>
           </h2>
           <p className="text-muted-foreground">
-            We're dedicated to your comfort and satisfaction, we strive to make a real difference in your daily life.
+            {t("comparison.subtitle")}
           </p>
         </div>
 
@@ -29,9 +32,9 @@ export const ComparisonTable = () => {
             {/* Header */}
             <div className="p-4 border-b border-r"></div>
             <div className="p-4 border-b border-r bg-orange-600 text-white text-center font-bold">
-              Stepwelly
+              {t("comparison.stepwelly")}
             </div>
-            <div className="p-4 border-b text-center font-bold">Others</div>
+            <div className="p-4 border-b text-center font-bold">{t("comparison.others")}</div>
 
             {/* Rows */}
             {features.map((feature, idx) => (

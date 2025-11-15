@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { ShopifyProduct } from "@/lib/shopify";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -10,6 +11,7 @@ interface ProductCardProps {
 }
 
 export const ProductCard = ({ product }: ProductCardProps) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { node } = product;
 
@@ -57,7 +59,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         </div>
 
         <Button onClick={handleButtonClick} className="w-full" size="lg">
-          Select Options
+          {t("productCard.selectOptions")}
         </Button>
       </div>
     </Card>
