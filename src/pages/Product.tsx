@@ -1358,7 +1358,7 @@ export default function Product() {
                       </div>
                       <div className="text-right">
                         <p className="text-lg font-bold text-primary">
-                          {handle === "height-insoles" ? "€10.99" : `${node.priceRange.minVariantPrice.currencyCode} ${parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}`}
+                          {node.priceRange.minVariantPrice.currencyCode} {parseFloat(node.priceRange.minVariantPrice.amount).toFixed(2)}
                         </p>
                       </div>
                     </Label>
@@ -1382,10 +1382,10 @@ export default function Product() {
                   discount,
                   multiplier
                 }) => {
-                  const basePrice = handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount);
+                  const basePrice = parseFloat(node.priceRange.minVariantPrice.amount);
                   const bundlePrice = basePrice * qty * multiplier;
                   const savings = (basePrice * qty - bundlePrice).toFixed(2);
-                  const currencyCode = handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode;
+                  const currencyCode = node.priceRange.minVariantPrice.currencyCode;
                   return <div key={qty} className="relative">
                         <RadioGroupItem value={qty.toString()} id={`qty-${qty}`} className="peer sr-only" />
                         <Label htmlFor={`qty-${qty}`} className="flex items-center justify-between rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary peer-data-[state=checked]:bg-primary/5 cursor-pointer transition-all">
@@ -1419,8 +1419,8 @@ export default function Product() {
             <Button onClick={handleAddToCart} size="lg" className="w-full px-12">
               {selectedQuantity > 1 ? `Add ${selectedQuantity} Pairs to Cart` : "Add to Cart"} -{" "}
               {(() => {
-              const basePrice = handle === "height-insoles" ? 10.99 : parseFloat(node.priceRange.minVariantPrice.amount);
-              const currencyCode = handle === "height-insoles" ? "€" : node.priceRange.minVariantPrice.currencyCode;
+              const basePrice = parseFloat(node.priceRange.minVariantPrice.amount);
+              const currencyCode = node.priceRange.minVariantPrice.currencyCode;
               const multipliers = {
                 1: 1,
                 2: 0.8,

@@ -20,12 +20,12 @@ export const FAQ = () => {
   ];
 
   return (
-    <section className="max-w-4xl mx-auto px-6 py-16">
+    <section className="max-w-4xl mx-auto px-4 md:px-6 py-16">
       <div className="text-center mb-12">
-        <h2 className="text-4xl font-bold mb-4">
+        <h2 className="text-3xl md:text-4xl font-bold mb-4 break-words hyphens-auto px-4">
           {t("faq.title")}
         </h2>
-        <p className="text-muted-foreground text-lg">
+        <p className="text-muted-foreground text-base md:text-lg px-4 break-words">
           Everything you need to know about our products and services
         </p>
       </div>
@@ -33,10 +33,10 @@ export const FAQ = () => {
       <Accordion type="single" collapsible className="w-full">
         {faqKeys.map((faq, index) => (
           <AccordionItem key={index} value={`item-${index}`}>
-            <AccordionTrigger className="text-left text-lg font-semibold">
+            <AccordionTrigger className="text-left text-base md:text-lg font-semibold break-words hyphens-auto pr-4">
               {t(faq.q)}
             </AccordionTrigger>
-            <AccordionContent className="text-muted-foreground text-base">
+            <AccordionContent className="text-muted-foreground text-sm md:text-base break-words">
               {t(faq.a)}
             </AccordionContent>
           </AccordionItem>
