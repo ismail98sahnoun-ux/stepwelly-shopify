@@ -45,6 +45,9 @@ export const EbookSection = () => {
           <p className="text-muted-foreground text-base md:text-lg max-w-3xl mx-auto px-4 break-words">
             {t("ebook.section.subtitle")}
           </p>
+          <p className="text-sm md:text-base text-primary/80 font-medium mt-3 px-4">
+            {t("ebook.section.language")}
+          </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">

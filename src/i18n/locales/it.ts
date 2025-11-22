@@ -29,6 +29,7 @@ export const it = {
   // Ebook Section
   "ebook.section.title": "Il tuo E-Book GRATUITO: Guida Definitiva al Comfort dei Piedi",
   "ebook.section.subtitle": "Con ogni acquisto, ricevi la nostra guida completa per ottenere il massimo comfort per i tuoi piedi",
+  "ebook.section.language": "📖 Questo e-book è disponibile in inglese",
   "ebook.section.feature1.title": "Selezione delle Scarpe",
   "ebook.section.feature1.desc": "Impara a scegliere le scarpe perfette per i tuoi piedi",
   "ebook.section.feature2.title": "Routine di Cura",
