@@ -29,6 +29,7 @@ export const de = {
   // Ebook Section
   "ebook.section.title": "Ihr KOSTENLOSES E-Book: Ultimativer Fußkomfort-Ratgeber",
   "ebook.section.subtitle": "Bei jedem Kauf erhalten Sie unseren umfassenden Ratgeber für perfekten Fußkomfort",
+  "ebook.section.language": "📖 Dieses E-Book ist auf Englisch verfügbar",
   "ebook.section.feature1.title": "Richtige Schuhwahl",
   "ebook.section.feature1.desc": "Lernen Sie, wie Sie die perfekten Schuhe für Ihre Füße auswählen",
   "ebook.section.feature2.title": "Fußpflege-Routinen",

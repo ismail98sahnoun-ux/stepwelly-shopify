@@ -29,6 +29,7 @@ export const en = {
   // Ebook Section
   "ebook.section.title": "Your FREE E-Book: Ultimate Foot Comfort Guide",
   "ebook.section.subtitle": "With every purchase, receive our comprehensive guide to achieving perfect foot comfort",
+  "ebook.section.language": "📖 This e-book is available in English",
   "ebook.section.feature1.title": "Proper Footwear Selection",
   "ebook.section.feature1.desc": "Learn how to choose the perfect shoes for your feet",
   "ebook.section.feature2.title": "Foot Care Routines",

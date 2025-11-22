@@ -29,6 +29,7 @@ export const es = {
   // Ebook Section
   "ebook.section.title": "Tu E-Book GRATIS: Guía Definitiva de Comodidad para los Pies",
   "ebook.section.subtitle": "Con cada compra, recibe nuestra guía completa para lograr la máxima comodidad en tus pies",
+  "ebook.section.language": "📖 Este e-book está disponible en inglés",
   "ebook.section.feature1.title": "Selección de Calzado",
   "ebook.section.feature1.desc": "Aprende a elegir los zapatos perfectos para tus pies",
   "ebook.section.feature2.title": "Rutinas de Cuidado",

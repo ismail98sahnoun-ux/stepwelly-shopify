@@ -461,11 +461,23 @@ export default function Product() {
     if (selectedQuantity > 1) {
       variantTitle += ` (Bundle x${selectedQuantity})`;
     }
+    
+    // Calculate discounted price based on quantity
+    const basePrice = parseFloat(selectedVariant.price.amount);
+    const multipliers: { [key: number]: number } = { 1: 1, 2: 0.8, 3: 0.7, 5: 0.6 };
+    const multiplier = multipliers[selectedQuantity] || 1;
+    const discountedPrice = basePrice * multiplier;
+    
+    const adjustedPrice = {
+      amount: discountedPrice.toFixed(2),
+      currencyCode: selectedVariant.price.currencyCode
+    };
+    
     const cartItem = {
       product,
       variantId: selectedVariant.id,
       variantTitle,
-      price: selectedVariant.price,
+      price: adjustedPrice,
       quantity: selectedQuantity,
       selectedOptions: [...(selectedVariant.selectedOptions || []), ...options]
     };
@@ -571,11 +583,23 @@ export default function Product() {
       }
     }
     variantTitle += ` (Bundle x${quantity})`;
+    
+    // Calculate discounted price based on quantity
+    const basePrice = parseFloat(selectedVariant.price.amount);
+    const multipliers: { [key: number]: number } = { 1: 1, 2: 0.8, 3: 0.7, 5: 0.6 };
+    const multiplier = multipliers[quantity] || 1;
+    const discountedPrice = basePrice * multiplier;
+    
+    const adjustedPrice = {
+      amount: discountedPrice.toFixed(2),
+      currencyCode: selectedVariant.price.currencyCode
+    };
+    
     const cartItem = {
       product,
       variantId: selectedVariant.id,
       variantTitle,
-      price: selectedVariant.price,
+      price: adjustedPrice,
       quantity,
       selectedOptions: [...(selectedVariant.selectedOptions || []), ...options]
     };
